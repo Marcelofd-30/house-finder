@@ -1,25 +1,22 @@
 # House finder: current state
 
-**Last updated:** 2026-12-07 18:00 (Madrid), by Claude (move from Google Drive to GitHub)
+**Last updated:** 2026-12-07 18:55 (Madrid), by Claude on the Pi (workflow check after the move to GitHub)
 
 ## Status
-- Dashboard: 2.132 homes (4 cities), built 2026-12-07. Daily email sent 2026-12-07 (Madrid only since 1 Dec).
-- Since 7 Dec 2026 this GitHub repo is the master copy. The Drive folder `03 House finder` is an archive.
-- Claude sessions for this project run on the kitchen Raspberry Pi (environment **house-finder**), reachable from the phone and the PC.
-- The two scheduled tasks (update 06:12, email from 08:42) were switched to read from and push to this repo.
-
-## Recent decisions
-- Keep the `datos/` layout unchanged (scripts depend on its paths).
-- Data files are owned by the daily task; Pi sessions change code and docs only, unless Marcelo asks for a data fix.
-- Every exchange is logged automatically in `handovers/log/`; this file is rewritten on "handoff" or after meaningful work.
-- Email covers Madrid only (`datos/update/mail_config.json`); dashboard keeps all four cities.
+- Dashboard: 2.132 homes (4 cities), built 2026-12-07 (morning run, still via Drive flow). Email sent 2026-12-07.
+- GitHub repo is the master copy. Pi sessions can pull and push.
+- **Daily email now runs on the Pi** (cron of user `claude`, `pi/crontab.txt` → `pi/run-task.sh mail` → `pi/tasks/mail.md`), every 2 h 08:42–22:42, max one email a day. Dry run on 7 Dec: mail.js OK, Gmail OK, push OK. Logs: `~/hf-runner/logs/`.
+- The cloud task "Casas: email diario" is **disabled** (it could not push to GitHub, so it would have re-sent every 2 h).
+- Playwright for the Pi: `playwright-core` unpacked in `~/hf-runner/node/node_modules` (no npm on the Pi), uses `/usr/bin/chromium` (HF_CHROME).
+- Project settings now allow common tools without prompts (`.claude/settings.json`, acceptEdits).
 
 ## Open problems
-- Idealista sometimes asks for the Cloudflare check (Marcelo solves it by hand) and blocked the availability check with 403 on 7 Dec.
-- Idealista backlog of ~945 candidates from 28 Nov is still only in the MSI browser storage (`hf_backlog_idealista`), not in the dashboard.
-- The update depends on the MSI computer being on and connected (it failed on 29 Nov and 1 Dec).
-- Fotocasa ad 35v5v3 keeps returning price 0 € (previous price kept).
+- **Daily update ("Casas: actualización diaria", MSI) cannot push to GitHub**: its cloud session has no `add_repo` and gets 403. Trial on 7 Dec 18:22 also had no MSI access (manual fire from the Pi is cloud only). Until Marcelo gives the task write access to the repo, its results are lost (only the dashboard artifact gets republished).
+- Votes (`db_list`) are not available to Pi background jobs; the email uses `state/votes.json` saved by the update task (21 votes, current on 7 Dec).
+- Pi browser test: Fotocasa, Habitaclia, yaencontre, Todopisos open fine in headless Chromium on the Pi. **Idealista hard-blocks the Pi** ("Sorry, you have been blocked", Cloudflare). Do not retry often (risk of blocking the home IP).
+- Older: Idealista backlog ~945 in MSI browser storage; Fotocasa ad 35v5v3 price 0 €.
 
 ## Next steps
-1. Check that the first daily run on GitHub (8 Dec, 06:12) and the email worked; look at `datos/state/update_notes.txt` and `handovers/log/2026-12-08.md`.
-2. Phase 2: test whether a browser on the Pi can check the portals, so the update no longer needs the MSI.
+1. Marcelo: give "Casas: actualización diaria" write access to `Marcelofd-30/house-finder` in claude.ai (see chat 7 Dec).
+2. 8 Dec: check `~/hf-runner/logs/2026-12-08-mail.log` and that the update pushed.
+3. Phase 2 option: run Fotocasa/yaencontre/Todopisos from the Pi (headless works); Idealista needs a real browser (MSI, or a headed Chromium on the Pi with xvfb, untested).
