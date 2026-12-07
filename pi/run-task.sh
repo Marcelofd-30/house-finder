@@ -28,6 +28,6 @@ TOOLS="Bash Read Write Edit Glob Grep mcp__claude-artifacts__db_list mcp__claude
 nice -n 10 timeout 40m "$CLAUDE" -p "$(cat "$PROMPT")
 
 (HF_DRY=$HF_DRY · hoy en Madrid: $(TZ=Europe/Madrid date +%F) · hora: $(TZ=Europe/Madrid date +%H:%M))" \
-  --setting-sources user --allowedTools $TOOLS --permission-mode dontAsk --max-turns 60
+  --setting-sources user --allowedTools $TOOLS --permission-mode dontAsk --max-turns 60 < /dev/null
 echo "===== $(date '+%F %T') end $TASK exit $?"
 find "$R/logs" -name '*.log' -mtime +30 -delete
