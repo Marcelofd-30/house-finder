@@ -116,25 +116,30 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
   });
 
   // 4. Availability + price of Idealista and yaencontre listings already in the dashboard
-  for (const [name, portal, url, file, min] of [['id_check', 'idealista', 'https://www.idealista.com/', 'state/id_check.txt', 30], ['ye_check', 'yaencontre', 'https://www.yaencontre.com/', 'state/ye_check.txt', 20]]) {
+  // Idealista allows ~60 quick requests and then slows to one a minute, so: small batches, one request at a time, a pause between batches.
+  // If a batch is refused or too slow, stop and keep what was checked (the rest stays as it was).
+  const H = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 1000003; return h; };
+  for (const [name, portal, url, file, min, size] of [['id_check', 'idealista', 'https://www.idealista.com/', 'state/id_check.txt', 45, 20], ['ye_check', 'yaencontre', 'https://www.yaencontre.com/', 'state/ye_check.txt', 25, 10]]) {
     await step(name, min, async () => {
-      const list = read(file); if (!list) return { skipped: 'empty list' };
+      const items = read(file).split(',').filter(Boolean); if (!items.length) return { skipped: 'empty list' };
       await open(url, portal === 'idealista' ? 8000 : 4000);
       await page.evaluate(LIB('portals_lib.js'));
-      // one request at a time (with 3 in parallel Idealista starts refusing); poll progress and give up early if the portal refuses
-      await page.evaluate(([p, l]) => { window.__ck = null; __PT.check(p, l, 1).then(r => window.__ck = r, e => window.__ck = { err: String(e) }); }, [portal, list]);
-      const n = list.split(',').filter(Boolean).length; const T0 = Date.now(); let r = null, last = -1;
-      while (!r) {
-        await sleep(30000);
-        r = await page.evaluate(() => window.__ck);
-        const done = await page.evaluate(() => (__PT.cs || {}).done || 0);
-        if (done !== last) { log(name, done + '/' + n); last = done; }
-        if (!r && Date.now() - T0 > 4 * 6e4 && done < 3) throw new Error(`${portal} no responde a la comprobación (¿bloqueo?): ${done}/${n} en 4 min`);
+      const dead = [], ch = []; let fail = 0, done = 0, stop = '';
+      for (let i = 0; i < items.length; i += size) {
+        const part = items.slice(i, i + size);
+        let r;
+        try { r = await withTimeout(page.evaluate(([p, l]) => __PT.check(p, l, 1), [portal, part.join(',')]), 4, 'lote'); }
+        catch (e) { stop = `un lote tardó más de 4 min (${done}/${items.length} comprobados)`; break; }
+        dead.push(...r.dead.split(',').filter(Boolean)); ch.push(...r.ch.split(',').filter(Boolean)); fail += r.fail; done += part.length;
+        log(name, done + '/' + items.length, 'fail', fail);
+        if (r.fail > part.length / 2) { stop = `${r.fail} de ${part.length} fallaron en un lote (${done}/${items.length} comprobados)`; break; }
+        if (i + size < items.length) await sleep(60000);
       }
-      if (r.err) throw new Error(r.err);
-      fs.writeFileSync(`state/${name}_out.json`, JSON.stringify(r)); apply(name, `state/${name}_out.json`);
-      if (r.fail > list.split(',').length / 4) problem(`${portal}: ${r.fail} anuncios no respondieron en la comprobación; se mantienen como estaban.`);
-      return { dead: r.dead.split(',').filter(Boolean).length, changed: r.ch.split(',').filter(Boolean).length, fail: r.fail };
+      const out = { dead: dead.join(','), ch: ch.join(','), fail, h: H(dead.join(',') + '|' + ch.join(',')) };
+      fs.writeFileSync(`state/${name}_out.json`, JSON.stringify(out)); if (dead.length || ch.length) apply(name, `state/${name}_out.json`);
+      if (stop) problem(`${portal}: la comprobación de anuncios se paró: ${stop}. El resto se mantiene como estaba.`);
+      else if (fail > items.length / 4) problem(`${portal}: ${fail} anuncios no respondieron en la comprobación; se mantienen como estaban.`);
+      return { dead: dead.length, changed: ch.length, fail, checked: done, of: items.length, stopped: stop || undefined };
     });
   }
 
