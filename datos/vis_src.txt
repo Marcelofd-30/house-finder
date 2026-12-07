@@ -1,0 +1,86 @@
+f|35w9kz|5|Dúplex muy luminoso con ventanales, terraza con vistas y urbanización con piscina y jardín.
+f|35uy8k|3|Piscina y césped comunitarios; interior anticuado y algo oscuro.
+f|35uski|4|Patio-terraza privado grande y soleado; interior clásico para actualizar.
+f|35w2yq|5|Ático muy luminoso con vistas y terraza-solárium con pérgola y césped: lo más parecido a vuestros ejemplos.
+f|35eo6q|2|Interior antiguo y oscuro; galería pequeña; zonas verdes en la finca.
+f|354r98|4|Piscina y solárium en la azotea comunitaria; salón luminoso, decoración anticuada.
+f|350xji|3|Terraza con vistas abiertas; interior vacío y antiguo, para actualizar.
+f|35wtwy|2|Fotos oscuras y espacios pequeños; no se ve terraza ni exterior.
+f|35w5ba|4|Terraza privada soleada con toldo y urbanización con piscina entre árboles; interior reformado y claro.
+f|34hccy|4|Urbanización con piscina y césped, terraza con comedor y vistas a la sierra; garaje cerrado.
+f|35b3pc|2|Patio interior pequeño; interior antiguo y algo oscuro, con escalera de caracol.
+f|35ux5l|2|Piscina en la azotea comunitaria, pero interior estrecho y sin fotos de terraza propia.
+f|34r72r|5|Terraza enorme alrededor del ático con chill-out y comedor, vistas abiertas e interior moderno y luminoso. Muy parecido al de Móstoles.
+f|35wqcr|4|Interior moderno y luminoso; terraza con toldo y plantas, de tamaño medio.
+f|351z4k|3|Piscina en la azotea comunitaria; salón luminoso con decoración recargada; no se ve terraza propia.
+f|35boo1|3|Interior reformado y muy luminoso, pero no se ve el exterior.
+f|3552n2|4|Urbanización cerrada con piscina, césped y parking cubierto; interior antiguo para actualizar.
+f|34t3ai|2|Interior recargado; apenas se ve la terraza.
+f|35wz7l|3|Patio propio con piscina pequeña y árboles; interior anticuado.
+f|35b27u|4|Gran urbanización con dos piscinas, jardines y pista de tenis; interior para actualizar.
+f|35k2an|5|Varias terrazas con toldos, chill-out y plantas; muy parecido al de Móstoles.
+f|35x15r|5|Vistas al mar, terraza grande con pérgola y chill-out, urbanización con piscina y césped.
+f|35c8r3|3|Piscina comunitaria; interior clásico y algo oscuro; no se ve terraza.
+f|32b485|4|Urbanización con piscina y jardines; terraza cubierta amueblada con vistas; interior algo antiguo.
+f|35uwuv|2|Interior muy recargado y antiguo; no se ve terraza.
+f|32bbys|2|Pocas fotos distintas; salón correcto pero sin exterior visible.
+f|34ghow|3|Terraza amplia y soleada; interior anticuado.
+f|35wyum|4|Muy luminoso, con ventanales y vistas; urbanización con piscina y césped.
+f|35t6jm|3|Interior reformado y claro; terraza pequeña con pérgola; patio de urbanización.
+f|34kzs2|4|Terraza privada grande en altura; interior anticuado con mucha madera.
+f|357eif|1|Interior muy antiguo y recargado; calle sin zonas verdes a la vista.
+f|35n1mr|2|Interior estrecho y algo oscuro; no se ve exterior.
+f|35x9h4|3|Terraza recogida con celosía y sofá; cocina reformada y luminosa.
+f|34nki1|3|Urbanización con piscina y césped; interior oscuro con mucha madera.
+f|35qcf3|4|Terraza grande con césped y chill-out e interior moderno. Ojo: las fotos parecen recreaciones (obra nueva).
+f|34cukj|3|Solo hay una foto: urbanización con piscina y jardín. Pedid más fotos.
+f|35utjd|3|Interior claro y reformado; no se ve una terraza grande.
+f|35rdik|4|Salón luminoso y terraza con césped artificial y toldos frente a zona verde.
+t|5fsha|4|Adosado en urbanización con piscina grande, césped y palmeras (solo 3 fotos).
+t|4jmdo|4|Solárium con tumbonas y vistas; la primera foto parece una recreación.
+t|4u0lj|4|Terraza en la azotea con pérgola, césped artificial y chill-out, muy en la línea de vuestros ejemplos, aunque sin urbanización.
+t|4eqtl|2|Casa antigua de pueblo con vistas a tejados; interior para reformar.
+t|58rjx|2|Interior anticuado; terraza pequeña y cerrada.
+t|513lo|4|Piscina comunitaria y patio con pérgola y plantas.
+t|4c8ej|2|Interior sencillo y algo antiguo; no se ve exterior.
+f|35vdod|3|Adosado reformado en urbanización con piscina y galería acristalada; no se ve jardín propio.
+f|35vtys|5|Patio con piscina privada, césped y comedor exterior; interior luminoso y reformado; sótano amplio. Muy parecido al chalet con piscina de Navalcarnero.
+f|35swqg|3|Azotea enorme con vistas al castillo, pero vacía y sin sombra; interior anticuado.
+f|30pksb|2|Interior muy anticuado y recargado; patio cubierto; habría que reformar.
+f|35r6ur|4|Patio con piscina privada y porche cubierto para comer; casa grande con buhardilla; decoración clásica.
+f|35ubbn|4|Adosado con porche y jardín delantero en urbanización con piscina; salón luminoso con chimenea; baños antiguos.
+f|35tqr8|3|Patio con plantas y urbanización ajardinada con piscina; cocina y baño antiguos.
+f|34buj1|3|Varios patios con plantas y porche; salón luminoso; mucho ladrillo y escaleras.
+f|35tycg|4|Parece la misma casa que otra de 460.000 € en Alicante: porche con vistas a la piscina comunitaria y jardín delantero.
+f|335azq|2|Casa de pueblo con patio interior lleno de plantas; interior muy anticuado.
+f|35dko6|5|Jardín propio con césped, salón luminoso y moderno y cocina blanca: muy en la línea del chalet de 2023 de Navalcarnero.
+f|34a76m|4|Porche, piscina y vistas; interior claro y cuidado.
+f|356lun|4|Patio grande con pérgola de madera, comedor exterior y muchas plantas; interior clásico.
+f|35v3ad|3|Casa de campo con parcela, piscina propia y palmeras; interior antiguo y aislada (confirmad si es suelo rústico).
+f|35w7oh|2|Vacía y antigua; terraza pequeña con celosía.
+f|34sih1|4|Urbanización con piscina, césped, pérgolas y barbacoa comunitaria; interior sencillo para actualizar.
+f|355zv1|4|Jardín con césped, cenador chill-out y barbacoa; cocina moderna; calle en cuesta.
+f|304548|2|Solo fotos de interior, balcón pequeño y suelos antiguos. Zona afectada por la DANA.
+f|2yvlp6|3|Urbanización con piscina y césped; patio embaldosado; interior correcto algo antiguo.
+f|35cfv3|4|Patio grande con pérgola y comedor exterior y porche para el coche; interior claro.
+f|3533d0|4|Terraza larga con pérgola y vistas. Ojo: los muebles de las fotos están añadidos virtualmente.
+f|35w7o2|5|Patio con porche, toldo y plantas, urbanización con piscina y palmeras; interior luminoso con parqué. Muy en la línea de los chalets.
+f|33w2is|4|Chalet con jardín delantero y terraza; salón luminoso con vistas a vegetación.
+f|35ons1|4|Jardín con césped, pérgola, piscina desmontable y chill-out; cocina y baños clásicos.
+f|35wtx4|5|Patio con porche, barbacoa de obra y comedor exterior; salón luminoso; urbanización con piscina. Muy parecido al chalet de 480.000 € de Navalcarnero.
+f|35jzgh|3|Casa de campo aislada con piscina, jacuzzi y vistas a la montaña; no hay fotos del interior.
+f|34u8jn|5|Patio amplio con pérgolas, barbacoa de obra y comedor exterior; interior claro y cocina blanca. Muy parecido a los chalets de Navalcarnero.
+f|35628e|5|Es uno de vuestros ejemplos (el chalet de 474.900 € con piscina privada en El Pijorro), también publicado en Fotocasa.
+f|35s0k7|5|Piscina con jardín, porche acristalado y salón luminoso reformado; muy en la línea de los chalets.
+f|35rx88|3|Parcela con piscina propia y porche acristalado; interior anticuado (suelos y colores para cambiar).
+f|329vdg|4|Reformado y moderno, con césped. Ojo: la primera foto pone «VENDIDO»; confirmad que sigue disponible.
+f|35nwcl|3|Jardín descuidado y casa vacía en urbanización con piscina; hay que arreglarla.
+f|35q1cr|4|Urbanización con piscina y pista de tenis; jardín con barbacoa algo descuidado; interior sencillo.
+f|35n5re|5|Jardín grande con césped, barbacoa de obra y terraza con toldo; interior claro. Muy parecido a los chalets de Navalcarnero, y más cerca de Madrid.
+t|4z8y2|3|Interior de diseño, algo oscuro en algunas estancias; en las primeras fotos no se ve el jardín.
+t|4tdiz|3|Urbanización con piscina y jardines; interior anticuado.
+t|41kkj|4|Chalet con jardín de césped, cenador y zona exterior amplia; cocina blanca moderna.
+t|4lvh0|5|Piscina privada con pérgola, comedor y chill-out exterior; salón amplio y luminoso. Muy parecido al chalet con piscina de Navalcarnero, y por 399.000 €.
+t|5uvuz|3|Interior moderno y muy luminoso; en las fotos no se ve la terraza.
+t|5ngkk|4|Interior blanco muy luminoso y cocina moderna; patio con pérgola, vacío.
+t|5uh4e|2|Patios alicatados y casa vacía con cocina antigua.

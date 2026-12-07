@@ -1,0 +1,39 @@
+2026-11-28 | Recuperados en el Drive los resultados de las comprobaciones del 22, 23 y 24 nov (no se habían guardado porque el MSI se desconectó esos días).
+2026-11-28 | Fotocasa: el anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
+2026-11-28 | Todopisos: 42 de 425 anuncios no respondieron en la comprobación; se mantienen como estaban.
+2026-11-28 | Idealista: primera búsqueda con estado nuevo (el navegador no lo tenía guardado); encontró 945 viviendas candidatas de las últimas semanas. Son demasiadas para pasarlas hoy a la base de datos: quedan guardadas en el navegador integrado (fotocasa.es, clave hf_backlog_idealista) y NO están en el dashboard ni en este email. Desde hoy Idealista solo buscará anuncios nuevos.
+2026-11-28 | Añadidas 373 viviendas nuevas acumuladas desde el 21 nov (Fotocasa 318, yaencontre 36, Todopisos 19); tras unir repetidas, el dashboard pasa de 1.329 a 1.647 viviendas.
+2026-11-29 | Fotocasa: el anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
+2026-11-29 | El ordenador MSI se desconectó a mitad de la actualización (al empezar la búsqueda de Idealista). Hoy NO se han buscado anuncios nuevos en ningún portal (Idealista, yaencontre, Todopisos, Fotocasa) ni se ha comprobado Todopisos ni yaencontre; sí se comprobaron disponibilidad y precio de Fotocasa (4 retiradas, 13 cambios de precio) e Idealista (7 retiradas).
+2026-11-30 | Actualización completa hecha a mano por la tarde (el MSI estuvo desconectado ayer). Incluye los anuncios nuevos desde el 28 nov: 104 candidatas (Fotocasa 43, Idealista 25, Todopisos 27, yaencontre 9); el dashboard pasa de 1.644 a 1.708 viviendas.
+2026-11-30 | Fotocasa: el anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
+2026-11-30 | Todopisos: 50 de 435 anuncios no respondieron en la comprobación; se mantienen como estaban.
+2026-11-30 | yaencontre: 1 anuncio nuevo de Playamar (Torremolinos) se descartó porque su referencia no tiene un número válido.
+2026-12-01 | Actualización completa hecha a mano por la noche (la tarea programada de la mañana no se ejecutó). 204 candidatas nuevas (Fotocasa 108, Idealista 69, yaencontre 17, Todopisos 10); el dashboard pasa de 1.708 a 1.845 viviendas.
+2026-12-01 | Desde hoy el email solo incluye Madrid (update/mail_config.json). El dashboard sigue teniendo las cuatro ciudades.
+2026-12-01 | Fotocasa: el anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
+2026-12-01 | Todopisos: 59 de 445 anuncios no respondieron en la comprobación; se mantienen como estaban.
+2026-12-01 | Esta noche hubo dos actualizaciones a la vez (la manual y la programada). Se ha mantenido la manual y se ha añadido 1 vivienda de Idealista que solo encontró la programada (piso en València, 465.000 €, 124 m²); el dashboard pasa a 1.846 viviendas.
+2026-12-02 | La tarea programada de la mañana se ejecutó por la tarde (19:55, hora de Madrid), después del email de las 8:42: lo de hoy saldrá en el email de mañana.
+2026-12-02 | 88 viviendas nuevas (Fotocasa 36, Idealista 40, yaencontre 12, Todopisos 0); tras unir repetidas, el dashboard pasa de 1.846 a 1.905 viviendas.
+2026-12-02 | Fotocasa: el anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
+2026-12-02 | Todopisos: 58 de 449 anuncios no respondieron en la comprobación; se mantienen como estaban.
+2026-12-02 | yaencontre: 1 anuncio nuevo de Centro (provincia de Alicante, 4 dormitorios) se descartó porque su referencia no tiene un número válido.
+2026-12-03 | La tarea programada de la mañana se ejecutó por la tarde (16:02, hora de Madrid), después del email de las 8:42: lo de hoy saldrá en el email de mañana.
+2026-12-03 | 100 viviendas nuevas (Fotocasa 66, Idealista 25, yaencontre 8, Todopisos 1); tras unir repetidas, el dashboard pasa de 1.905 a 1.968 viviendas.
+2026-12-03 | Fotocasa: el anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
+2026-12-03 | Todopisos: 59 de 450 anuncios no respondieron en la comprobación; se mantienen como estaban.
+2026-12-03 | Idealista: la primera comprobación de disponibilidad se cortó porque Idealista limitó las peticiones; se repitió más despacio y terminó completa (10 retiradas, 5 cambios de precio).
+2026-12-05 | Actualización hecha a mano (no hubo actualización el 4 dic). 193 viviendas nuevas desde el 3 dic (Fotocasa 93, Idealista 70, Todopisos 24, yaencontre 6), tras unir repetidas.
+2026-12-05 | El ordenador MSI se desconectó dos veces durante la actualización; se retomó sin perder datos.
+2026-12-05 | Fotocasa: el anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
+2026-12-05 | Todopisos: 134 de 443 anuncios no respondieron en la comprobación; se mantienen como estaban.
+2026-12-05 | Idealista: 40 de 190 anuncios no se pudieron comprobar (corte de conexión y límite de peticiones de Idealista); se mantienen como estaban.
+2026-12-05 | yaencontre: la comprobación de disponibilidad se bloqueó (error 403) dos veces; solo se revisaron 32 de 74 anuncios, sin cambios nuevos.
+2026-12-05 | Este email incluye también las viviendas del 3 dic, que no salieron en el email de ese día porque la actualización terminó después.
+2026-12-07 | La tarea programada de la mañana se ejecutó por la tarde (14:28, hora de Madrid) y el ordenador MSI se desconectó durante más de una hora; la actualización se completó a mano por la tarde, después del email de las 8:42. Lo de hoy saldrá en el email de mañana.
+2026-12-07 | 102 viviendas nuevas desde el 5 dic (Idealista 62, Fotocasa 22, yaencontre 14, Todopisos 4); el dashboard pasa de 2.102 a 2.132 viviendas.
+2026-12-07 | Idealista pidió la verificación de seguridad de Cloudflare; la resolvió Marcelo a mano y se pudo buscar.
+2026-12-07 | Idealista: la comprobación de disponibilidad se cortó porque Idealista empezó a bloquear las peticiones (error 403); no se han comprobado retiradas ni cambios de precio de Idealista hoy.
+2026-12-07 | Fotocasa: se retiró de golpe un lote de 18 anuncios de Mijas publicados el 5 dic (comprobado: ya no existen). El anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
+2026-12-07 | Todopisos: 70 de 460 anuncios no respondieron en la comprobación; se mantienen como estaban.

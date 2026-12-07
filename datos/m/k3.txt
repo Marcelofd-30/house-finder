@@ -1,0 +1,197 @@
+m|35xa4d|c|Hispanoamérica - Comunidades|38o|4j|3|3|8m2m|shg|0|1|TP||0|0|Carrefour Market|28|Centro Público de Educación de Per|q|19|7||Valdemoro|,,2n,v,s,76,il,8|x|q|1|valdemoro
+m|35x8jh|p|Cuatro vientos|3bf|3g|3|2|8nic|t27|1|1|T||0|0|ALDI|i|CEIP Francisco Arranz|1b|d|8||Madrid|,,2b,s,3c,3r,3d,e|m|f|1|madrid-capital
+m|35x62m|a|Guardia Civil - Zona industrial|2jn|3g|4|2|8m4o|se9|0|1|T||0|0|Mercadona|h|CEIP Vicente Aleixandre|v|12|12||Valdemoro|,,16,1j,16,3s,jn,8|v|o|0|valdemoro
+m|35x30s|p|Hospital|2yy|3k|3|2|8m6t|sh9|1|1|JP||0|0|Ahorramás|20|CEIP Diego Muñoz-Torrero|u|33|8||Valdemoro|,,2v,1c,j,6c,gc,6|x|q|1|valdemoro
+m|35wxxg|p|Juan de la Cierva|3fm|3l|3|2|8n1i|sqd|0|1|T||0|0|Dia|g|CEIP Ortiz Echagüe|e|z|33||Getafe|,,1l,q,p,2h,d,j|o|h|1|getafe
+m|35wxj0|p|Rivas Futura|30c|2z|3|2|8ndl|r85|0|1|T||0|0|La Dalia|s|CEIP José Saramago|13|2o|5||Rivas-Vaciamadrid|,,25,h,1w,li,60,c|m|j|1|rivas-vaciamadrid
+m|35wxim|p|Las Águilas|2xk|3z|3|2|8nm0|t6h|0|1|J||0|0|Dia|8|CEIP Ciudad de Badajoz|q|1p|16||Madrid|,,1c,11,k,13,n,9|s|k|1|madrid-capital
+m|35wtzv|p|Covibar - Pablo Iglesias|2xk|3m|4|2|8nfd|ret|0|1|T||23|0|Dia|1h|CEIP El Parque|v|11|4||Rivas-Vaciamadrid|,,4g,k,1k,fm,28,6|i|g|1|rivas-vaciamadrid
+m|35wtwy|a|Orcasur - 12 de Octubre|2as|2s|3|2|8ngf|sjj|0|1|J||0|0|Carrefour|1l|CEIP Ciudad de Córdoba|t|17|24||Madrid|,,f,o,1e,4g,1x,d|h|7|1|madrid-capital
+m|35wt2w|p|Loranca|2rb|3a|3|2|8mwx|tmx|0|1|T||0|0|Alcampo|10|CEIP Dulce Chacón|g|1x|7||Fuenlabrada|,,7k,12,w,cc,17,2|w|p|0|fuenlabrada
+m|35ws5k|c||2jo|3p|3|2|8pix|ppg|0|1|||0|0|Ahorramás|51|CEIP Ángel Castro|n|64|1||Valdeavero|,,3t,by,0,r4,1xh,1|17|1g|1|valdeavero
+m|35ws1x|p|V Centenario|3dy|3h|3|2|8nae|t21|0|1|TP||0|0|Lidl|1s|CEIP Gerardo Diego|s|2w|15||Leganés|,,1y,e,3b,46,3a,4|o|h|1|leganes
+m|35wquo|p|Portazgo|2b2|2z|3|2|8nl3|s5o|0|1|T||0|0|Ahorramás|b|CEIP Asturias|1j|k|17||Madrid|,,a,1b,65,2b,2r,o|d|6|1|madrid-capital
+m|35wqky|c||34h|6g|3|3|8m4n|tji|0|1|JP||0|0|Gran Bazar|4p|CEIP Nuestra Señora de la Soledad|n|5g|2||Cubas de la Sagra|,,67,4c,3,jf,ia,0|13|w|1|cubas-de-la-sagra
+m|35wqcr|a|PAU de Carabanchel|334|47|3|2|8ngb|t02|0|1|TJ||0|0|Dia|13|CP de Educación Especial María Sor|12|r|13||Madrid|,,1b,g,2u,6f,h,a|l|d|1|madrid-capital
+m|35wl53|p|PAU de Carabanchel|34i|32|3|2|8ng6|t1o|0|1|TP||0|0|Mercadona|h|CEIP Pinar de San José|e|3|11||Madrid|,,2h,h,2j,67,1o,6|l|e|0|madrid-capital
+m|35wjvq|p|Universidad - Hospital|38o|2z|3|2|8mvu|tgt|0|1|TP||0|0|BM Supermercados|p|Aula Hospitalaria de Fuenlabrada|1k|m|6||Fuenlabrada|,,2o,s,u,b2,1n,4|w|p|1|fuenlabrada
+m|35weoh|c||3a1|5n|4|3|8m6a|tqh|0|1|JP||0|0|Mercadona|1e|CEIP Fuentes Claras|4w|t|1||Cubas de la Sagra|,,5b,1l,8,im,m8,3|15|y|1|cubas-de-la-sagra
+m|35w8h5|c||2s0|3g|3|2|8pr0|v1y|0|0|T||0|0|Supermercado Maxcoop|n|CEIP El Peralejo|23|1k|5||Alpedrete|,,90,c,d,bo,2bh,2|1a|17|1|alpedrete
+m|35w4he|p|Vírgenes|3f2|3i|3|3|8n67|t3l|0|1|T|N|0|0|Unide Market|j|CEIP Marqués de Leganés|14|19|19||Leganés|,,2g,1t,12,6r,9,e|q|j|0|leganes
+m|35w3oz|p|Casco Antiguo|2je|2s|4|2|8nbh|tif|0|1|T||0|0|Dia|i|CEIP Santiago Ramón y Cajal|13|q|38||Alcorcón|,,13,1a,1c,ey,18,8|q|j|0|alcorcon
+m|35w35g|p|Pradolongo|2b2|3h|3|2|8nkl|sl6|0|1|J||0|0|Dia|j|Centro Privado de Educación Infant|1e|t|20||Madrid|,,17,19,26,1i,24,6|j|8|1|madrid-capital
+m|35vz52|p|Parla Este|37a|3w|4|3|8mdy|t0d|0|1|TJP||0|0|Carrefour|13|CEIP José Hierro|m|12|16||Parla|,,13,11,2f,54,p,6|10|s|0|parla
+m|35vz2p|p|Puerta Pinto - Valparaíso|3dt|3m|3|2|8mi6|shi|0|1|TJP||0|0|Ahorramás|f|CEIP El Prado|22|10|7||Pinto|,,1d,l,1k,2w,du,3|r|j|1|pinto
+v|35xalu|c||2fi|4p|6|2|8fyy|368|0|0|T||0|0|Consum|i|CEIP la Balaguera|g|19|11|1z|Albal|,,1g,u,i,3c,bq,5|k||0|albal
+v|35x9h4|a|Doctor Palos - Alto Palancia|208|2y|3|3|8i6y|267|0|1|T||0|0|Dia|j|CEIP Cronista Chabret|x|12|5|1v|Sagunto / Sagunt|,,b,a,o,38,vi,e|t||1|sagunto-sagunt
+v|35x9c6|a||2xj|7s|3|2|8fzi|37o|0|1|TJ||0|0|Nostre Market|1l|CEIP Juan Esteve Muñoz|11|1m|10|23|Albal|,,j,1c,h,49,b0,4|k||1|albal
+v|35x8bd|p|Valterna|3fm|3h|3|2|8gvt|3bp|0|1|TJP||0|0|Consum|q|CEIP Jaime I el Conquistador|1q|44|11|2m|Paterna|,,3r,1t,2r,hv,y,9|g||1|paterna
+v|35x6qq|c||21m|64|5|2|8hht|4k0|0|1|TP||0|0|Consum|11|CEIP Lluís Vives|d|9g|3|6w|Benaguasil|,,r,7j,2,uz,2l,0|o||1|benaguasil
+v|35x6n8|p|Mont-Olivet|32k|2x|3|3|8ggj|2sj|1|1|TJ||0|48|Mercadona|6|CEIP Almudena Muñoz|r|1p|16|10|Valencia|,,l,z,1v,4l,x,l|g||1|valencia-capital
+v|35x6n3|c|Alboraya Centro|28k|3h|4|2|8gsh|2oy|0|1|T||0|0|Centro Bazar|1a|CEIP Cervantes|n|52|3|m|Alboraya|,,27,3d,0,9x,t,9|l||0|alboraya
+v|35x6h1|a||2xk|78|3|2|8fzl|37n|1|1|TJ||0|0|Nostre Market|1k|Escola Municipal de Persones Adult|12|1i|11|23|Albal|,,f,19,h,47,ax,4|j||1|albal
+v|35x69f|p|Doctor Palos - Alto Palancia|1xg|2y|3|2|8i8m|26f|0|1|TP|R|0|0|Mercadona|10|CEIP Ausiàs March|1u|1w|4|1x|Sagunto / Sagunt|,,1x,2,i,4r,x6,2|t||1|sagunto-sagunt
+v|35x5ww|p|Zona Avenida al Vedat|1rw|2s|4|2|8g9d|3o4|0|1|T||0|0|Consum|2|CEIP Antonio Machado|l|10|17|3f|Torrent|,,w,h,14,9c,q,l|h||1|torrent
+v|35x2w6|c||2e4|49|4|3|8icn|2l9|1|1|T||0|0|Consum|6p|CEIP el Braçal|55|ew|0|39|Albalat dels Tarongers|,,en,7s,1,86,zl,1|w||1|albalat-dels-tarongers
+v|35x01t|c|Urbanizaciones  |2gv|37|3|2|8hyj|4dy|0|1|JP||0|0|Mercadona|ae|Institut d'Educació Secundària Lau|7o|hr|0|78|Llíria|,,7y,2e,2k,1eb,al,0|p||1|lliria
+v|35wutw|p|Parc Central |2l2|36|3|2|8g7t|3lc|0|1|JP||0|0|Consum|10|Col·legi Educació Infantil i Primà|12|n|10|36|Torrent|,,2p,a,h,an,2c,4|i||1|torrent
+v|35wure|p|El Mercado|26m|35|3|2|8gr1|3lj|0|1|T||0|0|Blat Market|s|Centre d'Educació Infantil i Primà|x|3j|9|3e|Manises|,,2y,1a,5,ar,z,d|4||1|manises
+v|35wtx4|c|Terramelar|3h0|69|5|4|8guf|3bo|0|1|TJP||0|0|Consum|w|CEIP Jaime I el Conquistador|19|4d|10|2l|Paterna|,,31,1n,a,gi,m,a|c||1|paterna
+v|35wtll|c||2ql|3f|5|3|8gva|2sq|0|1|T||0|0|Masymas|x|CEIP Carraixet|14|t|7|10|Tavernes Blanques|,,10,5i,2,af,21,7|j||0|tavernes-blanques
+v|35wt39|c||2oy|2z|4|2|8g5c|302|0|0|T||0|0|Aldi|12|CEIP Vicent Ricart Bonillo|1b|1a|9|1c|Alfafar|,,2f,1c,c,1p,88,2|i||1|alfafar
+v|35wsnm|a|El Alborgí|38o|34|3|2|8gua|3d9|0|1|TJP||0|0|Consum|1t|CEIP Jaime I el Conquistador|i|5p|11|2p|Paterna|,,1q,g,i,fr,1n,4|c||1|paterna
+v|35wru5|c|Mas Camarena  |3h0|5k|4|3|8h7k|3j1|0|1|TJ||0|0|Carrefour Express|1o|CEIP la Font|9m|a5|0|3j|Bétera|,,an,n,11,t6,8z,5|e||0|betera
+v|35wrdi|p||1qs|3a|3|2|8fqq|3g6|0|1|TJ||0|0|Consum|39|CEIP 9 d'Octubre|y|7c|6|2z|Alcàsser|,,28,2q,5,7q,49,5|j||1|alcasser
+v|35wrad|c||37a|4g|3|2|8fvr|36h|0|0|||0|0|Economy Cash|3k|CEIP la Balaguera|37|4f|0|22|Beniparrell|,,4p,2q,6,63,cv,4|k||1|beniparrell
+v|35wqyh|p|Ciutat Jardí|2rq|2y|3|2|8gkh|2nq|0|1|T||0|0|Consum|4|CEIP Profesor Santiago Grisolía|17|1g|26|k|Valencia|,,1q,1d,5,2h,1e,a|i||1|valencia-capital
+v|35wmq3|p|Safranar|34i|35|3|2|8gg4|323|0|1|TP||0|0|Mercadona|e|Institut d'Educació Secundària Jua|m|22|17|1t|Valencia|,,1u,17,p,3s,k,7|d||1|valencia-capital
+v|35wmle|p|Cardenal Benlloch|334|2x|3|2|8gke|370|0|1|T|N|0|0|Charter|8|CEIP Gregori Mayans|j|19|16|26|Mislata|,,21,15,12,8m,1q,d|a||1|mislata
+v|35wm4w|c|Borbotó|1jk|46|3|2|8gws|31g|0|0|J||0|0|Mercadona|46|Centre de Formació de Persones Adu|48|4t|0|1r|Valencia|,,56,3n,0,ft,3y,0|k||0|valencia-capital
+v|35wlnv|c||1i6|6g|3|2|8fs8|3ex|0|0|T|R|0|0|Consum|4j|Institut d'Educació Secundària d'A|x|6c|4|2u|Alcàsser|,,u,42,2,74,5s,3|l||1|alcasser
+v|35wj9c|c||2s0|4k|3|2|8fnz|36t|0|1|TJ|N|0|0|Charter|z|Institut d'Educació Secundària Enr|e|3p|4|2a|Silla|,,11,x,d,24,cj,3|p||1|silla
+v|35wjhj|p|Doctor Palos - Alto Palancia|2a8|2s|3|2|8i8l|26p|0|1|TP||0|0|Mercadona|z|CEIP Ausiàs March|22|21|4|1y|Sagunto / Sagunt|,,1z,a,f,4v,x2,2|t||0|sagunto-sagunt
+v|35whs3|c|Cumbres de Calicanto|1zo|35|4|2|8g5p|4m9|0|1|TJP|S|0|0|Consum|ab|CEIP Evaristo Calatayud|i0|i8|0|6c|Torrent|,,il,9p,0,oj,uc,0|u||1|torrent
+v|35wgx0|c||2w6|8t|3|2|8i0x|43p|0|1|TJP|S|0|0|Mercadona|hs|CEIP Alt Carraixet (Mestre Ferran |dg|ck|0|6k|Olocau|,,gj,5z,0,1cp,id,0|w||1|olocau
+v|35wf8t|c||1i6|4g|4|2|8g0m|33i|0|0|T||0|0|Mercadona|o|CEIP Joan XXIII|14|1r|12|1q|Catarroja|,,2h,1b,c,k,aj,e|k||0|catarroja
+v|35wet5|p|Nou Moles|2p8|39|4|2|8gji|317|1|1|T||0|0|Consum|9|CEIP Doctor Barcia Goyanes|s|14|20|1p|Valencia|,,2o,x,14,3u,15,j|a||1|valencia-capital
+v|35wdft|p|Nou Moles|31q|4g|4|2|8gj9|30l|0|1|T|R|0|0|Consum|d|Institut d'Educació Secundària Aba|m|1e|19|1n|Valencia|,,2i,1a,i,3b,1p,l|c||1|valencia-capital
+v|35wcvf|p|Vara de Quart|2gw|34|4|2|8gi1|33i|0|1|T||0|0|Consum|17|Escola Infantil Municipal SOLC|9|1l|18|1x|Valencia|,,c,1h,i,4x,1t,g|c||1|valencia-capital
+v|35wcr6|c|La Cañada|2us|3j|4|2|8h0f|3sr|0|1|TJ||0|0|Mercadona|1z|CEIP El Parque|2h|fn|1|45|Paterna|,,18,1i,a,m8,1h,1|k||1|paterna
+v|35wcq3|p|Barrio de Campanar|3e8|3l|4|2|8gmm|32a|0|1|T||0|0|Consum|5|CEIP Campanar|w|1|14|1r|Valencia|,,13,g,1p,67,1c,g|c||1|valencia-capital
+v|35wccb|c|Urbanizaciones  |3h0|3p|5|2|8hxx|4ea|0|0|TJP|S|0|0|Mercadona|9o|Institut d'Educació Secundària Lau|6z|ii|0|77|Llíria|,,79,22,2h,1dk,9u,0|q||1|lliria
+v|35wa1r|p|Barrio de Benimaclet|3e8|37|3|2|8goc|2to|0|1|T||0|0|tienda de alimentación|q|CEIP San Fernando|k|1j|20|10|Valencia|,,1r,1q,14,6h,d,g|g||1|valencia-capital
+v|35w9c7|c||3do|5b|3|3|8haj|35z|0|1|TJP||0|0|Consum|6o|CEIP José María Oltra|6h|6j|0|2m|Moncada|,,7h,2s,4,m7,18,2|l||0|moncada
+v|35w99u|c|Zona Alta|2mg|5r|4|3|8hnh|2fr|0|1|T||0|0|Consum|25|CEIP Lluís Vives|17|26|4|18|Puçol|,,21,1o,4,3x,8e,0|o||1|pucol
+v|35w8zm|c|Monte Real|1i6|6l|5|2|8g4b|4cd|0|1|JP||0|0|Supermercado Cafeteria Coaliment|7d|Centre d'Educació Especial La Unió|ge|j1|0|5i|Torrent|,,j7,dp,0,rt,m9,0|r||0|torrent
+v|35w8ib|c|Urbanizaciones  |35w|4d|4|2|8hra|4cq|0|1|TJP||0|0|Mercadona|5h|CEIP Verge del Fonament|54|bd|0|6q|Llíria|,,6t,5r,0,16y,6f,0|q||1|lliria
+v|35w7oh|c|Centro  |38o|6w|5|4|8ghj|38x|0|1|T||0|0|Consum|1v|CEIP Cervantes|1i|x|8|2e|Xirivella|,,1l,i,c,9i,4d,0|b||1|xirivella
+v|35w54w|p|Parc Central |2bb|36|3|2|8g7d|3l6|0|1|JP||0|0|Consum|z|Col·legi Educació Infantil i Primà|1k|k|9|36|Torrent|,,34,s,d,b5,2s,2|i||1|torrent
+v|35w3vn|c|Sierra Perenchiza - Cumbres de Cal|2gw|55|4|2|8g9w|4lm|0|1|TJP||0|0|Consum|5w|Institut d'Educació Secundària Jos|ia|mx|0|6b|Chiva|,,li,50,0,ka,tj,0|n||1|chiva
+v|35w3q0|p|El Molí|226|2v|3|2|8gbi|3jr|0|1|T||0|0|Dia|5|CEIP Virgen del Rosario|f|3w|8|33|Torrent|,,x,b,4,6m,16,j|e||1|torrent
+v|35w35w|p|Barrio de Benimaclet|32u|3f|4|2|8gp5|2rz|1|1|T||0|0|Fruos Secos Oliguer|2|CEIP Carles Salvador|x|1n|18|v|Valencia|,,1x,11,f,7y,11,a|i||1|valencia-capital
+v|35w2vh|c||21m|5m|4|2|8idh|44r|0|1|TJP|S|0|0|Charter|q2|CEIP Alt Carraixet (Mestre Ferran |17|1y|2|75|Olocau|,,q4,b8,0,16w,sz,0|u||1|olocau
+v|35w28w|c|El Bosque  |3h0|6l|3|3|8gde|4ur|0|1|TJP||0|0|Consum|66|Institut d'Educació Secundària Jos|at|po|0|74|Chiva|,,f1,82,0,f4,y7,0|n||1|chiva
+v|35w1ni|p|El Castellar i l'Oliverar|25s|2u|3|2|8g8s|2st|0|1|T||0|0|Consum|r|CEIP Castellar-Oliveral|11|5s|5|s|Valencia|,,5u,4r,0,44,6y,b|h||1|valencia-capital
+v|35vzky|c||276|3s|3|3|8i4w|4d2|0|1|T||0|0|Mercadona|hb|CEIP Alt Carraixet (Mestre Ferran |c6|bp|2|7g|Marines|,,eb,r,5,1h8,hc,0|q||1|marines
+v|35vz91|c||22q|6w|5|2|8fp4|4i1|0|1|TJP|S|0|0|Consum|3j|CEIP Evaristo Calatayud|2t|4b|0|68|Montserrat|,,3y,q3,0,14a,q9,0|m||1|montserrat
+v|35vysc|c|Urbanizaciones  |24e|3j|3|2|8huv|4c1|0|1|TJP||0|0|Mercadona|80|Institut d'Educació Secundària Lau|71|f4|0|6v|Llíria|,,7a,4n,0,1ax,8m,0|r||0|lliria
+v|35vyg7|c||3h0|ac|3|4|8g05|34e|1|1|TJ||0|0|Mercadona|g|CEIP Joan XXIII|x|u|14|1t|Catarroja|,,2l,11,g,1c,as,c|j||1|catarroja
+v|35vxyz|c|Santa Bárbara  |1uo|4b|4|2|8hwb|51o|0|1|TJP||0|0|Lidl|hg|CEIP Sant Miquel|d8|tl|0|8w|Llíria|,,6q,ed,0,1ag,gi,0|v||1|lliria
+v|35vvc6|p|Centro  |1ya|33|3|2|8hi4|3km|0|1|J||0|0|Consum|l|Institut d'Educació Secundària Les|s|jk|3|44|Bétera|,,c,11,e,102,1j,4|j||0|betera
+v|35vulq|c|Corral Nou - Montros - Estepar|2xk|5f|4|3|8hxp|3i9|0|1|TJP|RS|0|0|Consum|5u|CEIP Emilio Lluch|6z|bt|0|4p|Náquera|,,hb,6r,0,x7,i4,0|v||1|naquera
+v|35vuab|c|Cumbres de Calicanto|25s|3c|5|2|8g52|4m1|0|1|TJP|S|0|0|Consum|b1|CEIP Evaristo Calatayud|hb|hj|0|6c|Torrent|,,hv,ae,0,pa,u8,0|s||1|torrent
+v|35vu9e|c|Santa Bárbara  |1uo|4b|4|2|8hx4|52h|0|1|TJP||0|0|Lidl|ig|CEIP Sant Miquel|e6|un|0|8z|Llíria|,,5m,fa,0,1bg,hi,0|w||1|lliria
+v|35vt7v|c||1uo|3c|5|2|8fxx|4qp|0|0|TJP||0|0|Consum|bc|CEIP Evaristo Calatayud|ah|a3|0|6s|Turís|,,aj,iu,0,wf,za,0|p||1|turis
+v|35vt6i|a||1w2|3t|3|2|8hbl|4u6|0|1|T||0|0|La Esquina|c|CEIP Horta Major|18|gw|3|7k|Vilamarxant|,,16,d5,0,mx,dm,4|k||1|vilamarxant
+v|35vsox|c||32u|5d|4|3|8gnu|4er|0|1|TJP||0|0|Supermercado Carambolo|9k|CEIP W.A. Mozart|25|jq|1|5x|Riba-roja de Túria|,,im,p,b,dd,gp,0|e||1|riba-roja-de-turia
+v|35vsmt|c|Santa Bárbara  |1uo|4b|4|2|8hwo|51t|0|1|TJP|S|0|0|Lidl|hq|CEIP Sant Miquel|dh|tx|0|8x|Llíria|,,6c,el,0,1aw,gs,0|w||1|lliria
+v|35vskg|c|El Carmen|2gw|4y|4|2|8gpu|3ic|0|1|T||0|0||m|CEIP Félix Rodríguez de la Fuente|y|2a|10|34|Manises|,,z,2m,4,9n,18,7|6||1|manises
+v|35vs4s|c|El Castellar i l'Oliverar|2xk|3b|3|2|8g8f|2t3|0|0|TJP||0|0|Consum|f|CEIP Castellar-Oliveral|s|5f|5|t|Valencia|,,5i,4s,0,4d,7d,7|h||1|valencia-capital
+v|35vqy6|c||21m|3s|3|2|8h6p|4ql|0|1|P|S|0|0|Charter|5l|CEIP Horta Major|65|cg|0|74|Vilamarxant|,,56,8a,0,hp,db,0|m||1|vilamarxant
+v|35vqr0|c||208|4s|3|2|8fhx|4p5|0|1|T||0|0|Mercadona|6a|CEIP Sant Pere Apòstol|d|8f|1|6z|Real|,,86,th,1,1b8,ww,4|t||1|real
+v|35vqjo|c||2us|4q|6|3|8ho4|4fp|0|0|T||0|0|Mercadona|3f|CEIP Verge del Fonament|10|9c|1|6s|Benissanó|,,6x,3w,1,12s,4h,4|k||0|benissano
+v|35vqa9|c||3gq|6o|3|3|8g2h|33a|0|1|TJP||0|0|Consum|1d|CEIP Bertomeu Llorens i Royo|a|r|10|1o|Catarroja|,,1d,y,j,1e,8r,8|i||1|catarroja
+v|35vqa7|c|La Cañada|3h0|59|3|2|8gzg|3sz|0|1|TJP||0|0|Mercadona|2a|CEIP El Parque|1z|et|1|45|Paterna|,,1j,1o,6,la,1h,1|j||1|paterna
+v|35vqq5|c|Corral Nou - Montros - Estepar|2xk|5f|3|2|8hvz|3ko|0|1|TJP|S|0|0|Consum|80|CEIP Emilio Lluch|9r|ei|0|4u|Náquera|,,f7,99,0,zr,g8,0|t||0|naquera
+v|35vq4e|p|Port Saplaya|2w6|2s|3|2|8gvi|2hi|0|1|TJP||0|0|Alcampo|1p|CEIP Cervantes|6m|9l|0|6|Alboraya|,,e,9e,0,4k,7n,3|n||1|alboraya
+M|35xa1z|c|Centro|3h0|32|3|2|7vjk|twz|0|0|T||0|0|365 Dias Supermercado|6|CP Enrique Gines|ep|q|7|3|Nerja|,,dg,17,2,3si,1fr,5|1n||1|nerja
+M|35x9r1|a|El Faro de Calaburra - Chaparral|302|3m|3|3|7tpi|zve|0|1|TJP||0|0|Bazar - Supermarket Marina|j|CP Santa Amalia|8c|6o|0|3|Mijas|,,89,6n,0,bs,1zx,3|z||1|mijas
+M|35x9hb|c|Cártama pueblo|2mf|3m|4|2|7v9i|zox|0|1|T||k|c1|Covirán|1f|CEIP Nuestras Señora de los Remedi|10|nh|2|42|Cártama|,,8a,2c,3,89,wn,0|k||0|cartama
+M|35x92b|c|Centro |2mg|3l|4|2|7up1|1063|0|0|T||0|0|Covirán|v|CEIP El Chorro|h|1e|5|34|Alhaurín El Grande|,,uz,1u,6,u1,1i5,1|t||0|alhaurin-el-grande
+M|35x8d6|p|Arroyo de la Miel |2s0|30|3|2|7ufy|z0w|0|1|TJP||2j|bo|Supermercado Myramar|f|CEIP Miguel Hernández "El Panal"|1a|s|16|k|Benalmádena|,,1o,j,k,1t,vu,7|h||0|benalmadena
+M|35x7z7|p|Almayate|3h0|2s|3|2|7vcx|w2r|0|1|TJP||0|0||5d|CP Rural Torrejaral|4a|87|0|4|Vélez-Málaga|,,km,1y,2,1uu,gu,0|19||1|velez-malaga
+M|35x7qw|p|El Pinillo |38o|32|3|2|7ufe|yus|0|1|TP||0|0|Lidl|o|CEIP El Pinillo|1j|5t|4|9|Torremolinos|,,1o,1r,6,2b,t9,2|j||1|torremolinos
+M|35x6zs|c|El Bajondillo|3e8|2v|3|2|7ukn|yq7|0|1|TP||0|0|Dia|6|CEIP San Miguel|1h|2e|7|5|Torremolinos|,,11,2r,8,39,m5,9|e||1|torremolinos
+M|35x6ad|c||3a2|3f|3|2|7whu|yay|0|1|TJP||0|0|Dia|9q|CEIP Padre Miguel Sánchez|ra|zp|0|4s|Casabermeja|,,r1,96,0,1c6,1ar,0|1h||1|casabermeja
+M|35x3nv|c|Estación de Cártama|2p8|4a|3|2|7vgc|zlo|0|1|T||0|0|Mercadona|e|CEIP Cano Cartamón|1c|r7|5|4e|Cártama|,,b,n,a,1g,u3,0|k||1|cartama
+M|35x1de|c|Cártama pueblo|2yy|43|4|3|7v9k|zp1|1|1|T||0|0|Covirán|1d|CEIP Nuestras Señora de los Remedi|w|nl|2|41|Cártama|,,89,29,3,88,wq,0|j||1|cartama
+M|35x15r|c|Montealto - Monterrey|38o|3p|3|2|7ug0|z39|0|1|TJP||28|8a|Lidl|y|CEIP Miguel Hernández "El Panal"|2y|21|6|o|Benalmádena|,,39,16,1n,3a,x6,5|k||1|benalmadena
+M|35wz99|p|El Pinillo |37a|37|4|2|7uhd|ywj|0|1|TJP||2u|fa|Mandarin Food Products|1p|CEIP Mar Argentea|u|46|5|h|Torremolinos|,,3i,22,4,20,s8,1|j||1|torremolinos
+M|35wz7l|c|Loma de los Riscos|2ia|3c|3|2|7uj9|yrv|0|1|TJP||1u|0|Coviran|x|CEIP Ciudad Palma de Mallorca|13|4j|7|9|Torremolinos|,,28,q,9,13,o8,8|g||1|torremolinos
+M|35wx9c|a|La Cala Mijas|3cu|3w|3|3|7to6|1044|0|1|TJP||0|fk|Carrefour|z|CEIP El Olmo|p|18|5|3|Mijas|,,17,g,d,i5,26c,2|v||0|mijas
+M|35wvv5|c|Urbanización Santa Rosa|37a|50|3|3|7vi0|un8|0|1|TP||0|0|Mercadona|2u|CEIP Los Llanos|16|la|2|b|Torrox|,,4t,36,0,351,se,0|1k||1|torrox
+M|35wtul|c|Mijas Golf|3dy|5g|3|3|7u0n|1019|0|1|TP||0|0|ALDI|6d|CEIP Indira Gandhi|5z|7s|0|1a|Mijas|,,9d,14,3,bp,1v5,2|v||1|mijas
+M|35wt66|a|Campo de Mijas|3a2|2z|3|2|7u5b|zpn|0|1|TJP|N|0|0|Aldi|1t|CEIP Valdelecrín|2y|4n|1|l|Mijas|,,51,2f,3,4z,1ju,4|k||0|mijas
+M|35wsxc|p|Los Rios|2rq|3v|3|2|7tyv|zu2|0|1|TP||0|0|Baly|11|CEIP Indira Gandhi|s|16|10|m|Mijas|,,2u,2d,9,51,1rk,3|p||0|mijas
+M|35wsto|a|Cotomar|3gr|2s|3|2|7vbv|x0u|0|1|T||0|0|Supersol|l|CEIP Manuel Laza Palacio|1e|1q|3|7|Rincón de la Victoria|,,20,1l,5,10f,zn,7|v||1|rincon-de-la-victoria
+M|35wpqk|c|Reserva de Marbella|2l2|3r|3|2|7tn7|10mx|0|0|TJP||0|0|Proxim|2h|CEIP Jardín Botánico|eu|hp|0|j|Marbella|,,gk,4y,0,xc,2jo,0|15||1|marbella
+M|35wpfb|p|Arroyo de la Miel |3bg|3b|3|2|7udu|z1f|1|1|TJP||0|0|Carrefour Market|o|CEIP Miguel Hernández "El Panal"|1k|33|11|e|Benalmádena|,,1g,g,38,1a,xz,3|i||1|benalmadena
+M|35woek|a|Campo de Mijas|3a2|2z|3|2|7u49|zqi|0|1|TJP||0|0|The Food Co.|1u|CEIP Valdelecrín|3o|39|1|l|Mijas|,,4c,2i,2,4u,1l6,4|m||1|mijas
+M|35wn3n|c||2oy|4d|3|2|7w74|unf|0|0|TP||0|0||j|CEIP Cándido Lara|1b|nl|1|2x|Cómpeta|,,10,nf,0,3a2,12p,2|21||1|competa
+M|35wmwc|c|Cártama pueblo|2l2|3w|3|2|7v8d|zru|0|1|T|N|0|0|Covirán|1t|CEIP Nuestras Señora de los Remedi|2k|nk|2|3s|Cártama|,,an,11,3,aq,zc,0|l||1|cartama
+M|35wmkp|p|Los Rios|3h0|2x|3|2|7tzn|zu1|0|1|TJP||0|0|Dia|15|CEIP Indira Gandhi|14|1b|10|n|Mijas|,,2t,2f,8,56,1qz,3|p||1|mijas
+M|35wkr8|p|Añoreta Golf - Paraíso del Sol|2l2|2x|3|2|7veg|wo0|0|1|TP||0|0|Supermercado Leo|42|CP Nuestra Señora de Candelaria|3z|5v|1|i|Rincón de la Victoria|,,do,1q,3,1c0,z0,2|11||0|rincon-de-la-victoria
+M|35wj1m|c|Arroyo de la Miel |2mg|3c|3|3|7uf3|yzm|0|0|T||0|0|Mascerka|4|CEIP Miguel Hernández "El Panal"|m|25|20|e|Benalmádena|,,p,o,f,x,vw,9|j||1|benalmadena
+M|35wiy6|p|Parque Ayala - Jardín de la Abadía|370|3i|4|2|7v8a|y8d|0|1|T||0|0|Dia|7|CEIP Hogarsol|b|13|20|6|Málaga|,,r,s,m,1v,h,5|c||0|malaga-capital
+M|35wiqf|p|Campo de Mijas|3a2|2z|3|2|7u4j|zq7|0|1|TP||0|0|The Food Co.|20|CEIP Valdelecrín|3e|3n|1|k|Mijas|,,4g,2d,2,4s,1ks,5|m||1|mijas
+M|35wfa2|c||38e|36|3|2|7v0o|10p0|0|0|TJP||0|0|ALDI|55|CP Jiménez Granados|5u|k9|0|14|Coín|,,lr,56,0,rz,1tx,0|12||1|coin
+M|35wf8s|a|Centro ciudad|2w6|30|3|2|7tz9|zog|0|1|T||0|0|Mercadona|n|CEIP El Tejar|19|24|11|6|Fuengirola|,,23,28,8,t,1nq,a|n||0|fuengirola
+M|35webr|c||m7|2u|4|2|7wik|vii|0|0|T|R|0|0|Discor|cy|CP Virgen de la Cabeza|l|v4|1|3v|Canillas de Aceituno|,,s3,hc,0,2pq,13b,0|1u||1|canillas-de-aceituno
+M|35we8f|a|Solymar|2rz|3s|3|2|7ueo|yxy|0|1|TP||0|0||1|CP El Tomillar|c|3k|12|a|Benalmádena|,,1x,1j,e,20,vf,b|i||1|benalmadena
+M|35we6a|p|Residencial Jardín Botánico|31q|37|4|2|7vko|y60|0|1|TJP||0|0|Cash Fresh|u|CEIP Rosa Gálvez|m|1b|6|16|Málaga|,,27,17,1x,b2,ag,5|g||0|malaga-capital
+M|35wdxb|c|El Pinillo |3a2|30|3|2|7ug5|yv8|0|0|TJP||0|0|Maskompra|a|CEIP El Pinillo|z|5a|6|c|Torremolinos|,,1y,1b,4,1n,sq,0|h||1|torremolinos
+M|35wdvk|c|Urbanización Santa Rosa|3a2|6p|3|3|7vgz|ukh|0|1|TP||0|0|Lidl|1x|CEIP Los Llanos|2w|j4|0|c|Torrox|,,75,2q,2,37f,ux,2|1i||1|torrox
+M|35wdcc|p|Puerto Deportivo|3h0|2y|3|2|7tyf|znr|0|1|T||1w|en|Fafa Foods Asian Supermarket|b|CEIP Sohail|29|2z|9|5|Fuengirola|,,2x,2u,5,m,1nz,d|p||1|fuengirola
+M|35wch3|c|Camino de Antequera|2vm|4q|5|2|7vcr|ye9|0|0||R|0|0|Eroski|19|CEIP Almudena Grandes|1m|1g|11|w|Málaga|,,19,q,o,6s,1k,6|e||0|malaga-capital
+M|35w8m4|c||2w6|2w|3|2|7w7u|ut6|0|1|TJP|S|0|0|Supermercado Marpel|1d|CEIP Cándido Lara|41|sc|0|2w|Árchez|,,47,pq,0,35f,zr,1|20||1|archez
+M|35w8fa|c|Caleta de Vélez|32u|3m|4|2|7vl0|vfk|0|0|TJP||0|0|ALDI|m|CEIP Enrique Ramos Ramos|6s|4b|0|5|Vélez-Málaga|,,25,1k,6,2g7,3o,2|19||1|velez-malaga
+M|35w8bt|p|Residencial Jardín Botánico|31q|37|4|2|7vka|y61|0|1|TP||0|0|Cash Fresh|l|CEIP Rosa Gálvez|f|17|9|15|Málaga|,,23,1c,1x,an,a0,4|g||1|malaga-capital
+M|35w5p4|c||266|47|3|2|7whh|vmt|0|0|TP|S|0|0||ap|CP Virgen de la Cabeza|3w|ti|0|3s|Canillas de Aceituno|,,pk,f3,0,2ls,128,0|1q||1|canillas-de-aceituno
+M|35w3co|c||12w|3i|3|2|7vrp|wah|0|1|T||0|0|Supermecado Cele|d7|CP Rural Torrejaral|i2|il|0|1u|Iznate|,,hg,fj,0,1qr,p1,1|1d||1|iznate
+M|35w0m2|c|Camino Algarrobo - Las Arenas|31q|4q|4|3|7vt7|vld|0|1|TP||0|0|Mercadona|2e|CP La Gloria|12|3k|4|16|Vélez-Málaga|,,2z,12,c,2cr,ba,2|1c||1|velez-malaga
+M|35vza0|p|Distrito Zeta - Recinto Ferial Cor|2te|44|3|2|7v8e|yia|0|1|T||0|0|Super Cash Saymu|8|CEIP María Zambrano|1q|2y|2|x|Málaga|,,4j,1r,9,31,34,3|e||1|malaga-capital
+M|35vxi9|c|Algarrobo pueblo|1xf|46|5|2|7vqd|v62|0|0|T||0|0|Covirán|13|CEIP José Gil López|u|8h|2|v|Algarrobo|,,9k,6x,1,2pg,e0,2|1e||1|algarrobo
+M|35vvnr|a|Torreblanca del Sol|2e4|3b|3|2|7u77|zkn|0|1|TJP||0|0|Maxi Market|2z|CEIP Valdelecrín|35|98|0|e|Fuengirola|,,7e,33,1,2o,1f3,5|p||0|fuengirola
+a|35xajc|c|Novamar - Mediterráneo|2oy|2s|3|2|871r|415|0|1|TJP||0|0|Albir Market|1w|CEIP Doña Vicenta Ruso|1r|6g|1|9|Santa Pola|,,3c,50,1,ll,y6,3|i||1|santa-pola
+a|35x9xc|c|Calas Santiago Bernabéu|38o|3h|3|2|86o9|44d|0|1|TJP||0|0|Mercadona|31|Col·legi d'Educació Primària Azorí|4b|4f|0|9|Santa Pola|,,6w,33,0,x2,1df,2|l||1|santa-pola
+a|35x81v|c|Centro  |2gm|5r|3|3|88dw|3fc|0|0|P|R|0|0|Hiperber|f|CEIP Manuel Antón|1b|40|7|12|Mutxamel|,,u,1t,m,jx,9u,7|m||1|mutxamel
+a|35x74m|c|Bonalba - Cotoveta  |2p8|33|3|2|88lz|3f7|1|0|TP||0|0|Leo's Shop|1q|CEIP El Salvador|98|ar|0|1f|Mutxamel|,,8c,5w,0,p4,cc,0|p||0|mutxamel
+a|35wyum|p|Babel|2l2|32|3|2|87si|3wf|0|1|TJP||0|0|Spar|j|CEIP Antonio Mora Puchol|12|1a|11|8|Alicante / Alacant|,,26,y,1v,1w,51,7|c||1|alicante-alacant
+a|35wsjs|p|El Travaló - Martínez Valero|2p7|41|3|2|8799|53q|0|1|TJ||0|0|Veritas|32|CEIP Princesa de Asturias|2k|4h|1|2w|Elche / Elx|,,5f,4b,2,4d,1ce,4|g||1|elche-elx
+a|35ws8p|c|Bonalba - Cotoveta  |2p8|32|3|2|88mk|3eo|0|1|TJP||0|0|Leo's Shop|14|CEIP El Salvador|9x|bi|0|1e|Mutxamel|,,8z,6k,0,pu,c5,0|q||1|mutxamel
+a|35wriu|p||1zy|65|4|2|89dh|3wp|0|1|T||0|0|Masymas|1j|CEIP Eloy Coloma|t|152|4|4e|Jijona / Xixona|,,2i,l,3,196,176,8|z||1|jijona-xixona
+a|35wr9l|c|El Altet|3h0|46|3|3|8795|445|0|1|J|S|0|0|Krüger Mercat|2o|CEIP Rodolfo Tomás Samper|2t|ad|0|d|Elche / Elx|,,53,4n,0,e8,r3,0|a||0|elche-elx
+a|35wr88|c|Pedanías Este|2mg|52|3|3|87u3|5sd|0|1|TJP||0|0|Hiperber|3z|CP La Serranica|3b|e2|0|5q|Aspe|,,df,1i,2,lq,1ms,0|t||1|aspe
+a|35wpvx|p|Campello pueblo|276|4m|3|2|88hu|343|0|1|T||0|0|Dia|1g|Institut Educació Secundària Enric|1x|aa|4|d|El Campello|,,2f,20,5,sp,23,6|p||1|el-campello
+a|35wnnl|c|Monte y Mar|3gq|4f|3|3|871k|45c|0|1|TJP||0|0|Aldi|w|CEIP Doña Vicenta Ruso|21|2x|1|m|Santa Pola|,,4q,2q,3,jh,zd,1|g||1|santa-pola
+a|35wlug|c|Pedanías Este|2ia|4d|3|3|87tq|5sf|1|1|TJ||0|0|Hiperber|3z|CEIP Perpetuo Socorro|3h|ef|0|5q|Aspe|,,du,16,2,m4,1mx,0|u||0|aspe
+a|35wlrc|c|Novamar - Mediterráneo|2w6|3w|3|2|872h|42a|1|0|TJP||0|0|Unide Market|2o|CEIP Doña Vicenta Ruso|u|5r|1|d|Santa Pola|,,49,4g,0,kb,xm,2|f||0|santa-pola
+a|35wlq2|c||o5|32|3|2|89ef|3x9|0|0|T|R|0|0|Masymas|2n|CEIP Eloy Coloma|l|164|3|4h|Jijona / Xixona|,,3m,1p,4,1a5,189,7|11||1|jijona-xixona
+a|35wlmb|c|Novamar - Mediterráneo|2w6|3w|3|2|872h|42a|1|0|TJP||0|0|Unide Market|2o|CEIP Doña Vicenta Ruso|u|5r|1|d|Santa Pola|,,49,4g,0,kb,xm,2|f||0|santa-pola
+a|35wllr|c|Norte|1mw|38|4|2|86q8|49w|0|0|T||0|0|Mercadona|16|CEIP Cervantes Santa Pola|r|10|5|9|Santa Pola|,,23,l,3,ti,1cl,0|j||1|santa-pola
+a|35wjaw|p|Agua Amarga - Urbanova|2mg|39|3|2|87da|40q|1|1|TJP||0|0|Hiperber El Altet|4i|CEIP Rodolfo Tomás Samper|3s|fs|0|4|Alicante / Alacant|,,i,71,0,fa,lq,3|c||0|alicante-alacant
+a|35whqo|p|Barrio de San Blas|2bc|4l|4|2|87yw|3u2|1|1|TP||0|0|Aldi|f|CEIP San Fernando|x|17|24|m|Alicante / Alacant|,,1k,11,h,3w,3t,h|h||1|alicante-alacant
+a|35we8c|p|Playa de San Juan|31q|37|3|2|881i|3b6|0|1|TP||0|0|Aldi|r|CEIP Mediterráneo|1s|o|8|a|Alicante / Alacant|,,1t,9,z,c8,12,5|m||1|alicante-alacant
+a|35wdof|c|Valle del Sol  |2u8|5k|5|2|88p2|3nv|0|1|TJ||0|0|Leo's Shop|9j|CEIP El Salvador|du|dv|0|29|Mutxamel|,,e6,1q,1,m0,km,0|r||1|mutxamel
+a|35wcys|p|Playa Muchavista|31q|38|3|2|88dq|34i|0|1|JP||0|0|Marina Cash|1f|CEIP El Fabraquer|1f|7a|2|e|El Campello|,,6o,15,e,oz,v,5|q||1|el-campello
+a|35wcq5|c|Peña de las Águilas|208|4g|5|2|87i3|5mm|0|1|TP||0|0|Centro Comercial Carrús|6l|Institut d'Educació Secundària Sev|6a|67|0|4o|Elche / Elx|,,7d,ap,0,ab,1nb,2|j||0|elche-elx
+a|35wc6r|c|Monte y Mar|2te|3m|3|2|871p|47g|1|0|TJP||0|0|Aldi|10|CEIP Doña Vicenta Ruso|3u|1m|0|s|Santa Pola|,,6b,16,3,id,zv,0|d||1|santa-pola
+a|35wbqy|c||2ui|3d|3|2|88vc|3ae|0|1|TJP||0|0|Leo's Shop|a3|CEIP San Lorenzo Mártir|2k|lz|1|1l|Busot|,,f0,c1,0,z0,f7,2|v||1|busot
+a|35wadf|p|San Antón|2yy|3u|4|2|87x9|3qh|0|1|T||0|0|Mercadona|l|Centre Públic de Fomació de Person|r|2x|23|9|Alicante / Alacant|,,1y,1h,f,14,11,q|h||1|alicante-alacant
+a|35w9yf|c|Norte|1mw|38|4|2|86qa|49w|0|0|T||0|0|Mercadona|16|CEIP Cervantes Santa Pola|p|10|5|9|Santa Pola|,,24,m,3,th,1cj,0|j||1|santa-pola
+a|35w9kz|a|Garbinet - Parque de las Avenidas|38o|4e|3|2|881l|3os|0|1|TP||0|0|Mercadona|v|CEIP Número 56|7|11|12|k|Alicante / Alacant|,,1v,i,o,4q,1i,8|j||1|alicante-alacant
+a|35w96n|p|Las Bayas|1jk|3l|3|2|86wy|4yx|0|1|TP||0|0|Superber|8|CEIP la Baia|r|9i|1|1k|Elche / Elx|,,h8,8s,0,i1,1hp,0|n||1|elche-elx
+a|35w8m6|c|Jubalcoi|1mc|5f|3|2|87i7|57m|0|1|||0|0|Hiperber|65|CEIP La Galia|46|9j|0|3s|Elche / Elx|,,7s,6x,0,7k,1ba,3|b||1|elche-elx
+a|35w81o|a|El Travaló - Martínez Valero|2rg|55|3|3|879a|552|1|1|TJP||0|0|Lidl|2n|CEIP Princesa de Asturias|23|3c|3|2z|Elche / Elx|,,4e,3k,2,4v,1dd,6|h||0|elche-elx
+a|35w81j|c|Pont Nou - Corazón de Jesús|2yy|74|4|3|879l|5fz|1|1|T||0|0|Mercadona|c|CEIP Virgen de l'Assumpció|q|2z|14|3l|Elche / Elx|,,q,21,f,t,1ln,l|i||0|elche-elx
+a|35w7zb|a|Pont Nou - Corazón de Jesús|2yy|74|4|3|879l|5fz|1|1|T||0|0|Mercadona|c|CEIP Virgen de l'Assumpció|q|2z|14|3l|Elche / Elx|,,q,21,f,t,1ln,l|i||0|elche-elx
+a|35w7o2|c|Los Girasoles|3h0|50|4|3|88an|3zj|0|1|TJP||0|0|Mercadona|9|CEIP La Almazara|9|s|16|1x|San Vicente del Raspeig / Sant Vicent del Raspeig|,,2i,k,r,3d,2e,0|j||0|san-vicente-del-raspeig-sant-vicent-del-raspeig
+a|35w5ud|c|Norte|29y|3o|3|3|86qy|4ap|0|1|TP||0|0|ALDI|11|CEIP Ramón Cuesta|c|1x|5|c|Santa Pola|,,21,1n,3,sk,1c2,0|i||1|santa-pola
+a|35w5ba|p|Tómbola|1ky|2z|3|2|882w|3uj|0|1|TJP||37|0|Consum|1u|CEIP Santo Ángel de la Guarda|x|1n|10|z|Alicante / Alacant|,,1f,18,m,83,17,j|h||1|alicante-alacant
+a|35w4rd|c|Divina Pastora|32u|41|4|3|882x|3wc|0|1|TJP||0|0|Dia|y|CEIP Eusebio Sempere|o|2t|3|13|Alicante / Alacant|,,2p,c,b,6r,25,f|h||1|alicante-alacant
+a|35w4du|p|Garbinet - Parque de las Avenidas|31q|3j|3|2|8800|3m0|0|1|TJP||0|0|Lidl|1d|Institut d'Educació Secundària Jai|m|2y|11|a|Alicante / Alacant|,,2x,y,n,3i,14,e|l||1|alicante-alacant
+a|35w33f|c||1ls|50|3|2|89dc|3x7|0|0|T|R|0|0|Masymas|1h|CEIP Eloy Coloma|14|14x|4|4e|Jijona / Xixona|,,2g,x,3,18y,17d,7|10||1|jijona-xixona
+a|35w314|p|Altozano - Conde Lumiares|24e|41|3|2|87zu|3rm|0|1|T||0|0|Mercadona|h|CEIP Gastón Castelló|15|1o|20|k|Alicante / Alacant|,,y,17,h,41,1h,m|i||1|alicante-alacant
+a|35w2yq|a|Garbinet - Parque de las Avenidas|38o|4a|3|2|881o|3ou|0|1|TP||0|0|Mercadona|t|CEIP Número 56|b|11|12|k|Alicante / Alacant|,,1r,l,o,4u,1m,b|j||1|alicante-alacant
+a|35w2eh|p|Playa Muchavista|2yy|37|3|2|88f2|325|0|1|TJP||6y|9q|Lidl|20|Institut Educació Secundària Enric|1v|9s|3|c|El Campello|,,4w,8,d,rh,b,4|s||1|el-campello
+a|35w23e|p|Centro  |1ze|3c|3|2|88bt|3ec|0|1|TJP||1l|92|DIA|b|CEIP Rajoletes|x|22|10|x|Sant Joan d'Alacant|,,31,22,c,i7,8g,7|l||1|sant-joan-d-alacant
+a|35w0pf|c||3e8|65|5|2|8875|5t8|1|0|TJP||0|0|Pepco|8|Institut d'Educació Secundària La |11|2b|5|66|Novelda|,,1n,65,2,8j,1la,0|o||1|novelda
+a|35vzwn|c||334|5k|6|2|890l|3am|0|1|JP||0|0||fj|CEIP San Lorenzo Mártir|44|rf|0|21|Busot|,,ke,ft,0,137,ju,0|z||1|busot
+a|35vzvl|p|Altozano - Conde Lumiares|2b2|46|3|2|87zj|3tn|0|1|T||0|0|Mercadona|o|CEIP Gastón Castelló|1n|20|19|n|Alicante / Alacant|,,w,1k,j,4g,35,m|g||1|alicante-alacant
+a|35w05o|c|Campello pueblo|1qi|32|3|2|88ko|30f|0|1|J||0|0|ALDI|10|CEIP Rafel Altamira|1n|er|1|8|El Campello|,,24,2v,1,x5,24,0|q||0|el-campello
+a|35vzcj|c|Centro  |2vc|3c|4|2|88dt|3fc|0|1|T||0|0|Hiperber|g|CEIP Manuel Antón|1b|3z|7|12|Mutxamel|,,w,1w,m,ju,9t,6|m||0|mutxamel
+a|35vyvu|c|Norte|21m|2t|4|2|86qh|49r|0|1|||0|0|Mercadona|1e|CEIP Cervantes Santa Pola|l|y|5|a|Santa Pola|,,2b,r,3,ta,1ca,0|j||0|santa-pola
+a|35vx33|p|Bonalba - Cotoveta  |2s3|3a|3|2|88oi|3bi|0|1|TJP||0|0|Leo's Shop|2o|CP El Vincle|8p|eo|0|19|Mutxamel|,,9t,97,0,tc,av,0|t||1|mutxamel
+a|35vtys|c|Norte|3gg|6c|3|3|88at|401|0|1|TJP||0|0|ALDI|4|CEIP l'Horta|j|b|16|1z|San Vicente del Raspeig / Sant Vicent del Raspeig|,,2q,z,r,33,2n,1|j||1|san-vicente-del-raspeig-sant-vicent-del-raspeig
+a|35vtjc|c|Pueblo Español - Coveta Fumá|1un|3c|3|2|88mn|2wp|0|1|TJP||0|0|Coveta XI|3g|CEIP Rafel Altamira|5c|im|0|2|El Campello|,,61,10,5,10x,10,0|r||1|el-campello
+a|35vtin|c|Pueblo Español - Coveta Fumá|1un|3c|3|2|88mh|2wc|0|1|TJP||0|0|Coveta XI|3c|CEIP Rafel Altamira|5g|iq|0|1|El Campello|,,66,10,4,10z,w,0|s||1|el-campello

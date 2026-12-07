@@ -1,0 +1,504 @@
+﻿date,city,municipality,type,price,m2,bedrooms,baths,airport_min,taste_index,my_note,url
+2026-11-20,Málaga,Fuengirola,piso,410000,108,3,2,30,57,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191424748/d
+2026-11-20,Málaga,Málaga,piso,300000,112,4,2,22,47,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191428294/d
+2026-11-20,Valencia,Valencia,piso,320000,122,3,2,13,33,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191429132/d
+2026-11-20,Málaga,Benalmádena,piso,430000,114,3,2,23,70,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191429466/d
+2026-11-20,Valencia,Godelleta,casa,255000,120,3,2,23,69,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191429490/d
+2026-11-20,Málaga,Cártama,casa,410000,145,4,2,25,49,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191429581/d
+2026-11-20,Valencia,Llíria,casa,240000,155,4,2,37,66,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191429834/d
+2026-11-20,Valencia,Riba-roja de Túria,piso,225000,111,3,2,17,51,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191429908/d
+2026-11-20,Madrid,Morata de Tajuña,casa,275000,210,4,3,41,80,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191430148/d
+2026-11-20,Alicante,Santa Pola,casa,375000,145,3,2,17,65,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191430375/d
+2026-11-20,Valencia,Albal,piso,270000,103,3,2,23,41,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191430502/d
+2026-11-20,Alicante,Mutxamel,casa,360000,149,3,2,34,61,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191431064/d
+2026-11-20,Madrid,Fuenlabrada,piso,379900,121,3,2,44,67,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191431514/d
+2026-11-20,Madrid,Fuenlabrada,piso,350000,105,4,2,43,56,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191431522/d
+2026-11-20,Madrid,Fuenlabrada,piso,279900,134,3,2,42,33,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191432124/d
+2026-11-20,Alicante,Alicante / Alacant,piso,242000,111,4,2,15,43,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191432886/d
+2026-11-20,Valencia,Puçol,atico,294000,107,3,2,28,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191433459/d
+2026-11-20,Valencia,Puçol,atico,315500,118,3,2,28,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191433480/d
+2026-11-20,Valencia,Puçol,atico,393000,128,3,2,28,100,3,https://www.fotocasa.es/es/comprar/vivienda/x/x/191433496/d
+2026-11-20,Valencia,Puçol,atico,274500,112,3,2,28,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191433497/d
+2026-11-20,Valencia,Puçol,atico,285000,101,3,2,29,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191433521/d
+2026-11-20,Valencia,Puçol,atico,349000,112,3,2,28,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191433537/d
+2026-11-20,Valencia,Puçol,atico,363000,126,3,2,29,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191433556/d
+2026-11-20,Valencia,Puçol,atico,361000,112,3,2,29,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191433601/d
+2026-11-20,Valencia,Puçol,atico,357000,106,3,2,29,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191434240/d
+2026-11-20,Valencia,Puçol,atico,350000,104,3,2,29,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191434241/d
+2026-11-20,Valencia,Puçol,atico,349000,104,3,2,29,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191434279/d
+2026-11-20,Valencia,Puçol,atico,363000,112,3,2,28,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191434459/d
+2026-11-20,Valencia,Puçol,atico,373000,109,3,2,28,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191434524/d
+2026-11-20,Valencia,Puçol,atico,353000,104,3,2,28,100,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191434531/d
+2026-11-20,Málaga,Cártama,casa,375000,147,4,3,24,51,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191435890/d
+2026-11-20,Málaga,Málaga,piso,430000,100,3,2,17,80,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191436213/d
+2026-11-20,Málaga,Fuengirola,piso,410000,108,3,2,29,57,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191437171/d
+2026-11-20,Valencia,Massanassa,piso,314900,105,3,2,19,53,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191438998/d
+2026-11-20,Madrid,Madrid,piso,405000,109,3,2,27,54,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191439082/d
+2026-11-20,Valencia,San Antonio de Benagéber,casa,425000,250,4,3,17,68,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191439340/d
+2026-11-20,Alicante,Alicante / Alacant,piso,283000,132,3,2,21,51,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191439523/d
+2026-11-20,Alicante,Aspe,casa,319900,376,5,2,23,62,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191439867/d
+2026-11-20,Málaga,Cártama,casa,399500,147,4,3,24,65,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191440814/d
+2026-11-20,Valencia,Mislata,piso,295000,103,3,2,11,56,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191440825/d
+2026-11-20,Málaga,Málaga,piso,405000,106,4,2,18,42,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191440981/d
+2026-11-20,Málaga,Benalmádena,piso,425000,155,3,2,33,60,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191441313/d
+2026-11-20,Valencia,Riba-roja de Túria,casa,399000,212,4,3,16,88,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191441471/d
+2026-11-20,Alicante,Alicante / Alacant,piso,310000,139,3,2,18,47,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191441733/d
+2026-11-20,Alicante,Santa Pola,casa,299000,160,3,2,20,83,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191442727/d
+2026-11-20,Málaga,Fuengirola,piso,390000,106,3,2,31,43,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191445095/d
+2026-11-20,Alicante,Alicante / Alacant,piso,326000,117,3,2,14,58,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191445287/d
+2026-11-20,Valencia,La Pobla de Vallbona,casa,420000,133,4,2,24,77,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191445638/d
+2026-11-20,Madrid,Madrid,piso,430000,123,3,2,32,57,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191445884/d
+2026-11-20,Madrid,Fuenlabrada,piso,379900,121,3,2,44,69,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191445957/d
+2026-11-20,Valencia,Vilamarxant,casa,325000,351,7,2,22,73,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191446013/d
+2026-11-20,Alicante,Alicante / Alacant,piso,317000,104,3,2,17,88,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191446302/d
+2026-11-20,Alicante,Alicante / Alacant,piso,395000,122,3,2,23,61,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191446381/d
+2026-11-20,Valencia,La Pobla de Vallbona,casa,389000,210,4,3,20,99,3,https://www.fotocasa.es/es/comprar/vivienda/x/x/191447331/d
+2026-11-20,Alicante,San Vicente del Raspeig,casa,380000,118,3,2,21,74,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191447334/d
+2026-11-20,Madrid,Madrid,piso,325000,151,3,2,24,79,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191447362/d
+2026-11-20,Madrid,Móstoles,piso,349900,120,4,2,39,42,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191447752/d
+2026-11-20,Valencia,Albal,atico,380000,260,3,2,22,70,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191448009/d
+2026-11-20,Alicante,San Vicente del Raspeig,casa,399000,180,3,2,20,62,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191448455/d
+2026-11-20,Alicante,San Vicente del Raspeig,piso,399000,180,4,2,20,56,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191448457/d
+2026-11-20,Valencia,Sagunto / Sagunt,casa,360000,356,6,3,33,56,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191449432/d
+2026-11-20,Valencia,Aldaia,piso,313000,123,4,2,12,54,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191449448/d
+2026-11-20,Valencia,Chiva,casa,345000,134,3,2,19,86,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191449457/d
+2026-11-20,Alicante,Elche / Elx,piso,196000,100,3,2,9,28,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191450191/d
+2026-11-20,Alicante,Jijona / Xixona,casa,259000,230,8,2,40,72,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191450396/d
+2026-11-20,Madrid,Fuenlabrada,piso,357500,118,3,2,41,55,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191450775/d
+2026-11-20,Alicante,Elche / Elx,piso,222000,114,3,2,21,33,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191451140/d
+2026-11-20,Málaga,Cártama,casa,388900,148,4,2,25,50,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191452439/d
+2026-11-20,Valencia,Godelleta,casa,360000,209,4,2,30,70,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191452460/d
+2026-11-20,Valencia,La Pobla de Vallbona,casa,430000,159,5,3,23,47,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191452899/d
+2026-11-20,Alicante,El Campello,atico,329900,101,3,2,28,93,5,https://www.fotocasa.es/es/comprar/vivienda/x/x/191452978/d
+2026-11-20,Málaga,Málaga,casa,345000,162,4,2,13,75,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191453568/d
+2026-11-20,Valencia,Albal,atico,380000,105,3,2,23,88,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191457065/d
+2026-11-20,Alicante,Mutxamel,casa,389000,261,3,2,22,56,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191457293/d
+2026-11-20,Alicante,Alicante / Alacant,piso,325000,105,3,2,13,63,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191457340/d
+2026-11-20,Valencia,Albalat dels Tarongers,casa,365000,196,4,4,35,92,2,https://www.fotocasa.es/es/comprar/vivienda/x/x/191457370/d
+2026-11-20,Madrid,Móstoles,piso,350000,132,4,2,37,53,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191457698/d
+2026-11-20,Madrid,Valdemoro,atico,322000,121,7,2,41,63,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191431179/d
+2026-11-20,Málaga,Fuengirola,piso,349000,108,3,2,29,89,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191428530/d
+2026-11-20,Málaga,Málaga,piso,390000,134,3,2,13,55,,https://www.fotocasa.es/es/comprar/vivienda/x/x/191446541/d
+2026-11-20,Valencia,Llíria,casa,275000,147,3,2,29,75,,https://www.todopisos.es/inmueble/10072742
+2026-11-20,Madrid,Móstoles,piso,300000,131,3,2,39,35,,https://www.todopisos.es/inmueble/10073914
+2026-11-20,Valencia,Alaquàs,atico,334990,135,4,2,14,48,,https://www.todopisos.es/inmueble/10076356
+2026-11-20,Madrid,Torrejón de Ardoz,piso,425000,144,4,2,18,50,,https://www.todopisos.es/inmueble/10076504
+2026-11-20,Valencia,Paterna,piso,245000,141,3,2,16,50,,https://www.todopisos.es/inmueble/10077918
+2026-11-20,Valencia,Olocau,casa,375000,317,3,2,36,78,,https://www.todopisos.es/inmueble/10078194
+2026-11-20,Valencia,Rafelbunyol,atico,305000,105,3,2,25,48,,https://www.todopisos.es/inmueble/10081121
+2026-11-20,Valencia,Llíria,casa,175000,102,3,2,26,44,,https://www.todopisos.es/inmueble/10082017
+2026-11-20,Málaga,Fuengirola,atico,329000,120,3,2,31,78,,https://www.todopisos.es/inmueble/10082690
+2026-11-20,Málaga,Fuengirola,atico,323900,118,3,2,31,78,,https://www.todopisos.es/inmueble/10082691
+2026-11-20,Málaga,Rincón de la Victoria,atico,408000,120,3,2,42,79,,https://www.todopisos.es/inmueble/10082945
+2026-11-20,Málaga,Mijas,casa,415000,126,4,2,30,80,,https://www.todopisos.es/inmueble/10083236
+2026-11-20,Málaga,Rincón de la Victoria,piso,328000,117,3,2,42,52,,https://www.todopisos.es/inmueble/10083591
+2026-11-20,Valencia,Llíria,casa,320000,152,4,2,33,92,4,https://www.todopisos.es/inmueble/10084861
+2026-11-21,Valencia,Chiva,casa,350000,376,5,4,28,91,4,https://www.todopisos.es/inmueble/10090590
+2026-11-21,Málaga,Torremolinos,piso,395000,115,3,2,22,83,3,https://www.fotocasa.es/es/comprar/vivienda/x/x/191459063/d
+2026-11-21,Málaga,Alhaurín de la Torre,piso,350000,124,3,2,20,75,4,https://www.todopisos.es/inmueble/10086973
+2026-11-21,Alicante,Alicante / Alacant,casa,325000,160,3,2,18,74,2,https://www.fotocasa.es/es/comprar/vivienda/x/x/191462817/d
+2026-11-21,Málaga,Coín,casa,399500,129,3,2,38,74,3,https://www.todopisos.es/inmueble/10091045
+2026-11-21,Madrid,Madrid,piso,380000,127,4,2,16,52,2,https://www.fotocasa.es/es/comprar/vivienda/x/x/191463475/d
+2026-11-21,Valencia,Valencia,piso,295000,110,4,2,15,42,2,https://www.todopisos.es/inmueble/10087338
+2026-11-21,Valencia,Valencia,piso,420000,112,3,2,17,42,2,https://www.todopisos.es/inmueble/10089983
+2026-11-21,Málaga,Fuengirola,piso,375000,114,3,2,29,31,2,https://www.todopisos.es/inmueble/10091046
+2026-11-22,Alicante,Elche,atico,319900,122,3,2,19,65,4,https://www.todopisos.es/inmueble/10091734
+2026-11-22,Alicante,Alicante / Alacant,piso,260000,120,3,2,19,59,2,https://www.todopisos.es/inmueble/10091754
+2026-11-22,Málaga,Fuengirola,piso,380000,105,3,2,30,58,3,https://www.fotocasa.es/es/comprar/vivienda/x/x/191468002/d
+2026-11-22,Alicante,Alicante / Alacant,piso,280000,129,3,2,16,54,2,https://www.todopisos.es/inmueble/10091687
+2026-11-28,Alicante,Alicante,atico,445000,211,4,3,17,100,,https://www.yaencontre.com/venta/piso/inmueble-52435-113188999
+2026-11-28,Málaga,Málaga,casa,499000,226,3,3,15,96,,https://www.fotocasa.es/es/comprar/vivienda/malaga-capital/x/191496020/d
+2026-11-28,Alicante,Elche,casa,470000,350,4,3,15,100,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191506224/d
+2026-11-28,Valencia,Manises,casa,325000,314,3,3,7,100,,https://www.fotocasa.es/es/comprar/vivienda/manises/x/191516469/d
+2026-11-28,Valencia,La Pobla de Vallbona,casa,475000,332,4,2,21,100,,https://www.yaencontre.com/venta/casa/inmueble-94531-112958549
+2026-11-28,Valencia,Llíria,casa,496000,496,5,3,39,100,,https://www.fotocasa.es/es/comprar/vivienda/pedralba/x/191496327/d
+2026-11-28,Valencia,Torrent,casa,322000,320,5,3,28,100,,https://www.fotocasa.es/es/comprar/vivienda/montserrat/x/191495763/d
+2026-11-28,Alicante,Santa Pola,casa,500000,241,3,2,13,100,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191506897/d
+2026-11-28,Valencia,Llíria,casa,242000,217,4,2,36,98,,https://www.yaencontre.com/venta/casa/inmueble-56234-113146052
+2026-11-28,Valencia,Torrent,casa,322000,230,5,3,25,100,,https://www.yaencontre.com/venta/casa/inmueble-41114-113167623
+2026-11-28,Málaga,Coín,casa,434000,300,3,2,48,100,,https://www.yaencontre.com/venta/casa/inmueble-69498-113114285
+2026-11-28,Alicante,Santa Pola,casa,448000,107,3,2,17,89,,https://www.todopisos.es/inmueble/10098009
+2026-11-28,Valencia,Torrent,casa,460000,280,4,2,26,100,,https://www.fotocasa.es/es/comprar/vivienda/montserrat/x/191520027/d
+2026-11-28,Alicante,San Vicente del Raspeig,casa,485000,404,6,3,20,99,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191502875/d
+2026-11-28,Alicante,Elche,casa,430000,200,5,3,18,96,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191472575/d
+2026-11-28,Valencia,Riba-roja de Túria,casa,465000,155,4,3,16,100,,https://www.fotocasa.es/es/comprar/vivienda/riba-roja-de-turia/x/191489159/d
+2026-11-28,Valencia,San Antonio de Benagéber,casa,465000,234,4,3,18,98,,https://www.fotocasa.es/es/comprar/vivienda/san-antonio-de-benageber/x/191486766/d
+2026-11-28,Valencia,Torrent,casa,490000,260,4,3,23,100,,https://www.fotocasa.es/es/comprar/vivienda/chiva/x/191484402/d
+2026-11-28,Alicante,El Campello,casa,469000,280,4,4,29,100,,https://www.fotocasa.es/es/comprar/vivienda/el-campello/x/191516121/d
+2026-11-28,Valencia,Bétera,casa,340000,243,4,2,24,90,,https://www.fotocasa.es/es/comprar/vivienda/betera/x/191472127/d
+2026-11-28,Valencia,Benaguasil,casa,230000,150,3,2,22,87,,https://www.fotocasa.es/es/comprar/vivienda/vilamarxant/x/191514973/d
+2026-11-28,Valencia,Torrent,casa,359900,250,4,4,25,100,,https://www.fotocasa.es/es/comprar/vivienda/chiva/x/191498448/d
+2026-11-28,Alicante,Mutxamel,casa,390000,221,3,2,34,91,,https://www.fotocasa.es/es/comprar/vivienda/mutxamel/x/191494590/d
+2026-11-28,Valencia,Torrent,casa,440000,237,3,3,28,100,,https://www.fotocasa.es/es/comprar/vivienda/chiva/x/191500011/d
+2026-11-28,Alicante,Santa Pola,casa,448000,108,4,3,14,83,,https://www.yaencontre.com/venta/casa/inmueble-53445-113177282
+2026-11-28,Madrid,Valdemoro,casa,459900,202,4,3,51,100,,https://www.fotocasa.es/es/comprar/vivienda/valdemoro/x/191495601/d
+2026-11-28,Valencia,L'Eliana,casa,449000,227,4,3,20,93,,https://www.fotocasa.es/es/comprar/vivienda/l-eliana/x/191477966/d
+2026-11-28,Madrid,Arganda del Rey,casa,495000,241,5,3,32,90,,https://www.fotocasa.es/es/comprar/vivienda/arganda-del-rey/x/191477491/d
+2026-11-28,Valencia,Bétera,casa,500000,150,4,3,17,96,,https://www.fotocasa.es/es/comprar/vivienda/betera/x/191486752/d
+2026-11-28,Málaga,Coín,casa,349000,245,4,2,51,86,,https://www.fotocasa.es/es/comprar/vivienda/coin/x/191470080/d
+2026-11-28,Málaga,Mijas,piso,410000,139,3,2,30,79,,https://www.todopisos.es/inmueble/10095275
+2026-11-28,Madrid,San Sebastián de los Reyes,casa,449000,162,4,2,54,86,,https://www.yaencontre.com/venta/casa/inmueble-38985-113156667
+2026-11-28,Málaga,Mijas,casa,450000,206,3,2,38,88,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191514088/d
+2026-11-28,Málaga,Vélez-Málaga,casa,450000,220,3,2,54,88,,https://www.fotocasa.es/es/comprar/vivienda/velez-malaga/x/191503996/d
+2026-11-28,Alicante,Alicante,casa,450000,125,4,2,19,88,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191489683/d
+2026-11-28,Alicante,Busot,casa,460000,165,5,3,40,97,,https://www.fotocasa.es/es/comprar/vivienda/busot/x/191479017/d
+2026-11-28,Valencia,Bétera,casa,469500,160,5,3,17,83,,https://www.fotocasa.es/es/comprar/vivienda/betera/x/191505472/d
+2026-11-28,Alicante,Mutxamel,casa,480000,201,3,2,25,83,,https://www.fotocasa.es/es/comprar/vivienda/mutxamel/x/191510947/d
+2026-11-28,Alicante,Sant Joan d'Alacant,casa,486000,210,4,3,24,86,,https://www.fotocasa.es/es/comprar/vivienda/sant-joan-d-alacant/x/191473901/d
+2026-11-28,Alicante,Elche,casa,399900,172,4,2,18,76,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191503493/d
+2026-11-28,Valencia,La Pobla de Vallbona,casa,450000,156,3,3,26,88,,https://www.fotocasa.es/es/comprar/vivienda/la-pobla-de-vallbona/x/191517708/d
+2026-11-28,Alicante,Alicante,casa,399000,137,4,3,17,83,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191506142/d
+2026-11-28,Málaga,Mijas,piso,438000,132,3,2,40,78,,https://www.todopisos.es/inmueble/10095305
+2026-11-28,Madrid,Rivas-Vaciamadrid,atico,462000,139,3,2,32,82,,https://www.fotocasa.es/es/comprar/vivienda/rivas-vaciamadrid/x/191517993/d
+2026-11-28,Madrid,Parla,casa,465000,197,4,3,44,97,,https://www.fotocasa.es/es/comprar/vivienda/parla/x/191499994/d
+2026-11-28,Málaga,Mijas,piso,479000,132,3,2,40,78,,https://www.todopisos.es/inmueble/10095307
+2026-11-28,Madrid,Arganda del Rey,atico,495000,139,4,2,38,91,,https://www.yaencontre.com/venta/piso/inmueble-u13574229_57971160
+2026-11-28,Málaga,Torrox,casa,495000,208,4,3,66,89,,https://www.todopisos.es/inmueble/10096272
+2026-11-28,Alicante,Alicante,casa,375000,137,3,3,17,80,,https://www.todopisos.es/inmueble/10098708
+2026-11-28,Málaga,Mijas,casa,445500,159,3,2,29,72,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191485486/d
+2026-11-28,Valencia,Náquera,casa,450000,190,4,3,31,83,,https://www.fotocasa.es/es/comprar/vivienda/naquera/x/191495278/d
+2026-11-28,Alicante,Elche,casa,452000,150,4,3,20,83,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191520515/d
+2026-11-28,Alicante,Santa Pola,casa,349000,133,3,2,14,75,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191488551/d
+2026-11-28,Alicante,Alicante,casa,375000,100,3,2,15,74,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191507978/d
+2026-11-28,Madrid,Alcalá de Henares,casa,427800,136,3,2,44,87,,https://www.fotocasa.es/es/comprar/vivienda/serracines/x/191496843/d
+2026-11-28,Alicante,Mutxamel,casa,440000,186,3,2,25,76,,https://www.fotocasa.es/es/comprar/vivienda/mutxamel/x/191481246/d
+2026-11-28,Alicante,Mutxamel,casa,465000,112,3,2,32,74,,https://www.fotocasa.es/es/comprar/vivienda/mutxamel/x/191508134/d
+2026-11-28,Valencia,Torrent,casa,315000,138,4,3,25,90,,https://www.fotocasa.es/es/comprar/vivienda/chiva/x/191489797/d
+2026-11-28,Alicante,Elche,casa,380000,158,3,2,24,76,,https://www.fotocasa.es/es/comprar/vivienda/aspe/x/191524386/d
+2026-11-28,Málaga,Vélez-Málaga,casa,450000,228,3,2,55,80,,https://www.fotocasa.es/es/comprar/vivienda/velez-malaga/x/191477754/d
+2026-11-28,Valencia,Náquera,atico,270000,204,3,2,28,87,,https://www.yaencontre.com/venta/piso/inmueble-42418-112648364
+2026-11-28,Málaga,Fuengirola,piso,324000,127,3,2,34,91,,https://www.fotocasa.es/es/comprar/vivienda/fuengirola/x/191517036/d
+2026-11-28,Alicante,Alicante,casa,325000,160,3,2,18,70,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191523689/d
+2026-11-28,Valencia,Albal,atico,380000,105,3,2,23,74,,https://www.fotocasa.es/es/comprar/vivienda/albal/x/191473906/d
+2026-11-28,Madrid,Rivas-Vaciamadrid,piso,390000,160,3,2,33,66,,https://www.fotocasa.es/es/comprar/vivienda/rivas-vaciamadrid/x/191471678/d
+2026-11-28,Madrid,Madrid,atico,465000,112,3,3,23,89,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191518376/d
+2026-11-28,Valencia,Llíria,casa,299000,145,3,3,31,78,,https://www.yaencontre.com/venta/casa/inmueble-52813-113153499
+2026-11-28,Alicante,Santa Pola,piso,345000,118,3,2,21,67,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191511743/d
+2026-11-28,Alicante,Santa Pola,piso,375000,118,3,2,21,63,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191475452/d
+2026-11-28,Madrid,Navalcarnero,casa,400000,222,3,3,57,85,,https://www.fotocasa.es/es/comprar/vivienda/navalcarnero/x/191472391/d
+2026-11-28,Málaga,Torremolinos,piso,493000,122,3,2,15,63,,https://www.todopisos.es/inmueble/10096274
+2026-11-28,Alicante,Santa Pola,piso,345000,136,3,2,21,80,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191474560/d
+2026-11-28,Madrid,Rivas-Vaciamadrid,casa,465000,263,4,3,28,83,,https://www.fotocasa.es/es/comprar/vivienda/mejorada-del-campo/x/191517963/d
+2026-11-28,Málaga,Fuengirola,piso,480000,111,3,2,28,74,,https://www.todopisos.es/inmueble/10093964
+2026-11-28,Alicante,Elche,casa,489000,155,3,2,24,66,,https://www.todopisos.es/inmueble/10097413
+2026-11-28,Málaga,Mijas,casa,495000,124,3,2,39,77,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191521273/d
+2026-11-28,Valencia,Godella,casa,500000,340,4,4,17,86,,https://www.todopisos.es/inmueble/10095000
+2026-11-28,Alicante,Santa Pola,piso,345000,117,3,2,22,81,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191492090/d
+2026-11-28,Madrid,Parla,casa,449900,169,4,3,46,85,,https://www.yaencontre.com/venta/casa/inmueble-91309-113118256
+2026-11-28,Valencia,Puçol,piso,275000,130,3,2,33,69,,https://www.fotocasa.es/es/comprar/vivienda/sagunto-sagunt/x/191493005/d
+2026-11-28,Alicante,Alicante,atico,319000,116,3,2,13,82,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191494694/d
+2026-11-28,Valencia,Alaquàs,atico,355000,156,4,2,13,86,,https://www.fotocasa.es/es/comprar/vivienda/alaquas/x/191496090/d
+2026-11-28,Valencia,Mislata,piso,478000,119,3,2,15,76,,https://www.fotocasa.es/es/comprar/vivienda/mislata/x/191498202/d
+2026-11-28,Málaga,Vélez-Málaga,atico,484900,125,4,2,58,89,,https://www.yaencontre.com/venta/piso/inmueble-91004-113180736
+2026-11-28,Alicante,Alicante,casa,373500,228,3,3,18,84,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191478663/d
+2026-11-28,Alicante,Alicante,piso,395000,158,3,2,14,69,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191487873/d
+2026-11-28,Alicante,Sant Joan d'Alacant,atico,420000,170,3,2,24,74,,https://www.fotocasa.es/es/comprar/vivienda/sant-joan-d-alacant/x/191475493/d
+2026-11-28,Málaga,Benalmádena,atico,495000,160,4,3,24,90,,https://www.fotocasa.es/es/comprar/vivienda/benalmadena/x/191505758/d
+2026-11-28,Alicante,Santa Pola,casa,309000,115,4,2,20,66,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191510261/d
+2026-11-28,Valencia,Alaquàs,atico,355000,160,4,2,14,80,,https://www.fotocasa.es/es/comprar/vivienda/alaquas/x/191521875/d
+2026-11-28,Valencia,Bétera,atico,399000,175,3,3,22,85,,https://www.todopisos.es/inmueble/10093499
+2026-11-28,Madrid,Torrejón de Ardoz,piso,420000,179,4,2,22,57,,https://www.fotocasa.es/es/comprar/vivienda/torrejon-de-ardoz/x/191472554/d
+2026-11-28,Valencia,Massalfassar,piso,440000,180,3,3,28,70,,https://www.fotocasa.es/es/comprar/vivienda/massalfassar/x/191509933/d
+2026-11-28,Alicante,Alicante,atico,456500,114,4,2,19,84,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191508119/d
+2026-11-28,Alicante,Elche,atico,465000,168,3,2,28,91,,https://www.fotocasa.es/es/comprar/vivienda/monforte-del-cid/x/191500206/d
+2026-11-28,Valencia,Godella,casa,500000,340,4,4,17,84,,https://www.fotocasa.es/es/comprar/vivienda/godella/x/191470216/d
+2026-11-28,Málaga,Vélez-Málaga,piso,270000,102,3,2,56,71,,https://www.todopisos.es/inmueble/10094335
+2026-11-28,Valencia,Torrent,casa,320000,220,3,2,17,74,,https://www.fotocasa.es/es/comprar/vivienda/torrent/x/191522105/d
+2026-11-28,Alicante,Elche,atico,400000,130,3,2,19,80,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191469592/d
+2026-11-28,Madrid,Alcalá de Henares,atico,420000,154,3,3,34,86,,https://www.fotocasa.es/es/comprar/vivienda/villalbilla/x/191476265/d
+2026-11-28,Madrid,Humanes de Madrid,casa,495000,221,4,3,52,87,,https://www.fotocasa.es/es/comprar/vivienda/humanes-de-madrid/x/191487513/d
+2026-11-28,Málaga,Mijas,casa,495000,140,3,3,41,68,,https://www.yaencontre.com/venta/casa/inmueble-42694-112028354
+2026-11-28,Valencia,Náquera,casa,219000,120,3,3,38,70,,https://www.todopisos.es/inmueble/10097002
+2026-11-28,Valencia,Catarroja,casa,339000,250,4,3,21,73,,https://www.fotocasa.es/es/comprar/vivienda/catarroja/x/191493447/d
+2026-11-28,Madrid,Parla,casa,355000,280,5,5,54,81,,https://www.fotocasa.es/es/comprar/vivienda/parla/x/191508711/d
+2026-11-28,Málaga,Mijas,atico,420000,232,3,2,30,84,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191518213/d
+2026-11-28,Málaga,Mijas,atico,420000,232,3,2,33,85,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191517143/d
+2026-11-28,Valencia,L'Eliana,casa,449900,225,5,4,20,77,,https://www.fotocasa.es/es/comprar/vivienda/l-eliana/x/191490267/d
+2026-11-28,Madrid,Leganés,piso,499900,166,3,2,36,61,,https://www.fotocasa.es/es/comprar/vivienda/leganes/x/191491512/d
+2026-11-28,Málaga,Pizarra,casa,299500,200,3,2,59,82,,https://www.fotocasa.es/es/comprar/vivienda/alora/x/191496978/d
+2026-11-28,Alicante,Alicante,atico,325000,160,3,2,18,73,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191474684/d
+2026-11-28,Valencia,Albal,casa,350000,163,4,2,23,,,https://www.fotocasa.es/es/comprar/vivienda/albal/x/191493488/d
+2026-11-28,Madrid,Batres,casa,366900,140,3,2,58,78,,https://www.fotocasa.es/es/comprar/vivienda/batres/x/191475009/d
+2026-11-28,Alicante,Alicante,casa,480000,275,6,4,18,77,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191501903/d
+2026-11-28,Madrid,Leganés,piso,499900,115,3,2,36,63,,https://www.fotocasa.es/es/comprar/vivienda/leganes/x/191494383/d
+2026-11-28,Málaga,Pizarra,casa,360000,174,4,2,64,77,,https://www.fotocasa.es/es/comprar/vivienda/alora/x/191520745/d
+2026-11-28,Málaga,Torremolinos,piso,394000,146,3,2,19,65,,https://www.fotocasa.es/es/comprar/vivienda/torremolinos/x/191514420/d
+2026-11-28,Valencia,Torrent,casa,399000,221,4,3,22,77,,https://www.fotocasa.es/es/comprar/vivienda/torrent/x/191516942/d
+2026-11-28,Alicante,Alicante,piso,449000,118,4,2,29,68,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191497757/d
+2026-11-28,Málaga,Vélez-Málaga,casa,468000,148,3,3,58,79,,https://www.fotocasa.es/es/comprar/vivienda/velez-malaga/x/191489101/d
+2026-11-28,Alicante,Elche,casa,199000,140,4,2,20,62,,https://www.yaencontre.com/venta/casa/inmueble-37953-113177750
+2026-11-28,Málaga,Benalmádena,atico,460000,178,5,4,21,75,,https://www.fotocasa.es/es/comprar/vivienda/benalmadena/x/191498596/d
+2026-11-28,Málaga,Vélez-Málaga,casa,466300,138,4,3,55,73,,https://www.fotocasa.es/es/comprar/vivienda/velez-malaga/x/191510199/d
+2026-11-28,Valencia,Puçol,casa,330000,194,5,3,31,78,,https://www.fotocasa.es/es/comprar/vivienda/pucol/x/191509876/d
+2026-11-28,Málaga,Torremolinos,piso,425000,110,3,2,24,65,,https://www.fotocasa.es/es/comprar/vivienda/torremolinos/x/191495078/d
+2026-11-28,Málaga,Mijas,atico,427000,112,3,2,39,80,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191484451/d
+2026-11-28,Valencia,Alfafar,casa,439900,147,4,2,21,66,,https://www.fotocasa.es/es/comprar/vivienda/alfafar/x/191489510/d
+2026-11-28,Alicante,Santa Pola,atico,475000,118,3,2,40,67,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191511744/d
+2026-11-28,Málaga,Benalmádena,piso,479900,110,3,2,31,60,,https://www.yaencontre.com/venta/piso/inmueble-43283-113181966
+2026-11-28,Málaga,Rincón de la Victoria,casa,498000,140,3,3,45,77,,https://www.fotocasa.es/es/comprar/vivienda/rincon-de-la-victoria/x/191522713/d
+2026-11-28,Alicante,Alicante,piso,280000,106,4,2,19,59,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191485767/d
+2026-11-28,Valencia,Valencia,piso,290000,148,4,2,16,62,,https://www.yaencontre.com/venta/piso/inmueble-76294-113176989
+2026-11-28,Málaga,Málaga,piso,450000,110,3,2,25,65,,https://www.fotocasa.es/es/comprar/vivienda/malaga-capital/x/191487570/d
+2026-11-28,Málaga,Torremolinos,piso,456500,114,3,2,24,56,,https://www.fotocasa.es/es/comprar/vivienda/torremolinos/x/191504918/d
+2026-11-28,Alicante,San Vicente del Raspeig,casa,460000,334,7,6,20,81,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191509113/d
+2026-11-28,Málaga,Málaga,casa,492000,140,3,3,18,75,,https://www.fotocasa.es/es/comprar/vivienda/malaga-capital/x/191519397/d
+2026-11-28,Valencia,Llíria,casa,250000,150,4,2,31,64,,https://www.fotocasa.es/es/comprar/vivienda/domeno/x/191496973/d
+2026-11-28,Alicante,San Vicente del Raspeig,casa,365000,164,3,2,18,58,,https://www.yaencontre.com/venta/casa/inmueble-4535-113175191
+2026-11-28,Málaga,Fuengirola,piso,387500,121,3,2,33,63,,https://www.fotocasa.es/es/comprar/vivienda/fuengirola/x/191485661/d
+2026-11-28,Málaga,Pizarra,casa,410000,150,4,2,49,71,,https://www.fotocasa.es/es/comprar/vivienda/alora/x/191492111/d
+2026-11-28,Alicante,Santa Pola,casa,489000,112,4,3,22,77,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191473949/d
+2026-11-28,Alicante,Alicante,piso,255000,126,4,2,20,48,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191514021/d
+2026-11-28,Málaga,Fuengirola,atico,324000,127,3,2,28,74,,https://www.fotocasa.es/es/comprar/vivienda/fuengirola/x/191489858/d
+2026-11-28,Valencia,Riba-roja de Túria,casa,330000,125,4,3,30,72,,https://www.fotocasa.es/es/comprar/vivienda/vilamarxant/x/191498437/d
+2026-11-28,Valencia,Tavernes Blanques,casa,348000,123,5,3,21,70,,https://www.fotocasa.es/es/comprar/vivienda/tavernes-blanques/x/191519436/d
+2026-11-28,Alicante,Santa Pola,casa,349000,106,3,3,23,72,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191497037/d
+2026-11-28,Alicante,Alicante,piso,410000,121,3,2,24,57,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191498799/d
+2026-11-28,Madrid,Valdemoro,piso,430000,136,4,2,48,60,,https://www.fotocasa.es/es/comprar/vivienda/valdemoro/x/191514802/d
+2026-11-28,Málaga,Málaga,piso,470000,100,3,2,15,56,,https://www.fotocasa.es/es/comprar/vivienda/malaga-capital/x/191485861/d
+2026-11-28,Valencia,Llíria,casa,155000,154,3,2,35,62,,https://www.fotocasa.es/es/comprar/vivienda/olocau/x/191509378/d
+2026-11-28,Madrid,Torrejón de la Calzada,casa,350000,190,4,2,51,71,,https://www.fotocasa.es/es/comprar/vivienda/torrejon-de-la-calzada/x/191522575/d
+2026-11-28,Málaga,Mijas,piso,359000,107,3,2,39,53,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191469639/d
+2026-11-28,Madrid,Las Rozas de Madrid,piso,369000,133,3,2,65,61,,https://www.fotocasa.es/es/comprar/vivienda/collado-villalba/x/191510449/d
+2026-11-28,Valencia,Puçol,casa,379900,164,3,2,28,65,,https://www.fotocasa.es/es/comprar/vivienda/pucol/x/191522327/d
+2026-11-28,Alicante,Santa Pola,piso,475000,117,3,2,48,69,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191498040/d
+2026-11-28,Madrid,Getafe,piso,500000,102,3,2,33,51,,https://www.fotocasa.es/es/comprar/vivienda/getafe/x/191483487/d
+2026-11-28,Madrid,Alcalá de Henares,casa,202000,130,3,2,29,56,,https://www.fotocasa.es/es/comprar/vivienda/daganzo-de-arriba/x/191492257/d
+2026-11-28,Valencia,Massamagrell,piso,295000,104,3,2,26,66,,https://www.fotocasa.es/es/comprar/vivienda/la-pobla-de-farnals/x/191475860/d
+2026-11-28,Alicante,Alicante,piso,320000,151,4,2,13,57,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191490919/d
+2026-11-28,Madrid,Valdemoro,piso,405000,149,3,2,46,61,,https://www.fotocasa.es/es/comprar/vivienda/valdemoro/x/191508627/d
+2026-11-28,Málaga,Mijas,atico,420000,114,3,2,33,70,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191510978/d
+2026-11-28,Alicante,Santa Pola,casa,300000,130,5,2,22,60,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191464472/d
+2026-11-28,Málaga,Cártama,casa,339900,123,3,2,25,63,,https://www.fotocasa.es/es/comprar/vivienda/cartama/x/191518063/d
+2026-11-28,Málaga,Benalmádena,piso,410000,120,3,2,24,49,,https://www.yaencontre.com/venta/piso/inmueble-82441-113156235
+2026-11-28,Málaga,Fuengirola,piso,415000,104,3,2,30,54,,https://www.fotocasa.es/es/comprar/vivienda/fuengirola/x/191480471/d
+2026-11-28,Madrid,Alcalá de Henares,piso,440000,114,3,2,25,47,,https://www.fotocasa.es/es/comprar/vivienda/alcala-de-henares/x/191518025/d
+2026-11-28,Málaga,Mijas,atico,495000,117,3,2,55,69,,https://www.todopisos.es/inmueble/10093675
+2026-11-28,Madrid,Arganda del Rey,casa,190000,180,4,3,61,68,,https://www.yaencontre.com/venta/casa/inmueble-38957-113179217
+2026-11-28,Alicante,San Vicente del Raspeig,piso,320000,120,4,2,20,50,,https://www.fotocasa.es/es/comprar/vivienda/san-vicente-del-raspeig-sant-vicent-del-raspeig/x/191523629/d
+2026-11-28,Alicante,Alicante,piso,326000,117,3,2,14,50,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191495439/d
+2026-11-28,Valencia,Alaquàs,piso,355000,145,4,2,13,42,,https://www.yaencontre.com/venta/piso/inmueble-86652-113160601
+2026-11-28,Madrid,Fuenlabrada,piso,386000,112,4,2,40,57,,https://www.fotocasa.es/es/comprar/vivienda/fuenlabrada/x/191522571/d
+2026-11-28,Málaga,Mijas,piso,485000,132,3,3,30,59,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191469174/d
+2026-11-28,Málaga,Benalmádena,piso,490000,156,3,2,30,50,,https://www.fotocasa.es/es/comprar/vivienda/benalmadena/x/191505282/d
+2026-11-28,Madrid,Valdemoro,atico,336000,128,4,3,45,66,,https://www.fotocasa.es/es/comprar/vivienda/valdemoro/x/191474593/d
+2026-11-28,Madrid,Fuenlabrada,piso,359900,135,3,2,43,49,,https://www.fotocasa.es/es/comprar/vivienda/fuenlabrada/x/191505963/d
+2026-11-28,Alicante,Elche,piso,364000,114,3,2,18,47,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191479000/d
+2026-11-28,Alicante,Sant Joan d'Alacant,atico,380000,116,3,2,24,63,,https://www.fotocasa.es/es/comprar/vivienda/sant-joan-d-alacant/x/191505653/d
+2026-11-28,Madrid,Arroyomolinos,piso,425000,161,3,3,52,59,,https://www.fotocasa.es/es/comprar/vivienda/arroyomolinos-(madrid)/x/191491114/d
+2026-11-28,Alicante,Alicante,piso,190000,102,3,2,19,51,,https://www.fotocasa.es/es/comprar/vivienda/san-vicente-del-raspeig-sant-vicent-del-raspeig/x/191479021/d
+2026-11-28,Málaga,Málaga,piso,359000,100,3,2,16,51,,https://www.yaencontre.com/venta/piso/inmueble-51298-113177489
+2026-11-28,Alicante,Alicante,piso,365000,159,4,2,19,54,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191493155/d
+2026-11-28,Valencia,Valencia,piso,380000,107,3,2,16,47,,https://www.fotocasa.es/es/comprar/vivienda/valencia-capital/x/191507984/d
+2026-11-28,Madrid,Leganés,piso,397000,154,3,2,33,52,,https://www.fotocasa.es/es/comprar/vivienda/leganes/x/191494457/d
+2026-11-28,Málaga,Torremolinos,piso,420000,101,4,2,16,43,,https://www.fotocasa.es/es/comprar/vivienda/torremolinos/x/191516826/d
+2026-11-28,Málaga,Mijas,piso,420000,114,3,2,35,71,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191510831/d
+2026-11-28,Alicante,Alicante,piso,456500,117,4,2,17,50,,https://www.yaencontre.com/venta/piso/inmueble-91184-113175639
+2026-11-28,Madrid,Madrid,piso,465000,145,3,2,18,45,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191474936/d
+2026-11-28,Valencia,Paterna,piso,465000,185,4,2,15,54,,https://www.fotocasa.es/es/comprar/vivienda/paterna/x/191518863/d
+2026-11-28,Alicante,Alicante,piso,140000,100,4,2,22,49,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191509212/d
+2026-11-28,Alicante,Alicante,piso,296700,121,4,2,17,52,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191475071/d
+2026-11-28,Madrid,Madrid,atico,298000,135,3,2,25,47,,https://www.yaencontre.com/venta/piso/inmueble-u15742398_57969673
+2026-11-28,Madrid,Parla,piso,330000,158,3,2,54,47,,https://www.fotocasa.es/es/comprar/vivienda/parla/x/191498401/d
+2026-11-28,Alicante,Alicante,piso,430000,215,6,2,19,50,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191489729/d
+2026-11-28,Málaga,Mijas,piso,449000,155,3,2,54,57,,https://www.fotocasa.es/es/comprar/vivienda/marbella/x/191477187/d
+2026-11-28,Alicante,Alicante,piso,218000,132,4,2,19,48,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191499393/d
+2026-11-28,Alicante,Alicante,piso,240000,119,4,2,18,47,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191474915/d
+2026-11-28,Madrid,Alcalá de Henares,piso,279000,127,3,2,36,43,,https://www.yaencontre.com/venta/piso/inmueble-39529-113177663
+2026-11-28,Alicante,Alicante,piso,285000,112,3,2,21,45,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191489301/d
+2026-11-28,Alicante,El Campello,piso,309000,100,3,2,30,50,,https://www.fotocasa.es/es/comprar/vivienda/el-campello/x/191477318/d
+2026-11-28,Málaga,Vélez-Málaga,piso,349000,113,3,2,58,56,,https://www.fotocasa.es/es/comprar/vivienda/velez-malaga/x/191472826/d
+2026-11-28,Madrid,Madrid,piso,429000,124,3,2,29,46,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191522886/d
+2026-11-28,Málaga,Benalmádena,piso,430000,114,3,2,23,46,,https://www.fotocasa.es/es/comprar/vivienda/benalmadena/x/191514793/d
+2026-11-28,Alicante,Elche,piso,195000,120,3,2,21,44,,https://www.fotocasa.es/es/comprar/vivienda/elche-elx/x/191476668/d
+2026-11-28,Madrid,Madrid,piso,300000,132,3,2,23,40,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191477234/d
+2026-11-28,Valencia,Valencia,piso,385000,110,4,2,15,47,,https://www.fotocasa.es/es/comprar/vivienda/valencia-capital/x/191500124/d
+2026-11-28,Málaga,Benalmádena,piso,390000,109,3,2,25,52,,https://www.fotocasa.es/es/comprar/vivienda/benalmadena/x/191514638/d
+2026-11-28,Madrid,Torrejón de Ardoz,piso,398600,105,3,2,23,41,,https://www.todopisos.es/inmueble/10096958
+2026-11-28,Madrid,Torrejón de Ardoz,piso,410000,138,4,2,21,42,,https://www.fotocasa.es/es/comprar/vivienda/torrejon-de-ardoz/x/191521193/d
+2026-11-28,Madrid,Madrid,piso,499000,143,3,2,27,34,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191507420/d
+2026-11-28,Alicante,Alicante,piso,259000,140,4,2,18,41,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191509099/d
+2026-11-28,Alicante,Santa Pola,piso,266000,114,3,2,20,48,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191521662/d
+2026-11-28,Málaga,Málaga,piso,480000,158,3,2,18,42,,https://www.fotocasa.es/es/comprar/vivienda/malaga-capital/x/191477044/d
+2026-11-28,Valencia,Puçol,piso,239900,142,3,2,35,40,,https://www.fotocasa.es/es/comprar/vivienda/sagunto-sagunt/x/191477774/d
+2026-11-28,Alicante,Alicante,piso,242000,111,4,2,14,38,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191467224/d
+2026-11-28,Valencia,Catarroja,piso,250000,109,3,2,22,43,,https://www.fotocasa.es/es/comprar/vivienda/catarroja/x/191499670/d
+2026-11-28,Alicante,Alicante,piso,286000,141,3,2,21,39,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191475832/d
+2026-11-28,Málaga,Mijas,piso,438000,111,3,2,45,42,,https://www.todopisos.es/inmueble/10094300
+2026-11-28,Valencia,Paterna,piso,255000,138,3,2,13,39,,https://www.fotocasa.es/es/comprar/vivienda/paterna/x/191474000/d
+2026-11-28,Alicante,Alicante,piso,430000,126,4,2,22,43,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191515369/d
+2026-11-28,Málaga,Málaga,piso,459500,119,4,2,19,43,,https://www.fotocasa.es/es/comprar/vivienda/malaga-capital/x/191500508/d
+2026-11-28,Málaga,Mijas,piso,259000,121,3,2,33,42,,https://www.fotocasa.es/es/comprar/vivienda/mijas/x/191477344/d
+2026-11-28,Alicante,Alicante,piso,280000,118,4,2,20,37,,https://www.todopisos.es/inmueble/10096614
+2026-11-28,Madrid,Parla,piso,295000,111,4,2,44,38,,https://www.todopisos.es/inmueble/10095777
+2026-11-28,Valencia,Catarroja,piso,260000,121,3,2,21,34,,https://www.fotocasa.es/es/comprar/vivienda/catarroja/x/191504646/d
+2026-11-28,Madrid,Madrid,piso,359900,119,3,2,33,34,,https://www.yaencontre.com/venta/piso/inmueble-71839-113185772
+2026-11-28,Alicante,Alicante,piso,375000,130,4,2,19,35,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191495429/d
+2026-11-28,Madrid,Fuenlabrada,piso,350000,105,4,2,43,36,,https://www.yaencontre.com/venta/piso/inmueble-61126-113109835
+2026-11-28,Valencia,Valencia,piso,357900,119,4,2,17,34,,https://www.fotocasa.es/es/comprar/vivienda/valencia-capital/x/191504709/d
+2026-11-28,Málaga,Vélez-Málaga,piso,260000,112,3,2,58,36,,https://www.fotocasa.es/es/comprar/vivienda/velez-malaga/x/191502425/d
+2026-11-28,Valencia,Valencia,piso,422700,135,3,2,23,33,,https://www.fotocasa.es/es/comprar/vivienda/valencia-capital/x/191498415/d
+2026-11-28,Alicante,Alicante,piso,235000,120,3,2,18,28,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191504317/d
+2026-11-28,Valencia,Torrent,piso,320000,100,3,3,22,40,,https://www.fotocasa.es/es/comprar/vivienda/torrent/x/191489762/d
+2026-11-28,Alicante,Alicante,piso,376000,117,3,2,18,29,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191488556/d
+2026-11-28,Alicante,San Vicente del Raspeig,piso,280000,106,3,2,18,29,,https://www.fotocasa.es/es/comprar/vivienda/san-vicente-del-raspeig-sant-vicent-del-raspeig/x/191502325/d
+2026-11-28,Valencia,Riba-roja de Túria,piso,220000,107,3,2,15,27,,https://www.todopisos.es/inmueble/10096460
+2026-11-30,Málaga,Torrox,casa,500000,290,3,3,65,100,,https://www.idealista.com/inmueble/113204983/
+2026-11-30,Alicante,San Vicente del Raspeig,casa,432000,221,3,3,20,100,,https://www.idealista.com/inmueble/113197984/
+2026-11-30,Málaga,Málaga,casa,440000,215,4,2,11,91,,https://www.yaencontre.com/venta/casa/inmueble-71418-113191547
+2026-11-30,Valencia,Picassent,casa,390000,410,3,4,40,99,,https://www.idealista.com/inmueble/113205410/
+2026-11-30,Málaga,Alhaurín de la Torre,casa,499000,151,3,2,18,92,,https://www.idealista.com/inmueble/113201127/
+2026-11-30,Alicante,Santa Pola,casa,320000,166,4,3,21,95,,https://www.idealista.com/inmueble/113199344/
+2026-11-30,Valencia,Riba-roja de Túria,casa,420000,148,3,3,16,71,,https://www.idealista.com/inmueble/113200899/
+2026-11-30,Alicante,Mutxamel,casa,470400,147,3,3,24,82,,https://www.todopisos.es/inmueble/10103619
+2026-11-30,Valencia,Llíria,casa,204000,127,3,2,37,74,,https://www.todopisos.es/inmueble/10103176
+2026-11-30,Málaga,Mijas,atico,475000,276,4,3,41,94,,https://www.yaencontre.com/venta/piso/inmueble-30455-113200919
+2026-11-30,Málaga,Málaga,casa,480000,180,5,3,21,85,,https://www.todopisos.es/inmueble/10101528
+2026-11-30,Alicante,Elche,piso,240000,118,3,2,25,73,,https://www.yaencontre.com/venta/piso/inmueble-50836-113202812
+2026-11-30,Madrid,Alcalá de Henares,atico,458000,136,3,2,26,88,,https://www.fotocasa.es/es/comprar/vivienda/alcala-de-henares/x/191534312/d
+2026-11-30,Valencia,Paterna,piso,390000,129,3,2,9,68,,https://www.fotocasa.es/es/comprar/vivienda/paterna/x/191526376/d
+2026-11-30,Málaga,Alhaurín el Grande,casa,449500,120,3,2,34,76,,https://www.idealista.com/inmueble/113195791/
+2026-11-30,Málaga,Alhaurín el Grande,casa,390000,266,4,2,35,83,,https://www.fotocasa.es/es/comprar/vivienda/alhaurin-el-grande/x/191527139/d
+2026-11-30,Málaga,Alhaurín el Grande,casa,390000,266,4,2,35,82,,https://www.idealista.com/inmueble/113196479/
+2026-11-30,Málaga,Mijas,atico,420000,232,3,2,30,87,,https://www.idealista.com/inmueble/113201186/
+2026-11-30,Málaga,Cártama,casa,489000,242,5,3,26,80,,https://www.todopisos.es/inmueble/10100297
+2026-11-30,Málaga,Fuengirola,atico,420000,230,3,2,28,87,,https://www.fotocasa.es/es/comprar/vivienda/fuengirola/x/191531930/d
+2026-11-30,Alicante,San Vicente del Raspeig,piso,313500,158,4,3,31,77,,https://www.idealista.com/inmueble/113201151/
+2026-11-30,Málaga,Torremolinos,casa,395000,122,3,3,23,70,,https://www.fotocasa.es/es/comprar/vivienda/torremolinos/x/191532078/d
+2026-11-30,Madrid,Serranillos del Valle,casa,464900,202,4,3,55,87,,https://www.fotocasa.es/es/comprar/vivienda/serranillos-del-valle/x/191532754/d
+2026-11-30,Alicante,Alicante,piso,485000,140,4,2,24,65,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191530539/d
+2026-11-30,Madrid,Colmenar Viejo,casa,490000,170,4,4,66,81,,https://www.yaencontre.com/venta/casa/inmueble-40543-113167926
+2026-11-30,Alicante,Santa Pola,piso,320000,108,3,2,20,67,,https://www.idealista.com/inmueble/113197798/
+2026-11-30,Alicante,Santa Pola,piso,335000,114,3,2,21,69,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191531761/d
+2026-11-30,Madrid,Rivas-Vaciamadrid,piso,479900,143,3,2,32,61,,https://www.idealista.com/inmueble/113197451/
+2026-11-30,Málaga,Pizarra,casa,349000,100,3,2,63,73,,https://www.fotocasa.es/es/comprar/vivienda/alora/x/191530697/d
+2026-11-30,Valencia,Paterna,piso,390000,114,3,2,10,54,,https://www.fotocasa.es/es/comprar/vivienda/paterna/x/191530775/d
+2026-11-30,Málaga,Málaga,casa,398000,150,3,2,19,66,,https://www.todopisos.es/inmueble/10101719
+2026-11-30,Alicante,Alicante,piso,320000,160,4,2,18,52,,https://www.idealista.com/inmueble/113195818/
+2026-11-30,Valencia,Puçol,casa,379900,164,3,2,28,63,,https://www.todopisos.es/inmueble/10100362
+2026-11-30,Málaga,Vélez-Málaga,piso,355600,107,3,2,56,65,,https://www.todopisos.es/inmueble/10102434
+2026-11-30,Alicante,Alicante,piso,335000,132,3,2,18,50,,https://www.idealista.com/inmueble/113201825/
+2026-11-30,Alicante,El Campello,piso,410000,120,3,2,30,55,,https://www.fotocasa.es/es/comprar/vivienda/el-campello/x/191530436/d
+2026-11-30,Málaga,Málaga,atico,395000,129,4,2,13,66,,https://www.idealista.com/inmueble/113201595/
+2026-11-30,Alicante,Alicante,piso,430000,124,3,2,23,55,,https://www.idealista.com/inmueble/113205499/
+2026-11-30,Madrid,Leganés,piso,460000,137,3,2,41,56,,https://www.fotocasa.es/es/comprar/vivienda/leganes/x/191530342/d
+2026-11-30,Madrid,Alcalá de Henares,piso,480000,115,3,2,25,45,,https://www.idealista.com/inmueble/113195660/
+2026-11-30,Málaga,Mijas,atico,389000,110,3,3,55,71,,https://www.yaencontre.com/venta/piso/inmueble-41045-113203182
+2026-11-30,Málaga,Torremolinos,piso,450000,100,3,2,21,53,,https://www.fotocasa.es/es/comprar/vivienda/torremolinos/x/191525027/d
+2026-11-30,Málaga,Málaga,piso,461200,100,3,2,19,56,,https://www.fotocasa.es/es/comprar/vivienda/malaga-capital/x/191530058/d
+2026-11-30,Valencia,Albal,piso,215000,101,3,2,23,53,,https://www.todopisos.es/inmueble/10102363
+2026-11-30,Valencia,Mislata,piso,285000,103,3,2,10,48,,https://www.fotocasa.es/es/comprar/vivienda/mislata/x/191534061/d
+2026-11-30,Valencia,Valencia,piso,449000,157,4,2,16,50,,https://www.fotocasa.es/es/comprar/vivienda/valencia-capital/x/191532805/d
+2026-11-30,Alicante,Santa Pola,piso,260000,115,3,2,22,55,,https://www.fotocasa.es/es/comprar/vivienda/santa-pola/x/191530416/d
+2026-11-30,Valencia,Valencia,piso,450000,163,4,2,15,46,,https://www.todopisos.es/inmueble/10101980
+2026-11-30,Madrid,Colmenar Viejo,piso,350000,112,3,2,64,56,,https://www.fotocasa.es/es/comprar/vivienda/moralzarzal/x/191528071/d
+2026-11-30,Valencia,Paterna,piso,345000,128,3,2,16,42,,https://www.todopisos.es/inmueble/10103285
+2026-11-30,Málaga,Málaga,piso,490000,137,3,2,20,45,,https://www.idealista.com/inmueble/113197164/
+2026-11-30,Valencia,Burjassot,piso,430000,117,3,2,15,42,,https://www.fotocasa.es/es/comprar/vivienda/burjassot/x/191531204/d
+2026-11-30,Alicante,Alicante,piso,249000,160,4,2,21,34,,https://www.idealista.com/inmueble/113198456/
+2026-11-30,Málaga,Vélez-Málaga,atico,419000,112,3,3,58,53,,https://www.fotocasa.es/es/comprar/vivienda/velez-malaga/x/191529071/d
+2026-11-30,Alicante,Alicante,piso,499000,124,3,2,15,37,,https://www.fotocasa.es/es/comprar/vivienda/alicante-alacant/x/191531000/d
+2026-11-30,Valencia,Torrent,piso,220000,149,3,2,17,37,,https://www.idealista.com/inmueble/113202704/
+2026-11-30,Málaga,Rincón de la Victoria,piso,290000,104,3,2,48,44,,https://www.fotocasa.es/es/comprar/vivienda/rincon-de-la-victoria/x/191525291/d
+2026-11-30,Valencia,Torrent,piso,280000,120,3,2,17,32,,https://www.idealista.com/inmueble/113194674/
+2026-11-30,Madrid,Alcalá de Henares,piso,335000,109,4,2,30,29,,https://www.yaencontre.com/venta/piso/inmueble-51102-113193527
+2026-11-30,Madrid,Las Rozas de Madrid,piso,339000,119,3,2,58,38,,https://www.idealista.com/inmueble/113197144/
+2026-11-30,Valencia,Llíria,piso,199000,125,3,2,25,27,,https://www.idealista.com/inmueble/113202069/
+2026-12-01,Madrid,Rivas-Vaciamadrid,casa,470000,270,5,4,28,89,,https://www.fotocasa.es/es/comprar/vivienda/velilla-de-san-antonio/x/191538962/d
+2026-12-01,Madrid,Torrejón de Ardoz,piso,447900,120,3,2,23,71,,https://www.idealista.com/inmueble/113216209/
+2026-12-01,Madrid,Torrejón de Ardoz,piso,425900,109,3,2,23,71,,https://www.idealista.com/inmueble/113216208/
+2026-12-01,Madrid,Alcalá de Henares,casa,449900,242,5,3,27,83,,https://www.yaencontre.com/venta/casa/inmueble-38335-113218405
+2026-12-01,Madrid,Arganda del Rey,piso,470000,135,4,3,36,81,,https://www.idealista.com/inmueble/113207333/
+2026-12-01,Madrid,Alcorcón,piso,439000,108,4,2,36,65,,https://www.idealista.com/inmueble/113212718/
+2026-12-01,Madrid,Alcalá de Henares,casa,438000,213,4,3,39,93,,https://www.fotocasa.es/es/comprar/vivienda/torres-de-la-alameda/x/191547077/d
+2026-12-01,Madrid,Madrid,piso,465000,113,3,2,21,55,,https://www.idealista.com/inmueble/113211515/
+2026-12-01,Madrid,Parla,atico,375000,110,4,2,51,86,,https://www.fotocasa.es/es/comprar/vivienda/parla/x/191544184/d
+2026-12-01,Madrid,Móstoles,casa,489900,230,4,3,49,,,https://www.fotocasa.es/es/comprar/vivienda/mostoles/x/191550045/d
+2026-12-01,Madrid,Colmenar Viejo,casa,499000,183,4,3,66,91,,https://www.idealista.com/inmueble/113213498/
+2026-12-01,Madrid,Las Rozas de Madrid,atico,375000,140,4,2,65,82,,https://www.fotocasa.es/es/comprar/vivienda/collado-villalba/x/191550486/d
+2026-12-01,Madrid,Brunete,casa,459000,290,6,3,68,83,,https://www.yaencontre.com/venta/casa/inmueble-69736-113204089
+2026-12-01,Madrid,Arganda del Rey,casa,478000,210,5,3,32,74,,https://www.fotocasa.es/es/comprar/vivienda/arganda-del-rey/x/191550561/d
+2026-12-01,Madrid,Alcalá de Henares,casa,486000,202,3,2,38,76,,https://www.idealista.com/inmueble/113219379/
+2026-12-01,Madrid,Torrejón de Ardoz,piso,495000,123,3,2,23,41,,https://www.idealista.com/inmueble/113215479/
+2026-12-01,Madrid,Alcorcón,piso,445000,137,4,2,36,60,,https://www.idealista.com/inmueble/113215011/
+2026-12-01,Madrid,Alcalá de Henares,piso,415000,167,4,2,31,53,,https://www.fotocasa.es/es/comprar/vivienda/alcala-de-henares/x/191546052/d
+2026-12-01,Madrid,Rivas-Vaciamadrid,piso,425000,145,3,2,33,56,,https://www.idealista.com/inmueble/113212128/
+2026-12-01,Madrid,Madrid,piso,440000,106,3,2,26,47,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191546359/d
+2026-12-01,Madrid,Madrid,piso,369000,100,3,2,25,46,,https://www.idealista.com/inmueble/113218881/
+2026-12-01,Madrid,Parla,piso,430000,148,3,2,54,52,,https://www.todopisos.es/inmueble/10103998
+2026-12-01,Madrid,Colmenar Viejo,piso,449000,143,3,2,42,61,,https://www.fotocasa.es/es/comprar/vivienda/colmenar-viejo/x/191550289/d
+2026-12-01,Madrid,Parla,atico,345000,106,3,2,48,61,,https://www.idealista.com/inmueble/113212812/
+2026-12-01,Madrid,Pinto,piso,357000,148,4,2,44,48,,https://www.idealista.com/inmueble/113215844/
+2026-12-01,Madrid,Madrid,piso,495000,115,3,2,26,43,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191545414/d
+2026-12-01,Madrid,Valdemoro,atico,319000,124,4,2,48,56,,https://www.fotocasa.es/es/comprar/vivienda/valdemoro/x/191540858/d
+2026-12-01,Madrid,Valdemoro,piso,330000,130,3,2,48,51,,https://www.idealista.com/inmueble/113217655/
+2026-12-01,Madrid,Madrid,piso,402000,108,3,2,22,42,,https://www.idealista.com/inmueble/113207175/
+2026-12-01,Madrid,Parla,piso,235000,125,3,2,45,39,,https://www.idealista.com/inmueble/113219286/
+2026-12-01,Madrid,Las Rozas de Madrid,piso,269900,108,3,2,67,47,,https://www.idealista.com/inmueble/113206253/
+2026-12-02,Madrid,Arganda del Rey,casa,375000,181,4,3,67,100,,https://www.idealista.com/inmueble/113227867/
+2026-12-02,Madrid,Alcalá de Henares,casa,450000,290,4,3,30,81,,https://www.idealista.com/inmueble/113224965/
+2026-12-02,Madrid,San Fernando de Henares,casa,400000,182,4,2,15,67,,https://www.idealista.com/inmueble/113228804/
+2026-12-02,Madrid,Cubas de la Sagra,casa,395000,203,5,3,58,100,,https://www.idealista.com/inmueble/113223519/
+2026-12-02,Madrid,Torrejón de Ardoz,piso,489000,171,3,2,18,61,,https://www.idealista.com/inmueble/113227115/
+2026-12-02,Madrid,Torrejón de Ardoz,piso,495000,128,3,2,23,54,,https://www.idealista.com/inmueble/113226641/
+2026-12-02,Madrid,Leganés,piso,425000,157,3,2,32,52,,https://www.idealista.com/inmueble/113229203/
+2026-12-02,Madrid,Alcorcón,piso,375000,126,3,2,42,45,,https://www.yaencontre.com/venta/piso/inmueble-80903-113207889
+2026-12-02,Madrid,Getafe,piso,498000,154,3,2,33,53,,https://www.idealista.com/inmueble/113228556/
+2026-12-02,Madrid,Alcalá de Henares,piso,415000,120,3,2,25,47,,https://www.idealista.com/inmueble/113223530/
+2026-12-02,Madrid,Madrid,piso,279000,106,4,2,30,43,,https://www.idealista.com/inmueble/113224137/
+2026-12-02,Madrid,Rivas-Vaciamadrid,piso,378000,101,3,2,29,35,,https://www.yaencontre.com/venta/piso/inmueble-38668-113220538
+2026-12-02,Madrid,Madrid,piso,465000,107,3,2,23,32,,https://www.idealista.com/inmueble/113229600/
+2026-12-03,Madrid,San Sebastián de los Reyes,casa,495000,270,4,3,29,96,,https://www.idealista.com/inmueble/113229893/
+2026-12-03,Madrid,Alcalá de Henares,casa,260000,167,3,2,51,92,,https://www.fotocasa.es/es/comprar/vivienda/ribatejada/x/191565744/d
+2026-12-03,Madrid,Arganda del Rey,casa,390000,221,3,3,45,90,,https://www.fotocasa.es/es/comprar/vivienda/campo-real/x/191565195/d
+2026-12-03,Madrid,Alcalá de Henares,casa,440000,196,3,2,38,80,,https://www.fotocasa.es/es/comprar/vivienda/meco/x/191569007/d
+2026-12-03,Madrid,Torrejón de Ardoz,atico,499000,164,4,2,18,75,,https://www.fotocasa.es/es/comprar/vivienda/torrejon-de-ardoz/x/191566589/d
+2026-12-03,Madrid,Torrejón de la Calzada,atico,345000,129,3,2,54,71,,https://www.idealista.com/inmueble/113233804/
+2026-12-03,Madrid,Madrid,piso,345000,100,3,2,25,49,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191567393/d
+2026-12-03,Madrid,Móstoles,piso,399000,185,3,2,52,61,,https://www.idealista.com/inmueble/113233859/
+2026-12-03,Madrid,Valdemoro,casa,420000,150,4,3,46,65,,https://www.fotocasa.es/es/comprar/vivienda/valdemoro/x/191569388/d
+2026-12-03,Madrid,Colmenar Viejo,piso,460000,134,4,2,39,49,,https://www.idealista.com/inmueble/113233549/
+2026-12-03,Madrid,Las Rozas de Madrid,piso,279000,147,3,2,58,51,,https://www.idealista.com/inmueble/113233977/
+2026-12-03,Madrid,Fuenlabrada,piso,359900,128,3,2,38,41,,https://www.fotocasa.es/es/comprar/vivienda/fuenlabrada/x/191565977/d
+2026-12-03,Madrid,Las Rozas de Madrid,piso,250000,135,3,2,67,44,,https://www.idealista.com/inmueble/113229748/
+2026-12-03,Madrid,Madrid,piso,320000,105,3,2,16,35,,https://www.idealista.com/inmueble/113230048/
+2026-12-05,Madrid,Arganda del Rey,casa,399000,283,5,3,45,99,,https://www.yaencontre.com/venta/casa/inmueble-87262-113211860
+2026-12-05,Madrid,Arganda del Rey,casa,478000,147,4,3,44,100,,https://www.idealista.com/inmueble/113247751/
+2026-12-05,Madrid,Alcalá de Henares,casa,459800,210,5,3,49,100,,https://www.todopisos.es/inmueble/10110353
+2026-12-05,Madrid,Alcalá de Henares,casa,430000,211,4,3,33,82,,https://www.fotocasa.es/es/comprar/vivienda/villalbilla/x/191583988/d
+2026-12-05,Madrid,Colmenar Viejo,casa,459000,185,4,2,42,89,,https://www.idealista.com/inmueble/113240255/
+2026-12-05,Madrid,Madrid,piso,449000,121,3,2,18,73,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191582834/d
+2026-12-05,Madrid,Madrid,piso,439000,113,3,2,18,73,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191582852/d
+2026-12-05,Madrid,Rivas-Vaciamadrid,piso,329900,148,3,2,28,61,,https://www.idealista.com/inmueble/113252566/
+2026-12-05,Madrid,Sevilla la Nueva,atico,375900,162,3,2,64,84,,https://www.fotocasa.es/es/comprar/vivienda/sevilla-la-nueva/x/191586316/d
+2026-12-05,Madrid,Torrejón de Ardoz,atico,390000,152,4,2,23,76,,https://www.idealista.com/inmueble/113251638/
+2026-12-05,Madrid,Torrejón de Ardoz,piso,420000,142,3,2,23,64,,https://www.fotocasa.es/es/comprar/vivienda/torrejon-de-ardoz/x/191571454/d
+2026-12-05,Madrid,Móstoles,casa,462000,200,5,3,48,83,,https://www.fotocasa.es/es/comprar/vivienda/mostoles/x/191589048/d
+2026-12-05,Madrid,Rivas-Vaciamadrid,piso,470000,127,3,2,30,61,,https://www.fotocasa.es/es/comprar/vivienda/rivas-vaciamadrid/x/191579296/d
+2026-12-05,Madrid,San Sebastián de los Reyes,atico,359000,140,4,2,25,71,,https://www.idealista.com/inmueble/113242260/
+2026-12-05,Madrid,Fuenlabrada,piso,399900,196,3,2,40,59,,https://www.idealista.com/inmueble/113239762/
+2026-12-05,Madrid,Fuenlabrada,atico,449000,142,3,3,42,77,,https://www.idealista.com/inmueble/113238497/
+2026-12-05,Madrid,Arganda del Rey,piso,335000,119,3,2,36,56,,https://www.idealista.com/inmueble/113244836/
+2026-12-05,Madrid,Rivas-Vaciamadrid,piso,495000,123,3,2,33,49,,https://www.idealista.com/inmueble/113243112/
+2026-12-05,Madrid,Madrid,atico,400000,120,4,2,13,56,,https://www.idealista.com/inmueble/113251106/
+2026-12-05,Madrid,Valdemoro,piso,309000,101,4,2,51,57,,https://www.idealista.com/inmueble/113251194/
+2026-12-05,Madrid,Las Rozas de Madrid,piso,355000,148,3,2,65,57,,https://www.fotocasa.es/es/comprar/vivienda/collado-villalba/x/191588023/d
+2026-12-05,Madrid,Las Rozas de Madrid,piso,460000,146,4,2,64,49,,https://www.yaencontre.com/venta/piso/inmueble-56993-113239138
+2026-12-05,Madrid,Colmenar Viejo,piso,470000,127,3,2,30,53,,https://www.fotocasa.es/es/comprar/vivienda/tres-cantos/x/191587411/d
+2026-12-05,Madrid,Coslada,piso,429000,109,3,2,13,46,,https://www.fotocasa.es/es/comprar/vivienda/coslada/x/191578379/d
+2026-12-05,Madrid,Alcorcón,piso,469000,100,3,2,36,44,,https://www.yaencontre.com/venta/piso/inmueble-53011-113163376
+2026-12-05,Madrid,Madrid,piso,425000,113,3,2,12,42,,https://www.idealista.com/inmueble/113238676/
+2026-12-05,Madrid,Madrid,piso,250000,142,3,2,27,31,,https://www.yaencontre.com/venta/piso/inmueble-73234-113242372
+2026-12-05,Madrid,Madrid,piso,420000,101,3,2,10,35,,https://www.fotocasa.es/es/comprar/vivienda/madrid-capital/x/191582474/d
+2026-12-05,Madrid,Alcalá de Henares,piso,310000,109,4,2,29,31,,https://www.idealista.com/inmueble/113239356/
+2026-12-07,Madrid,Las Rozas de Madrid,casa,469000,135,3,3,62,85,,https://www.idealista.com/inmueble/113257156/
+2026-12-07,Madrid,Arroyomolinos,atico,449700,176,3,2,48,81,,https://www.idealista.com/inmueble/113257809/
+2026-12-07,Madrid,Moraleja de Enmedio,casa,485000,190,4,3,51,81,,https://www.idealista.com/inmueble/113257303/
+2026-12-07,Madrid,Torrejón de Ardoz,piso,299000,103,4,2,18,53,,https://www.idealista.com/inmueble/113253138/
+2026-12-07,Madrid,Alcalá de Henares,piso,450000,120,3,2,25,49,,https://www.idealista.com/inmueble/113255849/
+2026-12-07,Madrid,Alcalá de Henares,piso,459900,129,3,2,26,,,https://www.idealista.com/inmueble/113255157/
+2026-12-07,Madrid,Madrid,piso,495000,108,3,2,26,49,,https://www.idealista.com/inmueble/113257896/
+2026-12-07,Madrid,Parla,piso,355000,102,3,2,52,53,,https://www.idealista.com/inmueble/113254272/
+2026-12-07,Madrid,Madrid,piso,490000,106,3,2,17,39,,https://www.idealista.com/inmueble/113255273/
+2026-12-07,Madrid,Las Rozas de Madrid,piso,362000,107,3,2,62,37,,https://www.idealista.com/inmueble/113253191/
+2026-12-07,Madrid,Torrejón de la Calzada,piso,259900,126,3,2,52,33,,https://www.idealista.com/inmueble/113257603/
+2026-12-07,Madrid,Madrid,piso,480000,112,3,2,12,28,,https://www.idealista.com/inmueble/113245073/

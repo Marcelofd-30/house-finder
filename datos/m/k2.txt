@@ -1,0 +1,222 @@
+M|5stgb|p|Estupa Budista, Benalm|3m0|5b|3|2|7uc1|zd8|1|1|TJP||0|0|ALDI|x|CEIP Valdelecrín|bj|bz|1|i|Benalmádena|1u,p,2g,7x,0,4u,16k,1|s|
+M|5sw3q|c|Vélez-Málaga|21m|5f|5|3|7vsu|vnk|1|0|T||0|0|Mercadona|l|CEIP Augusto Santiago|1j|26|12|19|Vélez-Málaga|1r,z,1f,z,u,2as,bg,7|1n|
+M|5t051|p|Arroyo de la Miel, Ben|2us|3i|3|2|7ud8|z10|1|1|TP||0|0|Carrefour Ma|15|CEIP La Paloma|1n|3r|11|c|Benalmádena|1u,h,1q,a,28,1j,yb,1|t|
+a|5t2qx|p|Virgen del Remedio, Al|1ao|37|4|2|883i|3rh|1|1|TJ||0|0|Consum|k|CEIP Virgen del Remedi|10|14|11|v|Alicante|1v,c,1t,m,k,7f,5,o|11|
+M|5t40w|c|Casa con terreno en So|3bg|3v|5|3|7vzq|yrl|1|1|TP|S|0|0|Día|bl|CEIP Miguel Hernández|7q|ji|0|3o|Almogía|1o,2s,at,lf,0,wj,qw,0|18|
+M|5t4rc|c|Playa pijil, Torrox|3ma|5s|4|3|7vk2|uxm|1|1|TP||0|0||62|CEIP El Morche|6a|bw|0|8|Torrox|1r,20,5p,7g,0,2vz,j3,0|1t|
+v|5t6jy|c|Corral del chaparro, L|1qi|41|4|2|8hph|57d|1|0|TJP||0|0|Charter|e1|CP Maestro Juan Bernia|cu|ur|0|92|Llíria|1h,1h,cm,iy,0,143,jz,0|z|
+M|5t6mk|c|Casabermeja|2yy|4q|4|2|7woi|y6i|1|0|T||0|0|Dia|1e|CEIP Padre Miguel Sánc|yu|16s|0|5g|Casabermeja|1p,55,yh,y,2,1jd,1ig,0|15|
+M|5t7q8|p|Mijas|3nj|46|3|2|7tww|ztd|1|1|TJP||0|0|Mercadona|o|CEIP El Albero|1f|23|6|g|Mijas|1u,2v,31,1u,c,4r,1so,0|x|
+v|5tfne|c|Los Pinares-La Masía,|334|8w|5|2|8hn5|3ky|1|1|TJP||0|0|Consum|4o|Institut d'Educació Se|4w|ll|0|4g|Bétera|1g,1e,5f,h,4,110,6k,2|l|
+M|5tha9|p|La Florida - Parque no|3e8|3m|4|2|7vdj|ycf|1|1|T||0|0|Dia|1n|CEIP Manuel Garbayo|v|r|19|v|Málaga|1q,3,1l,n,v,6b,1y,e|q|
+M|5tknm|c|Calle Gardenia, 29639,|3cu|6h|4|4|7udm|zb9|1|1|TP||0|0|Don Market|t|CEIP Miguel Hernández|9x|9n|1|m|Benalmádena|1u,h,q,61,0,4w,142,3|s|
+m|5tmtg|c|Eurovillas, Nuevo Bazt|2k9|54|4|3|8ndj|p60|1|0|||0|0||m|CEIP Gregorio Canella|q8|ej|1|||13,4q,ep,14,2j,1cd,1g3,3|16|15
+v|5tmyj|a|Playa de la Pobla de F|3h0|32|3|2|8hb7|27l|1|1|TP||0|0|Consum|15|CEIP Pare Jofre|80|ae|0|5|La Pobla de Farnal|19,31,78,8b,1,8h,aw,2|u|
+a|5ts5q|c|Canastell, San Vicente|3fl|be|4|2|88fl|462|1|1|TJP|N|0|0|Autoservicio|v|CEIP Bec de l'Àguila|4l|6b|1|2p|San Vicente del Ra|1v,25,4r,4i,0,7o,9p,3|15|
+v|5tt8h|c|Centro, Bétera|1e0|5f|3|3|8hh1|3k9|1|0|JP|R|0|0|Consum|m|CEIP Camp de Túria|t|id|3|41|Bétera|1g,23,1i,18,f,zp,13,0|i|
+a|5ttpm|c|Jubalcoy, Elche|2us|8s|5|2|87l2|4yf|1|1||S|0|0|Veritas|c0|CEIP La Galia|cc|dm|0|30|Elche|1x,1t,dv,cp,0,9k,12o,0|12|
+m|5ttuc|c|Santa teresa de loeche|3dy|6a|3|3|8nkd|qc4|1|1|||0|0|Dia|27|Instituto de Educación|dl|eb|5|||16,2q,19,1f,n,r2,ny,4|t|u
+M|5tu47|p|Ensanche del Centro-Pu|3e8|33|3|2|7va6|y6m|1|1|T||0|0|Lotus Superm|4|CEIP Cristo de Mena|q|1t|16|c|Málaga|1p,g,1a,13,m,s,l,1t|q|
+M|5tut8|p|Zona Centro Comercial|3uw|3q|3|2|7u9s|z5h|1|1|TJP||0|0|Mercadona|o|CEIP La Paloma|6v|8j|0|2|Benalmádena|1u,j,4m,41,0,2u,13r,4|z|
+M|5tve0|p|Cruz de Humilladero- P|38o|32|4|2|7va0|y8m|1|1|T||0|0|Carrefour Ex|3|CEIP Doctor Fleming|x|1z|25|c|Málaga|1q,g,r,y,n,1b,x,1i|q|
+a|5tvyz|p|Altozano, Alicante|1dg|35|4|2|880o|3pl|1|1|J|R|0|0|Mercadona|q|CEIP Carlos Arniches|5|b|19|i|Alicante|1v,5,1n,1e,j,3w,q,f|15|
+M|5tznj|p|Recinto Ferial, Fuengi|3gz|3m|3|2|7u0r|zou|1|1|T||0|0|El Jamón|v|CEIP Azahar|c|26|11|9|Fuengirola|1u,2a,10,1m,7,2j,1mr,6|w|
+a|5u2a3|c|Cañada del Fenollar, A|3cu|9q|7|3|888c|4bc|1|1|TJP|N|0|0||84|CEIP Cañada del Fenoll|41|82|0|2b|Alicante|1v,1z,5f,78,0,7g,a8,0|13|
+v|5u510|p|Parc central, Torrent|2gw|37|3|2|8g7f|3lm|1|1|T||0|0|Consum|m|Col·legi Educació Infa|1i|6|11|37|Torrent|1a,1w,36,q,k,b3,2i,2|h|
+M|5u5xb|a|Las Flores, Mijas|32u|6n|4|2|7tyb|ztg|1|0|T||0|0|Baly|k|CEIP El Albero|x|z|10|j|Mijas|1u,2s,2i,21,b,4i,1rm,3|x|
+M|5u6ih|c|El Romeral-Peñón de Za|2s0|41|4|3|7v1x|yxp|1|1|T||0|0|Mercadona|5q|CEIP Manuel Fernández|5x|5i|0|1q|Alhaurín de la Tor|1o,1n,9e,49,2,7y,dm,0|g|
+m|5u6ue|p|Noroeste, Torrejón de|2kg|37|4|2|8o7n|qv0|1|1|JP||0|0|Super Barrio|7|CEIP Juan Ramón Jiméne|19|18|25|||3,4,1d,h,h,2i,g0,6|d|m
+a|5u7ib|a|Monte y Mar Alto, Sant|32u|4c|4|2|8702|40p|1|1|TP||0|0|Albir Market|o|CEIP El Faro|2g|6p|1|7|Santa Pola|1x,43,1k,6q,1,n9,zx,2|12|
+v|5u7zm|c|San Miguel - El Paraís|2us|6o|7|2|8hyg|33m|1|1|TJP||0|0|Consum|6v|CEIP Emilio Lluch|71|bu|0|3k|Náquera|1g,1q,nb,5z,0,l3,n4,0|v|
+a|5u9nh|c|Matola, Elche|3lq|a1|5|3|870y|5t8|1|1|TJP||0|0|Dialprix|3a|CEIP Els Garrofers|37|cu|0|3w|Elche|20,13,d1,8h,0,7k,20c,1|1c|
+v|5ua64|c|EL REGALÓN, Llíria|3dy|6n|5|3|8hrt|4fs|1|1|JP||0|0|Mercadona|3c|Institut d'Educació Se|42|cv|0|6z|Llíria|1h,15,46,3h,0,16o,42,0|p|
+v|5ub69|c|Comunidad valenciana,|2e4|80|5|4|8ftg|44x|1|1|TJP|S|0|0|Consum|f7|Centre d'Educació Espe|cg|g9|0|51|Picassent|1a,3z,g1,ea,0,t8,gc,0|l|
+M|5ubat|a|Ático duplex en Serram|3es|4t|3|2|7vcn|x8s|1|1|TJP||0|0|Carrefour|1h|CEIP Manuel Laza Palac|62|84|2|a|Málaga|1p,33,21,2f,3,td,sk,1|12|
+m|5uc96|c|Ajalvir|3ji|6t|8|3|8os5|qvy|1|1|JP||0|0|BM|13|Colegio de Educación I|c|1k|2|||3,2e,g,1i,6,nd,sv,0|i|t
+M|5uf3s|p|Torrequebrada, Benalmá|2us|32|3|2|7u98|z40|1|1|TP||22|0|Mercadona|1r|CEIP La Paloma|6b|8m|1|0|Benalmádena|1u,m,3d,4g,0,47,13i,2|x|
+v|5ugem|c|URB. VALL DE LLIRIA, L|37a|5w|4|3|8i0y|4fh|1|1|TP||0|0|Mercadona|cj|Institut d'Educació Se|97|gc|0|7h|Llíria|1h,19,9h,w,4,1gl,ci,0|o|
+M|5uh4e|c|Las lagunas - las flor|38e|59|5|3|7tx4|zqc|1|1|T|R|0|0|Lidl|11|CEIP Virgen de la Peña|x|2h|10|8|Mijas|1u,2o,10,z,13,2b,1qm,5|y|
+v|5ui2k|c|Cumbres de Calicanto,|2xk|4v|3|3|8g8v|4mf|1|1|TJP||0|0|Consum|6s|Institut d'Educació Se|ir|lr|0|6d|Valencia|1a,3w,kp,66,0,l4,u7,3|p|
+v|5ui2m|c|Cumbres de Calicanto,|31q|a1|4|2|8g8r|4kk|1|1|TJP||0|0|Consum|7d|CEIP W.A. Mozart|ji|lq|0|67|Valencia|1a,3r,m2,6b,0,lr,sm,4|r|
+m|5uiag|c|Montenebro, Pedrezuela|2zs|5u|7|2|8qcd|s15|1|0|TJP||0|0||v|CEIP Santa Ana|80|6d|0|||y,17,c1,16,1d,18e,1jj,3|11|19
+m|5uiaj|c|Casas de pueblo en Poz|2xk|50|6|7|8nh1|pmo|1|0||S|0|0|Autoservicio|g|Instituto de Educación|d0|c|1|||13,3p,c,bv,0,12w,13o,2|11|10
+m|5ujhb|c|Urbanización Privada ·|1qi|6m|4|2|8nm1|soq|1|1|TJ||23|0|Soria|17|Instituto de Educación|q|r|26|||5,j,25,17,47,4v,5,16|j|8
+v|5uka9|c|Náquera|3a2|bc|5|2|8hzu|39n|1|0|TJP||0|0|Consum|3a|CEIP Emilio Lluch|1r|89|1|43|Náquera|1g,18,ls,1b,3,pg,m0,6|p|
+M|5umaf|c|Torreblanca del Sol, F|3um|73|3|4|7u4r|zkg|1|1|TP||0|0|Maxi Market|k|CEIP Valdelecrín|1s|7x|7|5|Fuengirola|1u,1p,53,1d,3,s,1gu,6|x|
+a|5un87|p|Pla del bon repos, Ali|25s|4f|4|2|87z9|3m2|1|1|T||0|0|Lidl|v|Institut d'Educació Se|1b|39|10|7|Alicante|1v,g,29,t,k,2s,10,b|15|
+m|5uorr|c|San Martín de la Vega|34i|50|4|3|8mak|rk7|1|0|J||0|0|Ahorramás|u|CEIP San Marcos|10|1s|7|||c,30,21,1t,c,j8,13c,8|x|r
+M|5uvp1|p|C.C. Pablo Ruiz Picass|2s0|3c|4|2|7um2|yr4|1|1|TJ|R|0|0|Asia Aliment|b|CEIP San Miguel|k|2f|3|a|Torremolinos|1s,j,10,1c,4,47,l7,4|n|
+a|5uvuz|a|Centro, Elche|3ny|5e|4|2|87a1|5d7|1|1|T|R|0|0|Dialprix|9|CEIP Ferrández Cruz|e|u|11|3h|Elche|1x,d,2i,t,y,2n,1j9,d|12|
+m|5uw7b|c|CENTRO, Ciempozuelos|3dy|6e|4|3|8lwr|rxp|1|1|JP||0|0|Ahorramás|18|CEIP Andrés Segovia|o|37|4|||c,24,22,1a,7,2y,108,5|10|t
+M|5uxa6|p|Manantiales - estacion|2xk|4b|4|2|7umj|yq2|1|1|T||0|0|Noche y Día|h|CEIP San Miguel|1k|1j|5|8|Torremolinos|1s,f,1t,s,5,4q,k9,4|n|
+M|5uxfv|p|El Higuerón, Fuengirol|3q6|3u|3|2|7u9a|zhh|1|1|TJP||0|0|Carrefour|2r|CEIP Valdelecrín|6p|aj|0|e|Fuengirola|1u,16,7b,6k,0,3e,1bg,0|u|
+M|5uyxx|c|Vélez-Málaga|208|4n|4|2|7vuy|voa|1|0|T||0|0|Covirán|1x|CEIP Augusto Santiago|1m|4f|6|1h|Vélez-Málaga|1r,17,1b,1n,6,2ar,dv,2|1n|
+v|5v1sm|c|Náquera|2i9|5y|4|3|8i0n|3al|1|1|TJP||0|0|Consum|3v|CEIP Emilio Lluch|l|78|1|47|Náquera|1g,15,m9,1y,3,q0,mk,4|r|
+v|5v3or|c|Pueblo, Puig|3ny|5f|4|3|8hg6|2eg|1|1|T||0|0|Consum|2l|CEIP Pare Jofre|2z|4m|3|x|El Puig|1i,3c,2k,2z,1,m,4q,1|o|
+a|5v6w5|c|Avenida Setas, 03699,|3e8|6q|4|2|88dx|4b7|1|1|TJ||0|0|Autoservicio|5p|CEIP Cañada del Fenoll|3c|8f|0|2v|Alicante|1v,2b,72,6h,0,8z,bs,0|13|
+v|5vazi|c|San Francisco, Llíria|2jo|94|4|3|8hr9|4nb|1|1|T||0|0|Lidl|3w|CEIP Sant Miquel|1e|ge|5|7j|Llíria|1h,m,3g,22,3,14q,2z,1|n|
+v|5vb94|p|Campanar, Valencia|3js|3n|4|2|8gmv|31w|1|1|TJ||0|0|Consum|d|CEIP Campanar|k|g|15|1q|Valencia|1d,d,1i,r,1j,64,z,n|c|
+v|5vc80|c|Cumbres de Calicanto,|35w|aj|5|4|8g8g|4hx|1|1|TJP||0|0|Consum|8s|CEIP W.A. Mozart|jf|lq|0|5z|Torrent|1a,3l,m0,7a,0,n0,qd,4|o|
+m|5vfjv|c|Centro, Valdemoro|3um|bw|7|2|8m4c|sdk|1|0||N|0|0|Mercadona|9|CEIP Fray Pedro de Agu|1i|r|12|||c,j,1s,1w,z,3c,kd,9|u|n
+M|5vhu1|p|Los Pacos, Fuengirola|3uw|3t|3|2|7u5i|zni|1|1|TP||0|0|Aldi|n|CEIP Valdelecrín|1a|62|7|f|Fuengirola|1u,1v,4z,1q,5,3k,1i9,3|u|
+a|5vi2y|c|Nuevo Santa Pola, Sant|21m|43|4|3|86qu|4cn|1|1|TP||0|0|Maxi Dia|d|CEIP Ramón Cuesta|1g|3h|3|b|Santa Pola|1x,3i,1l,30,1,sd,1cr,3|13|
+v|5vkzs|c|Urbanizaciones, Llíria|2mg|6z|9|2|8hvj|4db|1|0|TP||0|0|Mercadona|7t|Institut d'Educació Se|67|g2|0|70|Llíria|1h,19,6g,3b,0,1b9,89,0|p|
+M|5vlb2|a|El Consul - El Romeral|2yy|2w|3|3|7vcp|ynu|1|1|J||0|0|Lidl|21|CEIP Rectora Adelaida|13|2c|4|1m|Málaga|1o,e,3v,o,i,86,1a,8|o|
+M|5vq51|p|El Pinillo, Torremolin|38e|4e|3|2|7uge|yxj|1|1|TJP||0|0|Maskom|1l|Centro de Educación In|o|37|11|f|Torremolinos|1u,s,31,2y,1,34,tm,1|t|
+v|5vrb2|c|El Grau, Valencia|30c|3g|4|2|8gla|2k5|1|0|T||0|0|Dia|v|Centre d'Educació Infa|12|2w|14|9|Valencia|19,5,1l,1c,9,1n,k,e|l|
+M|5vun1|c|Puerto de la Torre, Má|3gq|6o|3|3|7vfh|yjv|1|0|T||0|0|Coviran|2d|CEIP Ghandi|1f|23|8|1h|Málaga|1o,g,1u,1k,l,ai,4x,6|r|
+v|5vuv4|p|Sant Isidre, Valencia|30c|3u|4|2|8gf9|33q|1|1|T|R|3c|96|Mercadona|a|CEIP Nicolau Primitiu|h|39|11|1y|Valencia|1l,6,n,1g,k,5f,p,c|c|
+M|5vv7i|c|Churriana-El Pizarrill|3ij|35|3|3|7uy0|yuc|1|1|TJP|N|0|0|Maskom Super|14|CEIP Manuel Fernández|29|1k|2|18|Málaga|1s,18,4m,16,9,6t,ey,2|h|
+M|5vw6p|c|Vélez-Málaga|1p4|3c|6|2|7vtl|vmz|1|0|T||0|0|Covirán|1b|CP La Gloria|19|35|7|1a|Vélez-Málaga|1r,11,1h,d,j,2bi,c2,4|1r|
+v|5vwjn|c|Torrent|3uc|5w|4|3|8ga0|3l8|1|1|T||0|0|Blat market|m|CEIP Lope de Vega|1d|2e|12|37|Torrent|1a,1m,r,n,i,88,15,8|g|
+M|5vyvx|p|La carihuela - los nid|3fl|3w|3|2|7uj7|yrn|1|1|TP||0|0|Coviran|q|CEIP Ciudad Palma de M|1b|4g|7|8|Torremolinos|1s,s,29,p,7,16,o6,8|q|
+v|5vzkr|p|Benicalap, Valencia|2nu|3b|4|2|8go5|30r|1|1|T||0|0|Charter|c|Institut d'Educació Se|g|1w|17|1m|Valencia|1d,c,19,z,1c,6n,t,q|d|
+v|5w0fh|c|Mas Camarena, Bétera|3uw|46|4|3|8h8e|3kl|1|1|TJP||0|0|Consum|26|CEIP 8 de Abril|8c|br|0|3p|Bétera|1a,29,97,1y,v,u1,8s,4|f|
+M|5w0qk|c|Churriana-El Pizarrill|3ru|6u|4|3|7uyf|yu0|1|1|TJP|N|0|0|Maskom Super|1a|CEIP Manuel Fernández|1s|12|2|18|Málaga|1s,19,4i,v,9,6c,ei,3|g|
+v|5w5bl|c|Comunidad valenciana,|2gw|5o|3|2|8h66|4cj|1|1|TJ||0|0|Consum|1p|Institut d'Educació Se|t|v|3|5y|Riba-roja de Túria|1h,34,20,38,0,mh,2d,0|d|
+v|5w5j9|c|Zona Concordia, Burjas|2ia|7t|3|2|8gv6|37d|1|0|T|R|0|0|Egomar|7|CEIP Miguel Bordonau|s|r|16|28|Burjassot|1d,o,o,w,r,ga,16,5|e|
+a|5w7a8|c|Carrer Josefina Manres|3fm|5k|4|2|87cv|56v|1|1|TP||0|0|Mercadona|16|CEIP Clara Campoamor|29|51|2|3e|Elche|1x,n,2q,11,5,46,1cw,5|12|
+M|5w9uh|c|Arroyo de la Miel, Ben|2jo|3e|4|2|7uf8|z0k|1|0|T|R|0|0|Supermercado|f|CEIP Miguel Hernández|g|1m|20|h|Benalmádena|1u,i,u,9,j,z,wa,6|q|
+a|5wc8x|a|Pau II, Alicante|3it|36|4|2|880d|3w0|1|1|TJP||0|0|Pan y Chichi|1n|Institut d'Educació Se|k|35|16|v|Alicante|1v,g,1r,11,c,5v,49,e|12|
+a|5wd3a|p|Vistahermosa - Parque|2te|4c|4|2|8800|3jp|1|1|TJP||0|0||2b|Institut d'Educació Se|2j|36|10|7|Alicante|1v,n,4f,c,d,4v,31,6|16|
+m|5we3w|c|Cuevas altas, Tielmes|276|4i|4|3|8mke|pke|1|0|J||0|0|KAI XUAN|y|CEIP Carlos Ruiz|1y|o|1|||p,3p,1w,sm,2,20t,18d,2|12|z
+M|5we6p|c|Estación, Cártama|2sk|3q|4|2|7vif|zgt|1|1|TJP||z|ap|Mercadona|4w|CEIP El Sexmo|2c|oh|3|47|Cártama|1n,1z,4n,3g,0,45,qe,0|t|
+M|5whuh|c|El Cuartón - Heliomar,|37a|3m|4|3|7ux5|yqi|1|0|TJP|R|0|0|Maskom|j|CEIP Ciudad de Jaén|11|2u|4|w|Málaga|1s,z,13,16,e,4i,c5,a|i|
+m|5wiw1|c|Valdeperales, Perales|3ti|aj|4|2|8maf|pvl|1|1|JP||0|0||bx|CEIP Nuestra Señora de|5p|e1|0|||p,3k,5n,k5,0,1qv,17u,0|13|10
+a|5wj1l|c|Tamarit, Santa Pola|1zd|30|4|3|86ow|4jm|1|1|T|R|0|0|Salinas|s|CEIP José Garnero|6i|8q|0|3|Santa Pola|1x,35,6m,3d,0,u7,1h9,3|16|
+a|5wj4f|c|Zona Deportiva-Nuevo A|3pc|4l|4|2|87cu|573|1|1|TJP||0|0|Mercadona|10|CEIP Clara Campoamor|22|4y|3|3e|Elche|1x,n,2l,z,6,4d,1d3,6|11|
+M|5wk9n|p|Polígonos - Recinto Fe|30m|3d|3|3|7v97|yld|1|1|TP|N|0|0|Ultramarinos|1b|CEIP Pablo Neruda|1j|49|1|18|Málaga|1o,a,4l,22,b,3q,2a,2|m|
+m|5wk9p|c|Las cuerdas, Cercedill|3pc|86|7|3|8q9l|vgx|1|1|TJ||0|0|Supermercado|5a|CEIP Divino Maestro|54|3h|0|||e,1u,4k,4c,0,40,2za,0|1n|1j
+M|5wn48|p|Benalmádena Pueblo, Be|37a|36|3|2|7uf6|za5|1|1|TP||3l|0|Maskom|1p|CEIP Miguel Hernández|8t|88|0|r|Benalmádena|1u,d,2f,57,0,66,126,0|t|
+M|5wo5c|p|Centro Histórico, Mála|3ck|5i|3|2|7vd6|y3y|1|1|TJ||0|a7|Dia|5|CEIP Prácticas Nº1|w|x|16|e|Málaga|1p,b,1l,1s,1t,33,25,4|v|
+M|5wram|p|Fuengirola|33y|3l|3|2|7u40|znw|1|1|TJP||0|0|Aldi|13|CEIP Valdelecrín|1k|4s|9|d|Fuengirola|1u,1z,3b,b,5,2u,1jn,4|w|
+M|5wrjo|p|Torremolinos|3sy|3f|3|2|7uji|yub|1|1|TJP||0|0|Carrefour|1q|CEIP Ciudad Palma de M|17|63|5|f|Torremolinos|1s,x,3e,15,a,1w,p5,0|q|
+v|5wymt|c|Monte Real, Torrent|1xg|4m|5|2|8g1v|4e5|1|0|TP|R|0|0|Supermercado|ah|CEIP Evaristo Calatayu|f2|fy|0|5o|Torrent|1a,3q,g3,fa,0,uk,oi,0|u|
+v|5x4cc|c|Calicanto, Torrent|2b2|4u|4|3|8g99|4n9|1|1|T||0|0|Consum|6a|Institut d'Educació Se|i0|m6|0|6g|Torrent|1a,3y,k1,5x,0,ki,ux,3|q|
+v|5x5uu|c|Casco Urbano, Náquera|2rq|4t|3|2|8i0r|3af|1|0|TP||0|0|Consum|41|CEIP Emilio Lluch|p|74|1|47|Náquera|1g,15,mf,23,3,pt,mr,4|r|
+v|5x66a|c|Carrer de la Foia de B|2b2|3u|4|3|8g8p|4nk|1|1|TJP||0|0|Consum|6v|Institut d'Educació Se|ic|ll|0|6h|Torrent|1a,40,jp,6k,0,l0,v7,3|o|
+v|5x6bn|c|Meliana|3mk|67|3|4|8h07|2mv|1|1|T||0|0|Mon Natural|1v|CEIP El Crist|f|6s|5|n|Bonrepòs i Mirambe|1k,1m,1g,3r,1,4b,2f,0|p|
+v|5x9sb|p|Plaza de Guillem Agull|3bg|39|3|2|8gsl|33i|1|1|T||0|0|Family Cash|t|CEIP Nostra Senyora de|16|23|9|1v|Burjassot|1d,c,29,11,h,c3,k,1|d|
+M|5xae9|c|Pizarrillo - El Retiro|3ie|39|4|3|7uy1|yug|1|1|JP|N|0|0|Maskom Super|18|CEIP Manuel Fernández|2c|1m|2|18|Málaga|1s,18,4q,14,9,6v,f1,2|h|
+M|5xbf9|p|Los Pacos, Fuengirola|40g|3p|3|2|7u58|zn7|1|1|TJP||0|0|El Jamón|i|CEIP Valdelecrín|v|62|7|e|Fuengirola|1u,1v,4o,1b,5,38,1i9,4|u|
+a|5xd5c|c|Alzabares, Elche|37a|63|5|2|872v|584|1|1|TJP|S|0|0|Lidl|5k|CEIP Miguel Hernández|63|6f|0|2l|Elche|1x,l,6v,35,0,av,1ji,0|14|
+v|5xgcs|c|Gallipont, La Pobla de|3pc|8z|5|3|8h9j|49k|1|1|TP||0|0|Supermercado|3u|CEIP Montealegre|2w|r|2|5s|La Pobla de Vallbo|1h,2x,4j,1x,6,qy,39,0|f|
+M|5xi0e|c|Parque Victoria Eugeni|3ti|6e|5|3|7vfg|y8c|1|0|T|R|0|0||d|CEIP Los Ángeles|f|l|16|v|Málaga|1p,6,11,i,7,5t,5b,8|r|
+m|5xk1n|c|Casco antiguo collado|2qm|5a|4|2|8q0c|v27|1|1|TJP||0|0|Dia|31|Centro Público de Educ|s|p|4|||u,1e,1i,7w,1,g3,2lc,4|1e|1b
+M|5xktd|a|Recinto Ferial, Fuengi|3uh|3q|3|2|7u0x|znn|1|1|||0|0|Eroski|k|CEIP Acapulco|d|36|9|7|Fuengirola|1u,27,7,k,7,22,1lv,4|x|
+M|5xm12|p|Arroyo de la Miel, Ben|2z8|4d|5|2|7ug3|z17|1|1|TP||0|0|Carrefour Ma|m|CEIP Miguel Hernández|1k|l|14|k|Benalmádena|1u,h,1x,r,g,22,vw,7|r|
+M|5xmr5|a|La Calerita, Fuengirol|31q|2w|3|3|7u1h|zpg|1|1|T|N|0|0|Lidl|8|CEIP Azahar|1b|2e|11|d|Fuengirola|1u,29,1k,29,7,3b,1ml,5|v|
+m|5xn1g|c|Casco antiguo cercedil|2p8|43|4|2|8qdd|vb9|1|0||RS|0|0|BM|l|Centro Privado de Educ|1a|2z|2|||e,2d,1s,a5,0,2d,313,9|1l|1n
+M|5xows|p|Zona Centro Comercial|3uw|4s|3|2|7u9y|z59|1|1|TP||0|0|Mercadona|h|CEIP La Paloma|6m|8a|0|3|Benalmádena|1u,j,4f,3t,0,31,13h,3|10|
+M|5xpzs|c|La Leala - El Saltillo|3a2|2y|3|2|7ugb|yup|1|0|TP||0|0|Maxi Dia|2|CEIP El Pinillo|j|5q|3|b|Torremolinos|1u,11,1j,u,4,1a,sb,1|r|
+a|5xqry|c|Hoya de los patos, Bus|3ny|6b|4|3|88t9|3cc|1|1|TJP||0|0|Leo's Shop|7g|CEIP San Lorenzo Márti|5g|j7|0|1l|Busot|1w,1o,dz,9e,0,w6,ey,3|1g|
+m|5xqty|c|Los abedules, Mejorada|320|5b|3|2|8nqa|qw6|1|1|||0|0|Ahorramás|j|CEIP Pablo Picasso|t|1r|5|||q,19,15,e,j,gw,b8,6|l|m
+m|5xqvm|c|Cortecero, Manzanares|3ti|8s|5|3|8qa2|tvm|1|1|TJP|R|0|0|BM|1u|CEIP Virgen de la Peña|1f|32|4|||u,3u,2f,1c,8,ym,24r,0|1d|1h
+a|5xqzv|c|Altabix, Elche|2gw|33|4|3|87am|58x|1|1|TP||0|0|Masymas|5|Institut d'Educació Se|17|29|12|3a|Elche|1x,c,w,m,d,6d,1fm,i|11|
+v|5xrd0|c|La Buitrera, Llíria|29y|4b|4|2|8hl5|4oe|1|1|TP|S|0|0|Consum|4a|Institut d'Educació Se|4d|dt|0|7d|Llíria|1h,17,4p,76,0,xv,5h,0|m|
+M|5xrg6|c|Los Boliches, Fuengiro|3ji|3r|4|2|7u1x|zn5|1|0|T||0|0|Eroski|t|CP Los Boliches|7|45|13|7|Fuengirola|1u,23,14,15,7,17,1ks,3|x|
+M|5xrwh|p|Las lagunas, Mijas|3s4|3u|3|2|7twl|zs2|1|1|TJP|N|0|0|Overseas Bri|r|CEIP El Albero|1l|29|7|c|Mijas|1u,2t,1t,11,12,3v,1s3,1|x|
+M|5xvjl|c|Casa con terreno en Fu|3h0|dj|6|3|7vjp|yls|1|0|T||0|0|Aldi|21|CEIP Fuente Alegre|t|24|4|1x|Málaga|1o,x,36,2y,2,f9,98,2|r|
+M|5xw2k|p|2ª Línea de playa, Fue|37a|35|3|2|7tyc|zno|1|1|T||0|0|Fafa Foods A|f|CEIP Sohail|28|34|8|5|Fuengirola|1u,2e,30,2w,5,q,1nz,d|z|
+M|5xwzf|p|Centro Histórico, Mála|3h0|5i|3|2|7veb|y4b|1|1|TJ||0|a7|Maskom|f|CEIP Miguel de Cervant|q|11|22|i|Málaga|1p,9,18,1n,6,45,3b,a|t|
+M|5xzx7|a|Ático duplex en Huelin|3ie|46|4|2|7v6r|y7x|1|0|T||0|0|Mercadona|17|CEIP Eduardo Ocón|t|j|15|3|Málaga|1q,s,18,9,h,3b,1m,5|o|
+M|5xzzf|p|Mijas|3ti|3n|3|2|7u0r|zxu|1|1|TJP||0|0|ALDI|41|CEIP Indira Gandhi|3b|4w|0|10|Mijas|1u,2x,6e,1e,1,8r,1sp,2|12|
+v|5y0uc|c|Puçol|2s0|5u|4|3|8hqf|2dc|1|1|T||0|0|Mercadona|t|CEIP Bisbe Hervàs|2f|1r|5|15|Puçol|1i,2f,2e,u,9,1a,c8,6|q|
+a|5y24m|c|Bonavista, Elche|3bf|77|6|2|87iy|586|1|0|||0|0|Hiperber|6y|CEIP La Galia|4n|a3|0|3u|Elche|1x,19,8i,7s,0,8i,1bh,4|10|
+v|5y2od|c|Urbanizaciones, Llíria|29y|49|5|3|8hsp|4fx|1|1|TP||0|0|Mercadona|3y|Institut d'Educació Se|3l|dt|0|71|Llíria|1h,13,3r,3z,0,17m,4h,0|o|
+M|5y32t|c|El pinillo norte, Torr|31q|3e|3|3|7uho|yv5|1|1|TP||0|0|Mandarin Foo|h|CEIP Mar Argentea|z|5g|4|d|Torremolinos|1u,11,2q,11,4,t,r9,1|s|
+M|5y3px|c|Benalmádena|3gq|3w|3|2|7uc6|z85|1|0|TP|N|0|0|Don Market|2f|CEIP Miguel Hernández|7n|7z|0|d|Benalmádena|1u,c,2l,3h,0,2q,139,0|w|
+m|5y4ej|a|Ático duplex en Zona E|2m6|3o|5|2|8m4c|sbz|1|1|||0|0|Dia|19|CEIP Cristo de la Salu|1e|10|9|||c,n,2j,l,s,27,lj,9|v|o
+m|5y4ek|a|Ático duplex en Centro|1xg|35|3|2|8mjm|skh|1|0|T||0|0|Dia|w|CEIP Isabel la Catolic|8|1n|9|||c,1h,1x,x,12,16,bo,4|r|k
+v|5ya7u|p|Comunidad valenciana,|2ia|3e|3|2|8g3g|33s|1|1|T||0|0|Mercadona|13|Institut d'Educació Se|n|v|12|1o|Massanassa|1b,17,15,t,i,1r,7l,4|h|
+a|5yafr|c|Matola, Elche|3bg|9q|4|3|86zo|5qs|1|1|JP||0|0|Dialprix|19|CEIP Els Garrofers|r|br|1|3n|Elche|20,11,cj,9h,0,94,1z6,1|1b|
+v|5yasp|a|Ático duplex en En Cor|3wk|3a|3|2|8gfb|2u5|1|0|T||0|0|Mercadona|v|Institut d'Educació Se|u|p|15|17|Valencia|1j,b,22,h,p,3t,1t,j|g|
+M|5yaxc|c|South of spain, Coín|2mg|6y|5|2|7ux7|10q6|1|1|||0|0|Dia|2g|CP Pintor Palomo y Ana|2n|ix|4|1d|Coín|1n,2s,l5,16,2,v7,1vs,0|14|
+v|5ybio|c|El Corralet - Bonanza|2gw|3z|3|2|8hqw|32b|1|1|TP||0|0|Consum|ak|CEIP Emilio Lluch|dg|h6|0|36|Náquera|1g,23,il,bd,0,mg,h4,0|n|
+M|5ybjb|a|Estación, Cártama|2xk|3y|4|3|7vg4|zjb|1|1|T||0|0|Mercadona|2c|CEIP La Campiña|1h|pw|5|48|Cártama|1n,1o,1u,1h,a,u,rz,0|q|
+M|5ybyh|p|Los Boliches, Fuengiro|2xk|3h|3|2|7u27|zmz|1|1|T||0|0|Mercadona|n|CP Los Boliches|6|4h|13|7|Fuengirola|1u,22,1h,1h,7,11,1kg,4|v|
+v|5yc1z|c|Los alfarales, Alfafar|320|3p|3|3|8g4p|31l|1|1|T||0|0|Consum|17|Institut d'Educació Se|n|1y|11|1h|Alfafar|1b,z,1a,q,c,1x,7n,2|i|
+M|5ychq|a|Alhaurín el Grande|2jo|5p|4|2|7ur0|104k|1|0|||0|0|Mercadona|g|CEIP Emilia Olivares|q|1c|4|37|Alhaurín el Grande|1n,2f,us,17,c,ro,1fx,2|w|
+M|5yemk|p|Torrequebrada, Benalmá|3um|4v|3|2|7uac|z4d|1|1|TJP||0|0|Mercadona|v|CEIP La Paloma|5p|7k|1|4|Benalmádena|1u,i,3o,3b,0,3v,12o,2|y|
+v|5yfdv|p|La Punta, Valencia|3vq|39|3|2|8gfc|2lp|1|1|T||0|0|Consum|y|CEIP L'Albereda|1f|2l|10|l|Valencia|19,q,1y,m,d,55,16,1|j|
+M|5yium|p|Puebla Tranquila, Mija|22q|3e|4|2|7u5h|zq8|1|1|T||0|0|Aldi|2d|CEIP Valdelecrín|3h|4j|0|n|Mijas|1u,22,5e,2x,0,5g,1k4,4|t|
+M|5yjkm|p|Santangelo Sur, Benalm|3um|39|3|2|7uf3|z4e|1|1|TJP||0|0|Mercadona|l|CEIP Miguel Hernández|3p|3e|8|n|Benalmádena|1u,6,3w,c,1p,3v,yl,6|q|
+a|5yk4o|p|Avenida Cristóbal Sanz|25i|43|6|2|86ok|4h8|1|1|T||0|0|Supermercado|c|CEIP José Garnero|4i|6n|0|1|Santa Pola|1x,3c,4n,1p,2,uj,1go,3|15|
+v|5ykhz|c|MONTEJARQUE, Llíria|3jr|47|3|3|8hym|4e7|1|1|TJP||0|0|Mercadona|ae|Institut d'Educació Se|7m|hs|0|78|Llíria|1h,19,7w,29,2k,1ec,ak,0|p|
+M|5ym68|p|El Saltillo, Torremoli|3ie|4a|3|2|7ul2|yuz|1|1|TJP||0|0|Maskom|2y|CEIP Ciudad Palma de M|2e|61|4|j|Torremolinos|1s,v,3f,2s,1,3l,o3,0|q|
+M|5ymfi|p|Los Pacos, Fuengirola|3pc|33|3|2|7u5k|zn7|1|1|TP||0|0|Aldi|s|CEIP Valdelecrín|14|6b|7|e|Fuengirola|1u,1u,51,1j,5,3a,1i1,3|v|
+M|5ymho|p|Montealto, Benalmádena|3ny|3g|3|2|7ugy|z6l|1|1|TJP||0|0|Mercadona|2m|CEIP Miguel Hernández|63|4x|0|v|Benalmádena|1u,a,5r,2n,1,6e,yh,0|u|
+v|5yoh8|c|Casco Urbano, Náquera|2fi|54|4|3|8hyj|3ar|1|1|TJP||0|0|Consum|1k|CEIP Emilio Lluch|2m|9j|1|44|Náquera|1g,14,k1,h,3,qt,kb,4|o|
+a|5yp2w|c|Avda. mediterraneo, Sa|1rw|3f|4|2|86wl|40d|1|1|TJP||0|0|Supermercado|1x|CEIP El Faro|2f|86|1|a|Santa Pola|1x,48,2j,86,0,qh,13n,0|15|
+M|5ypss|c|Mijas|3ti|32|3|2|7tpp|zt8|1|1|TJP||0|0|Bazar - Supe|1f|CP Santa Amalia|72|8m|0|6|Mijas|1u,3g,7t,5c,0,ap,1yi,2|16|
+m|5yr59|c|Cuevas - Ilustración,|38e|7b|4|2|8luv|ryt|1|1|T||0|0|Chensi|s|CEIP Ventura Rodríguez|r|10|7|||c,26,26,24,9,3f,10j,8|11|u
+a|5ys1p|c|Villamontes-Boqueres,|2s0|6v|4|2|88lt|49j|1|1|TP||0|0|Autoservicio|7f|CEIP Cañada del Fenoll|by|dv|0|3f|San Vicente del Ra|1v,2v,ca,c2,0,f8,h6,5|17|
+v|5ytbq|c|CORRAL DE PAPER, Llíri|25s|3m|6|3|8i0f|57f|1|1|TJP||0|0|Charter|l8|CEIP Sant Miquel|jk|109|0|9j|Llíria|1h,1f,m,km,0,1fw,mz,0|r|
+m|5ytz1|c|Montenebro, Pedrezuela|2xk|6e|4|2|8qbw|rzb|1|1|P|R|0|0||x|CEIP Santa Ana|6s|51|0|||y,11,ah,b,1d,199,1iw,2|10|18
+a|5yu2y|c|Sector V-El Canal, Elc|2bb|46|5|2|875e|5hj|1|0|P||0|0|Hiperber|1l|Institut d'Educació Se|w|1h|10|3d|Elche|20,6,3c,1i,c,5k,1p0,6|15|
+v|5yvl8|p|Carrer Convento, 46111|32u|3a|3|2|8h0i|36i|1|1|TJ|R|0|0|Dia|l|CEIP Sant Sebastià|14|11|5|2a|Rocafort|1d,18,i,1h,5,l4,16,0|g|
+M|5yw6f|p|El Pinillo, Torremolin|3x4|3i|3|2|7ujo|ytz|1|1|TJP||0|0|Carrefour|1t|CEIP Ciudad Palma de M|w|5q|5|f|Torremolinos|1s,w,31,1g,a,1t,ot,0|q|
+M|5yx7f|p|Teatinos, Málaga|3js|45|4|2|7vbx|yj7|1|1|TP||0|0|Mercadona|1k|CEIP Pintor Denis Belg|1f|28|6|17|Málaga|1o,3,1b,d,18,6l,16,d|o|
+m|5yx89|c|Pedrezuela|2xk|6e|4|2|8qdn|rqn|1|1|P|R|0|0|Unide|b|CEIP Santa Ana|1o|1n|4|||y,d,3n,1f,i,1g9,1kv,4|t|11
+a|5yxvy|c|Avenida Catalanet, 031|3bg|40|5|3|86qa|3zh|1|0|TJ||0|0|Mercadona|7f|Col·legi d'Educació Pr|86|85|0|a|Santa Pola|1x,4j,9k,1s,8,wu,1ag,1|17|
+v|5yy8a|a|Paiporta|21c|34|3|2|8g8t|37g|1|1|||0|0|Mercadona|e|CEIP Rosa Serrano|9|4s|5|20|Paiporta|1l,v,1o,t,g,60,v,4|g|
+m|5yym1|c|Ugena|2m6|71|4|3|8lwa|txn|1|1|P||0|0|Hiper Usera|9f|CP Clara Campoamor|9f|9n|0|||f,2h,bj,1d,e,fm,xh,0|1b|13
+v|5yz47|p|Aldaia|24e|46|3|2|8gho|3n7|1|1|TP||0|0|Mercadona|s|Institut d'Educació Se|r|p|12|3l|Aldaia|1a,v,1b,l,2,23,8g,2|b|
+M|5yz8t|c|Puerto Deportivo, Fuen|3h0|7d|4|2|7tyn|zow|1|0|||0|0|Mercadona|7|CEIP Andalucía|1k|1z|10|8|Fuengirola|1u,2g,1y,2b,9,g,1oh,g|x|
+M|5yzb6|c|Nueva Nerja, Nerja|2l2|3i|4|2|7vmd|tvk|1|0|||0|0|Carrefour Ma|l|CP Enrique Gines|ch|31|5|a|Nerja|1r,5e,b4,42,2,3u0,1h5,2|20|
+M|5z0l8|c|Maro - Cuevas de Nerja|2bc|4s|4|2|7vm6|to6|1|0|||0|0|miniMarket P|x|CP Enrique Gines|h4|8k|1|4|Nerja|1r,62,fn,16,6,40k,1np,2|21|
+M|5z0qp|c|Capellanía - Retamar,|3a2|4v|5|2|7uxy|yxz|1|1|T||0|0|Mercadona|20|CEIP Manuel Fernández|5d|3x|0|1h|Alhaurín de la Tor|1s,1f,7r,29,8,9x,hh,0|h|
+M|5z1jh|a|Recinto Ferial, Fuengi|2w6|3a|3|2|7tzy|zny|1|1|T||0|0|El Jamón|d|CEIP El Tejar|v|2k|10|5|Fuengirola|1u,2a,19,1c,7,1n,1mv,9|w|
+v|5z31d|c|Comunidad valenciana,|3uw|30|3|2|8h7x|47t|1|1|TJP||0|0|Supermercado|2u|CEIP Montealegre|2r|1m|2|5l|Riba-roja de Túria|1a,35,3m,1f,9,qo,2y,1|f|
+v|5z31e|a|Ático duplex en Playa|3um|41|3|2|8gn8|2ix|1|1|T||0|0|Mercadona|f|CEIP Malva-rosa|g|57|8|4|Valencia|19,8,1s,13,4,42,25,l|n|
+M|5z36o|a|Olletas - Sierra Blanq|3t8|3e|4|3|7vh5|y1q|1|1|T||0|0|Dia|15|CEIP Salvador Rueda|1z|1m|10|o|Málaga|1p,l,3c,q,1b,7x,70,8|w|
+v|5z3ct|p|Los Juzgados, Mislata|2fh|34|3|2|8gl7|37z|1|1|T||0|0|Kouider|h|CEIP Gregori Mayans|w|9|17|29|Mislata|1f,a,1c,19,19,9s,1a,6|a|
+v|5z3qw|a|Puçol|1uo|2v|3|2|8hq8|2en|1|0|||0|0|Consum|1f|CEIP Luis Vives|20|1k|5|18|Puçol|1i,2i,2c,1q,a,27,bj,0|q|
+M|5z3sf|p|Cruz de Humilladero- P|3z2|4q|4|2|7v9q|y8x|1|1|T||0|0|Carrefour Ex|d|CEIP Hans Christian An|o|1l|24|c|Málaga|1q,g,e,m,n,1j,j,g|p|
+M|5z49d|c|Vélez-Málaga|2je|4g|4|2|7ves|wll|1|0|T||0|0|Mercadona|4x|CP Nuestra Señora de C|5q|54|0|j|Vélez-Málaga|1r,3f,ft,3m,0,1e7,wt,0|1f|
+M|5z4zh|p|Carril del Capitán, 29|3rk|4f|4|2|7vd6|yfm|1|1|TP||0|0|Eroski|l|CEIP Carmen de Burgos|k|1k|7|10|Málaga|1q,c,13,o,1l,7g,1x,8|p|
+v|5z55z|c|La Pobla de Vallbona|3m0|7g|4|3|8he1|44t|1|1|T||0|0||c|CEIP Mas de Tous|2c|5a|2|5j|La Pobla de Vallbo|1h,2s,4r,24,4,xe,3c,2|h|
+m|5z5dm|p|Parque de la Coruña -|2te|3f|4|2|8pep|uwl|1|1|TJP||0|0|Supermercado|r|Instituto de Educación|1q|11|5|||u,15,2u,1f,1a,2r,1x2,3|19|16
+M|5z5e7|p|Castillo de Sohail, Fu|40g|40|4|2|7tut|zpt|1|1|TJP|R|0|0|Carrefour|u|CP Santa Amalia|m|4u|5|4|Fuengirola|1u,2t,1m,3,14,4b,1s7,5|x|
+M|5z5s4|p|Rancho Domingo - La Ha|39z|32|3|2|7uf0|z92|1|1|TJP|N|0|0|Maskom|1u|CEIP Miguel Hernández|7v|7c|0|p|Benalmádena|1u,a,2o,49,0,5u,11m,2|t|
+v|5z5vq|c|Massalfassar|29y|58|3|3|8h83|2in|1|0|TP||0|0|Charter|a|CEIP Sant Llorenç Màrt|s|h|2|r|Massalfassar|19,2j,49,4d,0,20,3q,0|n|
+M|5z5zf|c|Churriana-El Pizarrill|2ty|32|3|2|7uz4|yu4|1|0|T||0|0|Supermercado|1z|CEIP Manuel Fernández|1r|14|2|1a|Málaga|1s,1b,4y,h,7,68,ef,0|g|
+v|5z61r|c|URB. SANT GERARD, Llír|3um|8w|4|3|8i0x|4iq|1|1|TJP||0|0|Mercadona|c6|Institut d'Educació Se|8e|ia|0|7p|Llíria|1h,10,8m,2c,1,1fy,bw,0|q|
+a|5z6fy|c|Jubalcoi-Saladas, Elch|3pc|a9|5|3|87gb|51e|1|1|TP||0|0|Veritas|65|CEIP Princesa de Astur|6r|aq|0|38|Elche|1x,18,8v,70,0,3r,16z,2|z|
+M|5z6pl|c|Costilla, Málaga|2p8|4f|3|2|7vlb|zd8|1|0|JP|S|0|0|Eroski|7s|CEIP El Sexmo|2p|mb|1|41|Málaga|1n,2e,7d,7u,0,8o,ok,0|y|
+a|5z75r|p|Centro, Alicante|2fi|4n|4|2|87uf|3tw|1|1|T||0|0|Dialprix|b|CEIP Benalúa|11|2b|11|i|Alicante|1v,q,2h,17,1q,13,20,p|10|
+a|5z7lm|c|Casa con terreno en El|3ji|9f|6|3|86xc|5e1|1|1|TJP|S|0|0|Dialprix|4f|CEIP San Antonio|4r|53|0|2k|Elche|20,14,bc,74,0,ej,1rc,0|17|
+M|5z7u2|c|Coín|15o|46|4|2|7uux|10pk|1|0|T||0|0|Dia|1y|CP Pintor Palomo y Ana|1b|hb|5|1m|Coín|1n,2x,kg,1s,2,wj,1vw,0|13|
+v|5z88z|c|Urbanizaciones, Llíria|208|35|5|2|8ihu|5ef|1|1|TJP||0|0|Charter|10o|CP Maestro Juan Bernia|zr|14w|0|ay|Llíria|1h,35,7g,y8,0,204,146,0|y|
+m|5z8zo|c|Calle Degaña, 28810, V|3js|54|4|3|8nym|pdk|1|1|J||0|0|Alcampo|r|CP Gregorio Canella|37|2q|2|||13,2m,c5,8,4,pp,1jq,5|u|12
+M|5z93y|c|Vélez-Málaga|1x6|6h|6|2|7vt6|vm1|1|1|||0|0|Mercadona|1u|CP La Gloria|12|35|6|17|Vélez-Málaga|1r,z,2e,g,c,2c6,be,4|1o|
+m|5z9rp|p|Valdemorillo pueblo, V|2p8|34|4|3|8oil|vem|1|1|T|R|0|0|BM|1p|CEIP Juan Falco|12|d|4|||v,3i,12,3y,2,tk,1cq,4|1f|1a
+M|5zb57|c|Ardelejos - Cuesta de|3uw|8u|4|2|7utr|zyg|1|1|TP||0|0|Mercadona|68|CEIP Félix Plaza Ramos|5e|71|0|35|Alhaurín el Grande|1n,24,rr,4m,0,ob,19o,0|t|
+M|5zb6y|a|El Ejido-La Merced-La|3a2|5t|3|2|7vdt|y3y|1|0|T||2m|ba|Maskom|g|CEIP Miguel de Cervant|1c|k|17|g|Málaga|1p,b,1b,29,1w,3r,2u,6|t|
+v|5zbdv|c|Zona Calle Valencia-La|1li|5n|4|2|8gb9|3ku|1|0|T||0|0|Mercadona|i|CEIP Virgen del Rosari|s|2x|11|37|Torrent|1a,1h,j,11,5,6t,14,g|e|
+v|5zbjr|c|MASIAS, Moncada|3h0|40|3|3|8h96|32v|1|1|TP||0|0|Consum|41|CEIP José María Oltra|3w|41|0|2b|Moncada|1d,26,57,45,3,je,29,2|o|
+m|5zbyh|p|Parque de Cataluña, To|2i6|37|4|2|8o3o|qpz|1|1|TJP||0|0|Ahorramás|q|CEIP Andrés Segovia|z|1f|16|||3,i,s,d,1t,4e,gk,c|h|o
+M|5zcek|c|La Cala del Moral, Mál|3q6|3o|3|2|7vcf|x95|1|1|T||0|0|Carrefour|1a|CEIP Manuel Laza Palac|6b|8d|2|9|Málaga|1p,32,1o,2o,3,t1,s8,1|15|
+v|5zch7|c|Urb. Montcati, Llíria|1uo|4b|4|2|8hwa|51t|1|1|TP|S|0|0|Lidl|hj|CEIP Sant Miquel|dc|to|0|8w|Llíria|1h,u,6o,eg,0,1ag,gl,0|v|
+v|5zch8|c|CORRAL DE LA MARQUESA,|25s|3s|3|2|8hwj|4g8|1|0|TP||1o|0|Mercadona|7n|Institut d'Educació Se|4q|hv|0|79|Llíria|1h,11,51,s,2h,1bo,7q,0|o|
+a|5zdcu|c|Santa Pola|2s0|4x|4|2|86y1|41j|1|0|TP||0|0|Supermercado|f|CEIP El Faro|m|6i|1|c|Santa Pola|1x,43,u,6q,1,ol,129,4|15|
+a|5ze2t|c|El Moralet, Alicante|1rw|6y|5|3|88o4|4f5|1|1|P|S|0|0|Autoservicio|cg|CEIP Verdegás|dp|im|0|3y|Alicante|1v,3d,fg,gn,0,js,m2,0|17|
+M|5ze9w|c|Fuente Alegre - El Cha|3js|58|3|3|7vj3|ylh|1|1|T|S|0|0|Eroski|1l|CEIP Fuente Alegre|3|1e|5|1u|Málaga|1o,v,2g,2a,8,ek,8l,5|r|
+v|5zecl|c|CASCO ANTIGUO, Paiport|334|bx|7|3|8g8l|38l|1|0|T|R|0|0|Consum|v|CEIP Rosa Serrano|v|41|5|23|Paiporta|1l,y,1n,1q,k,6t,10,6|h|
+M|5zefr|c|Los Almendros - El Lim|34i|46|3|2|7vfh|ykd|1|1|T||0|0|Coviran|29|CEIP Salvador Allende|18|2i|8|1i|Málaga|1o,g,1o,18,e,ai,4t,5|r|
+m|5zesx|c|La Navata, Galapagar|2zv|70|5|3|8p4s|ut3|1|1|TJ|R|0|0|Mercadona|15|Centro Público de Educ|3w|1j|2|||u,29,19,39,0,e6,1lp,2|14|11
+a|5zffb|c|Villamontes-Boqueres,|3cu|47|4|3|88hg|47u|1|1|TP||0|0|Autoservicio|2r|CEIP Bec de l'Àguila|76|8w|0|2z|San Vicente del Ra|1v,2e,7c,71,1,a7,cb,0|14|
+M|5zfft|a|Los Boliches, Fuengiro|37a|31|3|2|7u1v|zlm|1|1|T||0|0|Supermercado|2|CP Los Boliches|1a|59|9|2|Fuengirola|1u,1z,25,1n,3,b,1jw,c|x|
+M|5zfks|p|Puerto Deportivo, Fuen|2yy|3j|3|2|7typ|znr|1|1|T|R|0|0|Fafa Foods A|3|CEIP El Tejar|21|2v|9|5|Fuengirola|1u,2d,2l,2i,7,n,1nr,c|x|
+v|5zfm9|c|El realon, Picassent|2gw|8a|4|2|8fyz|3ws|1|0|JP||0|0|Family Cash|7w|Centre d'Educació Espe|35|da|0|48|Picassent|1a,33,el,51,0,mx,a0,0|n|
+M|5zg4t|a|Hipódromo-Cerrado del|3a2|2y|3|2|7tv2|zwx|1|1|TP|N|0|0|Mercadona|3k|CEIP Indira Gandhi|4p|5n|0|p|Mijas|1u,39,69,5g,0,8i,1wd,0|11|
+v|5zht6|c|Eliana, L'Eliana|38e|5b|3|2|8h7g|443|1|0|TJP|R|0|0|Consum|1w|CEIP Virgen del Carmen|2q|4i|2|5a|L'Eliana|1a,2v,2l,m,8,so,d,0|h|
+m|5zicp|c|Valdetorres de Jarama|3js|7e|3|2|8pwp|rad|1|0|||0|0|Covirán|8w|CEIP Jesús Aramburu -|5k|6e|0|||y,21,6r,hb,0,1bu,15s,3|w|15
+M|5zieq|c|Casabermeja|2x0|6c|5|2|7woq|y6i|1|0|P||0|0|Dia|17|CEIP Padre Miguel Sánc|z0|171|0|5h|Casabermeja|1p,56,yn,v,2,1jm,1ip,0|15|
+M|5zier|c|Casabermeja|3gq|5h|4|3|7wor|y5w|1|0|TJ||0|0|Dia|u|CEIP Padre Miguel Sánc|zg|171|0|5g|Casabermeja|1p,56,z2,c,2,1jm,1ir,0|15|
+M|5zilj|a|Recinto Ferial, Fuengi|2w6|41|3|2|7u02|zol|1|1|T||0|0|El Jamón|b|CEIP El Tejar|c|20|10|7|Fuengirola|1u,2b,1b,1o,8,1q,1n6,5|w|
+v|5zjht|c|El Vedat, Torrent|3uc|6o|5|3|8g3v|3re|1|1|TJP||0|0|Udaco|4e|Centre d'Educació Espe|45|66|2|3p|Torrent|1a,2f,7l,25,3,g2,6i,2|j|
+M|5zk35|c|Campanillas, Málaga|2e4|5k|3|3|7vh3|zba|1|1|P|R|0|0|Eroski|2x|CEIP Cayetano Bolívar|28|jb|1|3o|Málaga|1n,2e,2l,56,0,82,l8,0|t|
+v|5zk67|c|ALT DE LA BOTIGUETA, L|35w|4d|4|2|8hsg|4d6|1|1|TJP||0|0|Mercadona|5m|Institut d'Educació Se|5y|cq|0|6t|Llíria|1h,1b,65,5s,0,181,6f,0|q|
+v|5zk68|c|CORRAL DE LA MARQUESA,|25s|39|3|2|8hur|4gk|1|0|TP||0|0|Mercadona|5o|Institut d'Educació Se|3a|g4|0|77|Llíria|1h,10,3k,2r,2h,19o,5u,0|n|
+v|5zkwc|c|Los Pinares-La Masía,|333|7m|5|2|8huj|3uo|1|1|TP||0|0|Consum|eu|Institut d'Educació Se|fs|j1|0|5k|Bétera|1g,t,fz,3t,0,18f,hn,0|q|

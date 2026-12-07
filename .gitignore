@@ -1,0 +1,22 @@
+# Dependencies and caches (reinstall where needed)
+node_modules/
+package-lock.json
+.npm/
+__pycache__/
+
+# Old copies: git history replaces the "0 Previous version" folder
+datos/0 Previous version/
+
+# Secrets never go in this repo
+.env
+*.key
+*.pem
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+
+# Hook lock file
+.git/hf-record.lock

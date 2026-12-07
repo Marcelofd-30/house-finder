@@ -1,0 +1,484 @@
+<style>
+/*LEAFLETCSS*/
+.leaflet-container{font-family:var(--f-body);background:var(--map-bg)}
+#lmap{height:min(72vh,640px);border-radius:8px;background:var(--land)}
+#lmap.tiles-on{background:var(--map-bg)}
+.pl{font:600 11px/1 var(--f-body);color:var(--label);white-space:nowrap;text-shadow:0 0 3px var(--map-bg),0 0 3px var(--map-bg),0 0 2px var(--map-bg);pointer-events:none;transform:translate(-50%,-50%);width:auto!important;height:auto!important}
+.pl.r0{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.pl.r1{font-size:12.5px;color:var(--ink)}
+.pl.r3{font-size:10px;font-weight:500;letter-spacing:0}
+.lz-lo .pl.r2,.lz-lo .pl.r3{display:none}
+.lz-mid .pl.r3{display:none}
+.tiles-on .pl{display:none}
+.ref-ic{font:700 11px var(--f-body);color:var(--bg);background:var(--ink);border-radius:999px;padding:3px 8px;white-space:nowrap;width:auto!important;height:auto!important;transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mapnote{font-size:12.5px;color:var(--muted);padding:6px 6px 0;margin:0}
+.mapnote b{color:var(--ink)}
+.cities{display:flex;flex-wrap:wrap;gap:8px}
+.cbtn{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:132px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left}
+.cbtn b{font-family:var(--f-display);font-weight:600;font-size:18px}
+.cbtn small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.cbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.cmp{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.cmp table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.cmp th,.cmp td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cost{font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
+.cost summary{cursor:pointer;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.cost summary::-webkit-details-marker{display:none}
+.cost summary span{color:var(--muted)}
+.cost summary b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.cost dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0 0}
+.cost dt{color:var(--muted)} .cost dd{margin:0;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.cost dd.tot{font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:3px}
+.cost dt.tot{color:var(--ink);font-weight:600;border-top:1px solid var(--line);padding-top:3px}
+.run{font-size:12.5px;color:var(--muted)}
+.src{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.wnote{grid-column:1/-1;margin:0 0 6px;font-size:13px;line-height:1.45;color:var(--ink-2,inherit)}
+.taste{margin:10px 0 2px;padding:8px 10px;border-radius:8px;background:var(--ok-soft)}.taste b{font-size:18px;color:var(--ok)}.taste span{font-size:12px;margin-left:4px;color:var(--ink-2,inherit)}.taste p{margin:4px 0 0;font-size:13px;line-height:1.4}
+.tag.down{background:var(--ok-soft);color:var(--ok)}
+.rk{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;margin-bottom:2px}
+.rk b{font-family:var(--f-display);font-size:22px;font-weight:700;color:var(--accent);line-height:1}
+.rk span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.rk i{font-style:normal;font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--bg);background:var(--accent);border-radius:999px;padding:1px 7px}
+.sco{font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
+.sco summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.sco summary::-webkit-details-marker{display:none}
+.sco summary b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 64px 30px;gap:2px 8px;align-items:center;margin-top:6px}
+.crow .cn{min-width:0}.crow .cn small{display:block;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.sbar>i{display:block;height:100%;background:var(--accent)}
+.crow .sv{font-family:var(--f-mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.crow.off{opacity:.45}
+.wp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.wp>summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:17px}
+.wp p{margin:8px 0;color:var(--muted);font-size:13.5px;max-width:90ch}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 18px;margin-top:8px}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;border-bottom:1px solid var(--line);padding:5px 0}
+.wrow small{display:block;color:var(--muted);font-size:11.5px}
+.wrow select{flex:none}
+.wh{grid-column:1/-1;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-top:8px}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.modes{display:inline-flex;gap:4px}.modes .chip{font-size:11px;padding:1px 6px}
+.chip.off{background:var(--line);color:var(--muted);text-decoration:line-through}
+.vote{display:flex;gap:6px;flex:none}.vb{font:inherit;font-size:15px;line-height:1;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;min-width:44px;min-height:36px}
+.vb.up[aria-pressed="true"]{background:#17694a;border-color:#17694a;color:#fff}.vb.dn[aria-pressed="true"]{background:#9b2c2c;border-color:#9b2c2c;color:#fff}.vb:disabled{opacity:.5;cursor:default}
+.card.liked{border-color:#17694a;box-shadow:0 0 0 1px #17694a inset}.card.disl{opacity:.5}.card.disl:hover{opacity:.85}
+.pref{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:8px;background:rgba(31,111,139,.09);font-size:13px}.pref b{font-size:17px;color:#1f6f8b}.pref.hi b{color:#17694a}.pref.lo b{color:#9b2c2c}.pref i{color:var(--muted,#5b6773)}
+.vstat{flex-basis:100%;font-size:13px;color:var(--muted,#5b6773);margin-top:2px}.vstat b{color:var(--ink)}
+.moref{flex-basis:100%;font-size:13px}.moref>summary{cursor:pointer;color:var(--accent);font-weight:600;width:max-content}.moref>summary b{font-weight:600}
+.mfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px 12px;margin-top:8px}
+.mfgrid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.mfgrid select{text-transform:none;letter-spacing:0}
+.htab{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.htab th,.htab td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);white-space:nowrap}</style>
+<div class="wrap">
+  <header>
+    <h1>Casas para teletrabajar: Madrid y la costa</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section aria-label="Ciudad">
+    <div class="cities" id="cities"></div>
+  </section>
+
+  <section id="intro" aria-live="polite"></section>
+
+  <details class="wp" id="wp"><summary>Sistema de puntuación (0–100)</summary>
+    <p>Cada criterio da de 0 a 100 puntos con una escala fija, igual para todas las ciudades. La nota final es la media ponderada: Alto pesa 3, Medio 2, Bajo 1. Cambia los pesos y el ranking se recalcula al momento; se guardan en este navegador. Los criterios que no aplican a una ciudad (oficina fuera de Madrid, playa en Madrid) no cuentan para ella.</p>
+    <div class="wgrid" id="wgrid"></div>
+    <div class="wbtns"><button class="f" id="w-prop">Añadir mis propuestas</button><button class="f" id="w-reset">Volver a tus pesos</button></div>
+  </details>
+
+  <nav class="bar" aria-label="Filtros">
+    <div class="grp" id="g-view"><span>Vista</span>
+      <button class="f" data-v="list" aria-pressed="true">Lista</button>
+      <button class="f" data-v="map" aria-pressed="false">Mapa</button>
+    </div>
+    <div class="grp" id="g-tipo"><span>Tipo</span>
+      <button class="f" data-v="all" aria-pressed="true">Todos</button>
+      <button class="f" data-v="casa" aria-pressed="false">Casas</button>
+      <button class="f" data-v="atico" aria-pressed="false">Áticos y dúplex</button>
+      <button class="f" data-v="piso" aria-pressed="false">Pisos</button>
+    </div>
+    <div class="grp"><span>Zona</span>
+      <select id="reg" aria-label="Zona"></select>
+      <select id="mun" aria-label="Municipio"></select>
+    </div>
+    <div class="grp"><span>Orden</span>
+      <select id="sort" aria-label="Ordenar"></select>
+    </div>
+    <div class="grp"><span>Publicadas</span>
+      <select id="days" aria-label="Publicadas en"><option value="0">Cualquier fecha</option><option value="1">Hoy</option><option value="3">Últimos 3 días</option><option value="7">Última semana</option><option value="14">Últimas 2 semanas</option><option value="30">Último mes</option></select>
+    </div>
+    <div class="grp" id="g-views"><span>Vistas</span>
+      <select id="views" aria-label="Vistas guardadas"></select>
+      <button class="f" id="v-save" type="button">Guardar vista</button>
+      <button class="f" id="v-del" type="button" hidden>Borrar</button>
+      <span id="v-form" hidden style="display:inline-flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;margin:0"><input id="v-name" type="text" placeholder="Nombre de la vista" maxlength="40" style="font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:170px"><button class="f" id="v-ok" type="button">Guardar</button><button class="f" id="v-cancel" type="button">Cancelar</button></span>
+      <button class="f" id="f-clear" type="button">Quitar filtros</button>
+    </div>
+    <div class="grp" id="g-chk">
+      <button class="f" id="only-4" aria-pressed="false">4+ dormitorios</button>
+      <button class="f" id="only-kids" aria-pressed="false">Cole y súper a &lt;500 m</button>
+      <button class="f" id="only-beach" aria-pressed="false">Playa a &lt;3 km</button>
+      <button class="f" id="only-air" aria-pressed="false">✈ Aeropuerto ≤30 min de media</button>
+      <button class="f" id="only-gar" aria-pressed="false">Con garaje</button>
+      <button class="f" id="only-fav" aria-pressed="false">👍 Me gustan</button>
+      <button class="f" id="hide-dis" aria-pressed="false">Ocultar 👎</button>
+      <button class="f" id="only-req" aria-pressed="true">Solo las que cumplen todo</button>
+    </div>
+    <div class="grp"><span>Precio</span>
+      <select id="min" aria-label="Precio mínimo"><option value="0">Desde 0</option><option value="200000">Desde 200.000 €</option><option value="250000">Desde 250.000 €</option><option value="300000">Desde 300.000 €</option><option value="350000">Desde 350.000 €</option><option value="400000">Desde 400.000 €</option></select>
+      <select id="max" aria-label="Precio máximo"><option value="0">Cualquier precio</option><option value="300000">Hasta 300.000 €</option><option value="350000">Hasta 350.000 €</option><option value="400000">Hasta 400.000 €</option><option value="450000">Hasta 450.000 €</option><option value="500000">Hasta 500.000 €</option></select>
+    </div>
+    <details class="moref" id="moref"><summary>Más filtros <b id="mf-n"></b></summary>
+      <div class="mfgrid">
+        <label>Dormitorios<select data-k="bedMin"><option value="0">Cualquiera</option><option value="3">3 o más</option><option value="4">4 o más</option><option value="5">5 o más</option></select></label>
+        <label>Baños<select data-k="bathMin"><option value="0">Cualquiera</option><option value="2">2 o más</option><option value="3">3 o más</option></select></label>
+        <label>Superficie<select data-k="m2Min"><option value="0">Cualquiera</option><option value="120">120 m² o más</option><option value="150">150 m² o más</option><option value="200">200 m² o más</option><option value="250">250 m² o más</option></select></label>
+        <label>€/m²<select data-k="eurMax"><option value="0">Cualquiera</option><option value="1500">Hasta 1.500</option><option value="2000">Hasta 2.000</option><option value="2500">Hasta 2.500</option><option value="3000">Hasta 3.000</option><option value="3500">Hasta 3.500</option></select></label>
+        <label>Aeropuerto (media)<select data-k="airMax"><option value="0">Cualquiera</option><option value="20">Hasta 20 min</option><option value="30">Hasta 30 min</option><option value="45">Hasta 45 min</option><option value="60">Hasta 60 min</option></select></label>
+        <label id="mf-off">Oficina (hora punta)<select data-k="offMax"><option value="0">Cualquiera</option><option value="30">Hasta 30 min</option><option value="45">Hasta 45 min</option><option value="60">Hasta 60 min</option></select></label>
+        <label>Te gustará<select data-k="psMin"><option value="0">Cualquiera</option><option value="40">40 o más</option><option value="50">50 o más</option><option value="60">60 o más</option><option value="70">70 o más</option></select></label>
+        <label>Portal<select data-k="portal"><option value="">Todos</option><option>Fotocasa</option><option>Idealista</option><option>yaencontre</option><option>Todopisos</option><option>habitaclia</option></select></label>
+      </div>
+      <div class="grp" style="margin-top:8px">
+        <button class="f" data-t="jar" aria-pressed="false">Con jardín o patio</button>
+        <button class="f" data-t="pool" aria-pressed="false">Con piscina</button>
+        <button class="f" data-t="ter" aria-pressed="false">Con terraza</button>
+        <button class="f" data-t="drop" aria-pressed="false">Han bajado de precio</button>
+        <button class="f" data-t="nov" aria-pressed="false">Sin votar</button>
+        <button class="f" data-t="noNew" aria-pressed="false">Sin obra nueva</button>
+        <button class="f" data-t="noRef" aria-pressed="false">Sin «para reformar»</button>
+        <button class="f" data-t="noRus" aria-pressed="false">Sin suelo rústico</button>
+      </div>
+    </details>
+    <div class="count" id="count"></div>
+    <div class="vstat" id="vstat"></div>
+  </nav>
+
+  <section class="mapwrap" id="mapview" hidden>
+    <div class="mapbox">
+      <div id="lmap" role="region" aria-label="Mapa de las viviendas"></div>
+      <div class="legend">
+        <span><i style="background:#c2410c"></i>Casa</span><span><i style="background:#7c3aed"></i>Ático / dúplex</span><span><i style="background:#0f6e7a"></i>Piso</span><span><i class="cur" style="background:var(--muted)"></i>Top 12 de su ciudad por puntuación</span>
+        <span><i class="l" style="background:var(--road)"></i>Autovía</span><span><i class="l" style="background:var(--water)"></i>Río y costa</span>
+      </div>
+      <p class="mapnote" id="mapnote"></p>
+    </div>
+    <div class="side" id="side"></div>
+  </section>
+
+  <main class="list" id="list" aria-live="polite"></main>
+
+  <section class="drop" aria-labelledby="drop-h">
+    <h2 class="sec" id="drop-h">Qué se ha comprobado y qué se ha descartado</h2>
+    <ul id="droplist"></ul>
+  </section>
+
+  <section class="drop" aria-labelledby="hist-h">
+    <h2 class="sec" id="hist-h">Histórico: viviendas retiradas o vendidas</h2>
+    <p class="mapnote" id="histnote"></p>
+    <details id="histbox"><summary id="histsum"></summary><div style="overflow-x:auto"><table class="htab" id="histtab"></table></div></details>
+  </section>
+
+  <footer class="foot">
+    <p>Fuentes: Fotocasa (que incluye la cartera de las agencias grandes que también publican en Idealista), Todopisos y, en las revisadas de Madrid, Idealista, habitaclia y pisos.com. Todos los anuncios de Fotocasa y Todopisos se volvieron a abrir uno a uno el 9 de noviembre de 2026 para confirmar que siguen publicados y con qué precio, y se añadieron los publicados en Fotocasa desde el 3 de noviembre. Idealista bloquea las consultas automáticas, así que sus enlaces no se han podido recomprobar. Un anuncio publicado no garantiza que no esté reservado: confírmalo al llamar.</p>
+    <p><b>Costes de compra</b>: segunda mano paga el Impuesto de Transmisiones (ITP) de la comunidad: 6 % en Madrid, 9 % en la Comunitat Valenciana y 7 % en Andalucía. Obra nueva paga IVA del 10 % más Actos Jurídicos Documentados (0,75 % Madrid, 1,4 % C. Valenciana, 1,2 % Andalucía). A eso se suman unos 2.500 € de notaría, registro, gestoría y tasación. No incluye gastos de hipoteca ni bonificaciones (familia numerosa, menores de 35). Comunidad e IBI salen del texto del anuncio cuando lo indica.</p>
+    <p><b>Cómo se mide cada criterio</b>: tiempos en coche con OSRM (rutas reales de OpenStreetMap) sin tráfico, multiplicados por un factor de tráfico medio: en Madrid 1,15 en corredores fluidos, 1,3 con atascos evitables y 1,45 en los más cargados (M-40, A-3, A-4, A-42); 1,4 para ir a la oficina en hora punta; 1,15 en Valencia, 1,25 en Málaga y 1,1 en Alicante. Es una estimación, no un dato en tiempo real. Hospitales públicos generales de la red pública (sin privados, de media estancia ni psiquiátricos), centros de salud, parques, estaciones, paradas de bus, colegios y supermercados salen de OpenStreetMap; las distancias son en línea recta, y andando suelen ser un 20–30 % más. "Buenos colegios" no tiene un dato oficial comparable entre comunidades, así que se mide por cercanía del colegio público y número de colegios a 1 km. Los favoritos y tus pesos se guardan solo en este navegador.</p>
+  </footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>/*PREF*/</script>
+<script>
+const D=/*DATA*/;
+const B=/*BASE*/;
+const CITY=D.cities, CN=Object.keys(CITY);
+const eur=n=>Math.round(n).toLocaleString("es-ES")+" €";
+const keur=n=>(Math.round(n/1000)).toLocaleString("es-ES")+"k";
+const TL={casa:"Casa",atico:"Ático / dúplex",piso:"Piso"};
+const TRF={lo:["ok","Fluida"],mid:["","Atascos evitables"],hi:["warn","Atascos en hora punta"]};
+const FEES=2500;
+const kmB=(a,b,c,d)=>Math.hypot((d-b)*111.32*Math.cos(a*Math.PI/180),(c-a)*111.2);
+const A=D.L.map((d,i)=>{d.i=i;const C=CITY[d.c];
+  if(d.c==="Madrid"){d.km=kmB(d.lat,d.lng,C.office[0],C.office[1])}else{d.ctr=kmB(d.lat,d.lng,C.center[0],C.center[1]);d.akm=kmB(d.lat,d.lng,C.air[0],C.air[1])}
+  d.kid=Math.max(d.su[1],d.cp[1]);d.k=d.c+"|"+(d.s[0]?d.s[0][1]:i);
+  const nw=/Obra nueva/.test(d.w||"");d.tax=nw?d.p*(0.10+C.ajd):d.p*C.itp;d.taxL=nw?`IVA 10 % + AJD ${(C.ajd*100).toLocaleString("es-ES")} %`:`ITP ${(C.itp*100).toLocaleString("es-ES")} %`;d.tot=d.p+d.tax+FEES;
+  d.cen=d.cen??kmB(d.lat,d.lng,C.center[0],C.center[1]);
+  d.airAvg=d.afm>0?Math.round(d.afm*d.tf):null;d.offAvg=d.c==="Madrid"&&d.ofm>0?Math.round(d.ofm*1.4):null;
+  d.modes=(d.tr>=0&&d.tr<=1200?1:0)+(d.me>=0&&d.me<=1000?1:0)+(d.bu>0?1:0);
+  const xo=/Terraza|Jardín|Patio|Azotea|Solárium|Huerto/.test(d.x.join(" "));
+  d.miss=[d.g!=="sí"?"garaje sin confirmar":null,!xo?"sin terraza ni jardín":null,d.p>500000?"más de 500.000 €":null,!(d.airAvg&&d.airAvg<=70)?"aeropuerto a más de 70 min":null,d.b<2||/baños/.test(d.w||"")?"2.º baño sin confirmar":null,/dudosa|sin confirmar|Ubicación/.test(d.w||"")?"ubicación sin confirmar":null].filter(Boolean);
+  d.ok=!d.miss.length&&!d.anom;
+  return d});
+const lin=(v,good,bad)=>v==null||v<0?null:Math.max(0,Math.min(100,(bad-v)/(bad-good)*100));
+const LV={3:"Alto",2:"Medio",1:"Bajo",0:"No cuenta"};
+const modeTxt=d=>[d.tr>=0&&d.tr<=1200?"tren a "+dm(d.tr):null,d.me>=0&&d.me<=1000?"metro/tranvía a "+dm(d.me):null,d.bu>0?d.bu+" paradas de bus a 400 m":null].filter(Boolean).join(" · ")||"nada a pie";
+const CRIT=[
+ {k:"air",n:"Aeropuerto",h:"tiempo medio en coche, con tráfico: 15 min = 100, 75 min = 0",w:2,f:d=>lin(d.airAvg,15,75),v:d=>d.airAvg?`${d.airAvg} min de media (${d.afm} sin tráfico)`:"sin dato"},
+ {k:"salud",n:"Hospital público y centro de salud",h:"60 % hospital, 40 % centro de salud",w:2,f:d=>{const a=lin(d.hd,3,15),b=lin(d.csd,500,2500);return (a??0)*.6+(b??0)*.4},v:d=>`${d.hn||"hospital"} a ${d.hd>=0?km(d.hd):"—"} · centro de salud a ${dm(d.csd>=0?d.csd:null)}`},
+ {k:"m2",n:"Tamaño",h:"100 m² = 0, 250 m² o más = 100",w:3,f:d=>Math.max(0,Math.min(100,(d.a-100)/150*100)),v:d=>d.a+" m²"},
+ {k:"tipo",n:"Tipo de vivienda",h:"casa o chalet 100 · ático o dúplex 75 · piso 35 (vuestro tipo preferido ahora es el chalet)",w:3,f:d=>d.t==="casa"?100:d.t==="atico"?75:35,v:d=>TL[d.t]},
+ {k:"cole",n:"Colegios",h:"colegio público cercano y número de colegios a 1 km",w:2,f:d=>(lin(d.cp[1],300,1500)??0)*.6+Math.min(d.n1/6,1)*40,v:d=>`público a ${dm(d.cp[1])} · ${d.n1} colegios a 1 km`},
+ {k:"super",n:"Supermercado",h:"300 m = 100, 1,5 km = 0",w:2,f:d=>lin(d.su[1],300,1500),v:d=>`${d.su[0]||"súper"} a ${dm(d.su[1])}`},
+ {k:"nat",n:"Naturaleza: río, mar y grandes parques",h:"río o mar a 300 m = 100, a 5 km = 0, más hectáreas de parque a 1 km",w:3,f:d=>(lin(d.rv,300,5000)??0)*.6+Math.min((d.pha||0)/30,1)*40,v:d=>`río o mar a ${dm(d.rv)} · ${d.pha||0} ha de parque a 1 km`},
+ {k:"inf",n:"Escuela infantil 0–3",h:"para un segundo bebé: 400 m = 100, 1,5 km = 0",w:2,f:d=>lin(d.ki[1],400,1500),v:d=>dm(d.ki[1])},
+ {k:"verde",n:"Parques y zonas verdes",h:"parque de 1 ha o más cerca y hectáreas verdes a 1 km",w:3,f:d=>(lin(d.pkd,200,1200)??0)*.6+Math.min((d.pha||0)/20,1)*40,v:d=>`parque a ${dm(d.pkd>=0?d.pkd:null)} · ${d.pha||0} ha de parque a 1 km`},
+ {k:"ofi",n:"Trayecto a la oficina",h:"Méndez Álvaro, tiempo medio en hora punta",w:2,city:"Madrid",f:d=>lin(d.offAvg,20,60),v:d=>d.offAvg?`${d.offAvg} min de media en coche`:"sin dato"},
+ {k:"precio",n:"Precio",h:"250.000 € = 100, 500.000 € = 0: más barato, mejor",w:3,f:d=>lin(d.p,250000,500000),v:d=>eur(d.p)},
+ {k:"tp",n:"Transporte público",h:"1 opción 40 · 2 opciones 75 · tren, metro y bus 100",w:2,f:d=>[0,40,75,100][d.modes],v:modeTxt},
+ {k:"centro",n:"Cercanía al centro de la ciudad",h:"Madrid: Sol; resto: su centro. 5 km = 100, 40 km = 0",w:1,f:d=>lin(d.cen,5,40),v:d=>km(d.cen)+" al centro"},
+ {k:"g_ext",g:1,n:"Exterior privado: jardín, porche, terraza",h:"casa: jardín o patio 50 · porche o pérgola 15 · barbacoa 10 · piscina privada 25 · terraza 10. Piso: terraza 40 · grande +30 · ático +15",w:3,f:d=>d.tz?d.tz.ext:null,v:d=>d.tz?d.tz.extTxt:"sin datos del anuncio"},
+ {k:"g_esp",g:1,n:"Espacio para la familia",h:"m²: 120 = 0, 220 = 50 · 4+ dormitorios 15 · 3+ baños 15 · sótano o garaje para 2 coches 10 · trastero 10",w:3,f:d=>d.tz?d.tz.esp:null,v:d=>d.tz?d.tz.espTxt:"sin datos del anuncio"},
+ {k:"g_urb",g:1,n:"Urbanización con piscina y zonas verdes",h:"urbanización 30 · piscina (comunitaria o privada) 30 · zonas verdes o infantiles 20 · portería 10 · deporte o barbacoa 10",w:2,f:d=>d.tz?d.tz.urb:null,v:d=>d.tz?d.tz.urbTxt:"sin datos del anuncio"},
+ {k:"g_luz",g:1,n:"Luz y vistas",h:"luminosa 25 · exterior 15 · vistas 25 · orientación sur 15 · planta alta o ático 20 (casa 15)",w:2,f:d=>d.tz?d.tz.luz:null,v:d=>d.tz?d.tz.luzTxt:"sin datos del anuncio"},
+ {k:"g_foto",g:1,n:"Fotos: luz, cielo y exterior",h:"medido en las 10 primeras fotos: brillo del interior, fotos de exterior y cielo",w:2,f:d=>d.tz?d.tz.foto:null,v:d=>d.tz&&d.tz.foto!=null?d.tz.fotoTxt:"sin fotos analizadas"},
+ {k:"g_vis",g:1,n:"Mi revisión de las fotos",h:"solo las candidatas que he mirado foto a foto: 5 = 100, 1 = 0",w:3,f:d=>d.vv!=null?(d.vv-1)*25:null,v:d=>d.vv!=null?`${d.vv}/5 · ${d.vn}`:"no revisada"},
+ {k:"dorm",n:"Dormitorios",h:"un despacho para cada uno: 3 = 0, 4 = 70, 5+ = 100",w:0,pr:3,f:d=>d.h>=5?100:d.h>=4?70:0,v:d=>d.h+" dormitorios"},
+ {k:"ext",n:"Espacio exterior",h:"jardín 80, terraza 50, piscina +20",w:0,pr:2,f:d=>{const x=d.x.join(" ");return Math.min(100,(/Jardín|Patio|Huerto/.test(x)?80:/Terraza|Azotea|Solárium/.test(x)?50:0)+(/Piscina/.test(x)?20:0))},v:d=>d.x.join(", ")||"sin exterior indicado"},
+ {k:"gar",n:"Garaje incluido",h:"sí 100 · sin confirmar 0",w:0,pr:2,f:d=>d.g==="sí"?100:0,v:d=>d.g==="sí"?"incluido":"confirmar"},
+ {k:"estado",n:"Lista para entrar",h:"a reformar o en construcción = 0",w:0,pr:2,f:d=>/reform|adecu|construcc/i.test(d.w||"")?0:100,v:d=>/reform|adecu|construcc/i.test(d.w||"")?d.w:"sí"},
+ {k:"playa",n:"Playa",h:"1 km = 100, 10 km = 0 (solo costa)",w:0,pr:1,city:"coast",f:d=>lin(d.beach,1,10),v:d=>d.beach!=null?km(d.beach):"—"}];
+const DEFW=Object.fromEntries(CRIT.map(c=>[c.k,c.w]));
+let WT={...DEFW};try{const s=JSON.parse(localStorage.getItem("uni_w2")||"null");if(s)Object.assign(WT,s)}catch(e){}
+const applies=(c,d)=>!c.city||(c.city==="coast"?d.c!=="Madrid":d.c===c.city);
+function subs(d){return CRIT.map(c=>{if(!applies(c,d))return null;const v=c.f(d);if((v==null||isNaN(v))&&c.k==="g_vis")return null;return v==null||isNaN(v)?50:v})}
+let TOP=new Set();
+function scoreAll(){A.forEach(d=>{d.sub=subs(d);let sw=0,ss=0;CRIT.forEach((c,i)=>{const w=WT[c.k];if(!w||d.sub[i]==null)return;sw+=w;ss+=w*d.sub[i]});d.sc=sw?ss/sw:0});
+  const byS=(a,b)=>(a.ok?0:1)-(b.ok?0:1)||b.sc-a.sc;[...A].sort(byS).forEach((d,i)=>d.rkg=d.ok?i+1:null);
+  CN.forEach(c=>A.filter(d=>d.c===c).sort(byS).forEach((d,i)=>d.rk=d.ok?i+1:null));
+  TOP=new Set(A.filter(d=>d.rk<=12));prefRun()}
+/* ---- 👍/👎 votes (only Marcelo votes; stored in the artifact database, collection "votes") ---- */
+let VOTES={},PINFO={likes:0,dislikes:0,weight:0,trends:[]},DBV=null,canVote=true,dbState="local";
+try{if(window.__HF_VOTES)VOTES=window.__HF_VOTES;else VOTES=JSON.parse(localStorage.getItem("uni_votes")||"{}")}catch(e){}
+function vmap(){const o={};for(const[k,v]of Object.entries(VOTES))if(v&&(v.v===1||v.v===-1))o[k]=v.v;return o}
+function prefRun(){if(window.PREF)PINFO=PREF.run(A,vmap())}
+const vid=k=>{let h1=0x811c9dc5,h2=0x1b873593;for(let i=0;i<k.length;i++){const c=k.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822507)}return "h"+(h1>>>0).toString(36)+(h2>>>0).toString(36)};
+function drawW(){const g=document.getElementById("wgrid");
+  const row=c=>`<label class="wrow"><span>${c.n}<small>${c.h}${c.pr?` · propuesta: ${LV[c.pr]}`:""}</small></span><select data-k="${c.k}">${[3,2,1,0].map(v=>`<option value="${v}"${WT[c.k]===v?" selected":""}>${LV[v]}</option>`).join("")}</select></label>`;
+  g.innerHTML='<div class="wh">Tus criterios</div>'+CRIT.filter(c=>!c.pr&&!c.g).map(row).join("")+'<div class="wh">Lo que os gusta (aprendido de vuestros 9 ejemplos)</div><p class="wnote">Sale de los 9 anuncios de Idealista que os gustaron. Los 4 últimos (21 nov) son chalets adosados de 165–247 m² con jardín o patio propio, porche o pérgola, barbacoa, 4 dormitorios, 3–4 baños y garaje en sótano; dijisteis que ahora preferís ese tipo, así que pesan más. Los 5 primeros son áticos y un piso con terraza grande en urbanización con piscina. La ubicación de los ejemplos (Navalcarnero) no cuenta como gusto. Con esta escala vuestros ejemplos sacan '+(D.ex||[]).map(e=>e.n+' '+e.idx).join(' · ')+'. «Mi revisión de las fotos» solo existe en las candidatas que he mirado foto a foto.</p>'+CRIT.filter(c=>c.g).map(row).join("")+'<div class="wh">Propuestas</div>'+CRIT.filter(c=>c.pr).map(row).join("")}
+function setW(){try{localStorage.setItem("uni_w2",JSON.stringify(WT))}catch(e){}scoreAll();drawW();st.lim=48;render()}
+document.getElementById("wgrid").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;WT[k]=+e.target.value;setW()});
+document.getElementById("w-prop").addEventListener("click",()=>{CRIT.forEach(c=>{if(c.pr)WT[c.k]=c.pr});setW()});
+document.getElementById("w-reset").addEventListener("click",()=>{WT={...DEFW};setW()});
+scoreAll();drawW();
+let OLDFAV=[];try{OLDFAV=JSON.parse(localStorage.getItem("uni_favs")||"[]")}catch(e){}
+function saveLocal(){try{localStorage.setItem("uni_votes",JSON.stringify(VOTES))}catch(e){}}
+async function setVote(d,v){const old=VOTES[d.hk];const nv=old&&old.v===v?0:v;
+  if(nv)VOTES[d.hk]={k:d.hk,v:nv,at:new Date().toISOString(),c:d.c,mun:d.mun,t:d.t,n:d.n,p:d.p,a:d.a,h:d.h,url:d.s[0]?d.s[0][1]:""};else delete VOTES[d.hk];
+  saveLocal();prefRun();render();
+  if(DBV&&canVote){try{const ref=DBV.collection("votes").doc(vid(d.hk));if(nv)await ref.set(VOTES[d.hk]);else await ref.delete()}catch(e){if(e&&e.code==="invalid_argument"){canVote=false;render()}vnote("No se pudo guardar el voto ("+(e&&e.code||"error")+"). Inténtalo de nuevo.")}}}
+let vmsg="";function vnote(t){vmsg=t;drawVstat()}
+function drawVstat(){const el=document.getElementById("vstat");if(!el)return;const P=PINFO;
+  el.innerHTML=(P.likes+P.dislikes?"":"Pulsa 👍 o 👎 en cada vivienda: el orden «Para ti» y el email diario aprenden de tus votos. ")+`<b>${P.likes} 👍 · ${P.dislikes} 👎</b> · tus votos pesan un ${P.weight} % en «Te gustará»${P.weight<50?" (sube con cada voto; con ~15 votos ya pesan la mitad)":""}${P.trends.length?" · aprendido: "+P.trends.join(", "):""}${dbState==="local"?" · <i>votos guardados solo en este navegador</i>":dbState==="ro"?" · <i>solo lectura: solo Marcelo vota</i>":""}${vmsg?" · <b style=\"color:#9b2c2c\">"+vmsg+"</b>":""}`}
+(async()=>{if(window.__HF_VOTES||!window.claude||!claude.use)return;let to=setTimeout(()=>vnote("No se pueden cargar los votos guardados todavía"),10000);
+  try{const db=await claude.use("db");const us=await claude.use("user");if(!db){clearTimeout(to);return}DBV=db;
+   const own=us?await us.isOwner():null;if(own===false){canVote=false;dbState="ro"}else dbState="db";
+   let first=true;db.collection("votes").onSnapshot(async snap=>{if(!snap.metadata.fromCache){clearTimeout(to);if(vmsg.startsWith("No se pueden cargar"))vmsg=""}
+     const nv={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.k)nv[v.k]=v});
+     if(first&&!snap.metadata.fromCache){first=false;
+       if(canVote){const loc=Object.values(VOTES).filter(v=>!nv[v.k]);const byK=Object.fromEntries(A.map(d=>[d.k,d]));OLDFAV.forEach(k=>{const d=byK[k];if(d&&!nv[d.hk]&&!VOTES[d.hk])loc.push({k:d.hk,v:1,at:new Date().toISOString(),c:d.c,mun:d.mun,t:d.t,n:d.n,p:d.p,a:d.a,h:d.h,url:d.s[0]?d.s[0][1]:""})});
+         for(const v of loc){try{await db.collection("votes").doc(vid(v.k)).set(v);nv[v.k]=v}catch(e){break}}
+         if(OLDFAV.length){try{localStorage.removeItem("uni_favs")}catch(e){}OLDFAV=[]}}}
+     VOTES=nv;saveLocal();prefRun();render()},e=>{clearTimeout(to);vnote("Los votos guardados no se pueden leer ahora")})}catch(e){clearTimeout(to)}})();
+const st={city:"Madrid",tipo:"all",reg:"all",mun:"all",sort:"pref",hd:false,fav:false,gar:false,kids:false,four:false,beach:false,air:false,req:true,max:0,view:"list",lim:48,days:0,min:0,bedMin:0,bathMin:0,m2Min:0,eurMax:0,airMax:0,offMax:0,psMin:0,portal:"",jar:false,pool:false,ter:false,drop:false,nov:false,noNew:false,noRef:false,noRus:false};
+const FKEYS=["city","tipo","reg","mun","sort","hd","fav","gar","kids","four","beach","air","req","max","view","days","min","bedMin","bathMin","m2Min","eurMax","airMax","offMax","psMin","portal","jar","pool","ter","drop","nov","noNew","noRef","noRus"];
+const DEF=Object.fromEntries(FKEYS.map(k=>[k,st[k]]));
+const ago=n=>new Date(Date.parse(D.today||new Date().toISOString().slice(0,10))-(n-1)*864e5).toISOString().slice(0,10);
+try{const c=localStorage.getItem("uni_city");if(c&&(c==="all"||CITY[c]))st.city=c}catch(e){}
+try{const so=localStorage.getItem("uni_sort");if(so)st.sort=so}catch(e){}
+const med=v=>{const s=[...v].sort((a,b)=>a-b);return s.length?s[Math.floor(s.length/2)]:0};
+/* ---- city picker & intro ---- */
+const citiesEl=document.getElementById("cities");
+function drawCities(){citiesEl.innerHTML=[["all","Las cuatro"],...CN.map(c=>[c,c])].map(([v,l])=>{const r=v==="all"?A:A.filter(d=>d.c===v);
+  return `<button class="cbtn" data-c="${v}" aria-pressed="${st.city===v}"><b>${l}</b><small>${r.length} viviendas · mediana ${keur(med(r.map(d=>d.p)))}</small></button>`}).join("")}
+citiesEl.addEventListener("click",e=>{const b=e.target.closest(".cbtn");if(!b)return;st.city=b.dataset.c;st.reg="all";st.mun="all";st.lim=48;sel=null;
+  if(st.city!=="Madrid"&&st.sort==="km")st.sort="rec";if(st.city==="Madrid"&&(st.sort==="beach"||st.sort==="ctr"))st.sort="rec";
+  try{localStorage.setItem("uni_city",st.city)}catch(e){}setup();if(typeof syncUI==="function")syncUI();render(true)});
+function intro(){const el=document.getElementById("intro");
+  if(st.city==="all"){const rows=CN.map(c=>{const r=A.filter(d=>d.c===c);const C=CITY[c];
+     return `<tr><td><b>${c}</b></td><td>${r.length}</td><td>${r.filter(d=>d.t==="casa").length}</td><td>${r.filter(d=>d.h>=4).length}</td><td>${eur(med(r.map(d=>d.p)))}</td><td>${Math.round(med(r.map(d=>d.p/d.a))).toLocaleString("es-ES")} €</td><td>${(C.itp*100).toLocaleString("es-ES")} %</td><td>${eur(med(r.map(d=>d.tot)))}</td></tr>`}).join("");
+    el.innerHTML=`<div class="cmp"><table><thead><tr><th>Ciudad</th><th>Viviendas</th><th>Casas</th><th>4+ dorm.</th><th>Precio mediano</th><th>€/m² mediano</th><th>ITP</th><th>Total mediano con gastos</th></tr></thead><tbody>${rows}</tbody></table></div>`;return}
+  el.innerHTML=`<div class="summary">${CITY[st.city].cards.map(([h,p])=>`<div class="sum"><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>`}
+/* ---- filters ---- */
+const regSel=document.getElementById("reg"),munSel=document.getElementById("mun"),sortSel=document.getElementById("sort");
+function pool(){return st.city==="all"?A:A.filter(d=>d.c===st.city)}
+function setup(){drawCities();intro();
+  const P=pool();
+  if(st.city==="all"){regSel.innerHTML='<option value="all">Todas las zonas</option>';regSel.disabled=true}
+  else{regSel.disabled=false;regSel.innerHTML='<option value="all">Todas las zonas</option>'+Object.keys(CITY[st.city].reg).map(r=>{const n=P.filter(d=>d.reg===r).length;return n?`<option value="${r}"${r===st.reg?" selected":""}>${r} (${n})</option>`:""}).join("")}
+  fillMun();
+  const S=[["pref","Para ti: aprende de tus 👍/👎"],["ps","Nota «te gustará» (sin contar votos)"],["rec","Puntuación (mayor primero)"],["new","Fecha de publicación (más recientes)"],["old","Fecha de publicación (más antiguas)"],["drop","Mayor bajada de precio"],["dropnew","Bajadas de precio más recientes"],["price","Precio (más barato)"],["priceD","Precio (más caro)"],["tot","Total con gastos (más barato)"],["eurm2","€/m² (más barato)"],["eurm2D","€/m² (más caro)"],["m2","Tamaño (más grande)"],["m2A","Tamaño (más pequeño)"],["beds","Dormitorios (más primero)"],["baths","Baños (más primero)"],["taste","Parecido a vuestros favoritos"],["kids","Súper y cole más cerca"],["park","Parque más cerca"]];
+  S.push(["air","Más cerca del aeropuerto"]);
+  if(st.city==="Madrid")S.push(["km","Más cerca de la oficina"]);
+  else if(st.city!=="all")S.push(["beach","Más cerca de la playa"],["ctr","Más cerca del centro"]);
+  sortSel.innerHTML=S.map(([v,l])=>`<option value="${v}"${v===st.sort?" selected":""}>${l}</option>`).join("");
+  const coast=st.city!=="Madrid",mad=st.city==="Madrid"||st.city==="all";
+  document.getElementById("only-beach").hidden=st.city==="Madrid";if(st.city==="Madrid")st.beach=false;
+  
+  ["only-beach","only-air"].forEach(id=>document.getElementById(id).setAttribute("aria-pressed",id==="only-beach"?st.beach:st.air));
+  document.getElementById("lede").innerHTML=lede()}
+function lede(){const n=A.length,nt=A.filter(d=>d.src==="t").length,nn=A.filter(d=>d.nu).length;
+  return `${n.toLocaleString("es-ES")} viviendas en Madrid, Valencia, Málaga y Alicante con 3+ dormitorios, 2+ baños, sin plantas bajas, sin ocupar y hasta ~520.000 €. Precios y disponibilidad comprobados en Fotocasa y Todopisos; última actualización: ${D.today||"—"} (${nt} vienen solo de Todopisos y ${nn} son nuevas de los últimos 7 días). Cada tarjeta muestra lo que costaría de verdad con impuestos y gastos. Por defecto solo se ven las que cumplen todos vuestros requisitos: 100 m² o más, 3+ dormitorios, 2+ baños, garaje, terraza o jardín, hasta 500.000 € y aeropuerto a 70 min de media como mucho (ampliado el 21 de noviembre porque los chalets que os gustan cuestan hasta 480.000 € y están a 55–70 min del aeropuerto; más barato y más cerca sigue puntuando más). La puntuación incluye lo que os gusta según los 9 anuncios que me pasasteis: sobre todo chalets con jardín o patio propio, porche y mucho espacio; también áticos con terraza grande en urbanización con piscina; y lo que se ve en las fotos. Cada una tiene una puntuación de 0 a 100 y su puesto en el ranking junto al precio; abre <b>Sistema de puntuación</b> para ver la escala de cada criterio y cambiar los pesos.`}
+function fillMun(){const ms=[...new Set(pool().filter(d=>st.reg==="all"||d.reg===st.reg).map(d=>d.mun))].sort((a,b)=>a.localeCompare(b,"es"));
+  if(!ms.includes(st.mun))st.mun="all";
+  munSel.innerHTML='<option value="all">Todos los municipios</option>'+ms.map(m=>`<option${m===st.mun?" selected":""}>${m}</option>`).join("")}
+function extra(d){const xs=(d.x||[]).join(" "),w=d.w||"";
+  if(st.days&&!((d.first||"")>=ago(st.days)))return false;
+  if(st.min&&d.p<st.min)return false;if(st.bedMin&&d.h<st.bedMin)return false;if(st.bathMin&&d.b<st.bathMin)return false;if(st.m2Min&&d.a<st.m2Min)return false;
+  if(st.eurMax&&d.p/d.a>st.eurMax)return false;if(st.airMax&&!(d.airAvg&&d.airAvg<=st.airMax))return false;
+  if(st.offMax&&!(d.c==="Madrid"&&d.ofm&&d.ofm*1.4<=st.offMax))return false;if(st.psMin&&!((d.ps??0)>=st.psMin))return false;
+  if(st.portal&&!(d.s||[]).some(x=>String(x[0]).replace(/ \(\d+\)$/,"")===st.portal))return false;
+  if(st.jar&&!/Jardín|Patio|Huerto/.test(xs))return false;if(st.pool&&!/Piscina/.test(xs))return false;if(st.ter&&!/Terraza|Azotea|Solárium/.test(xs))return false;
+  if(st.drop&&!(d.pd&&d.pd>d.p))return false;if(st.nov&&d.vote)return false;
+  if(st.noNew&&/Obra nueva/.test(w))return false;if(st.noRef&&/reformar/i.test(w))return false;if(st.noRus&&/rústico/i.test(w))return false;return true}
+function filtered(){
+  const r=pool().filter(d=>(st.tipo==="all"||d.t===st.tipo)&&(st.reg==="all"||d.reg===st.reg)&&(st.mun==="all"||d.mun===st.mun)&&(!st.fav||d.vote>0)&&(!st.hd||d.vote>=0)&&(!st.gar||d.g==="sí")&&(!st.kids||d.kid<=500)&&(!st.four||d.h>=4)&&(!st.beach||d.beach<=3)&&(!st.air||(d.airAvg&&d.airAvg<=30))&&(!st.max||d.p<=st.max)&&(!st.req||d.ok)&&extra(d));
+  const S={rec:(a,b)=>(a.ok?0:1)-(b.ok?0:1)||b.sc-a.sc,price:(a,b)=>a.p-b.p,tot:(a,b)=>a.tot-b.tot,eurm2:(a,b)=>a.p/a.a-b.p/b.a,m2:(a,b)=>b.a-a.a,taste:(a,b)=>(b.tz?b.tz.idx:-1)-(a.tz?a.tz.idx:-1),kids:(a,b)=>a.kid-b.kid,beach:(a,b)=>(a.beach??99)-(b.beach??99),ctr:(a,b)=>a.ctr-b.ctr,km:(a,b)=>a.km-b.km,air:(a,b)=>(a.airAvg??999)-(b.airAvg??999),
+    ps:(a,b)=>(b.ps??-1)-(a.ps??-1)||b.sc-a.sc,priceD:(a,b)=>b.p-a.p,eurm2D:(a,b)=>b.p/b.a-a.p/a.a,m2A:(a,b)=>a.a-b.a,
+    beds:(a,b)=>b.h-a.h||b.a-a.a,baths:(a,b)=>b.b-a.b||b.a-a.a,park:(a,b)=>(a.pkd??1e9)-(b.pkd??1e9),
+    new:(a,b)=>(b.first||"").localeCompare(a.first||"")||b.sc-a.sc,old:(a,b)=>(a.first||"9").localeCompare(b.first||"9")||b.sc-a.sc,
+    drop:(a,b)=>((b.pd||b.p)-b.p)-((a.pd||a.p)-a.p)||b.sc-a.sc,dropnew:(a,b)=>(b.pd?b.pdd||"0":"")<(a.pd?a.pdd||"0":"")?-1:(b.pd?b.pdd||"0":"")>(a.pd?a.pdd||"0":"")?1:((b.pd||b.p)-b.p)-((a.pd||a.p)-a.p)};
+  S.pref=(a,b)=>b.vote-a.vote||(a.ok?0:1)-(b.ok?0:1)||b.ps-a.ps||b.sc-a.sc;
+  const f=S[st.sort]||S.pref;return r.sort((a,b)=>(a.vote<0)-(b.vote<0)||f(a,b))}
+const dm=m=>m==null?"—":m<1000?m+" m":(m/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km";
+const dc=m=>m==null?"":m<=400?"good":m>900?"far":"";
+const km=v=>v.toLocaleString("es-ES",{maximumFractionDigits:v<10?1:0})+" km";
+function cardHTML(d){const f=d.vote>0;const C=CITY[d.c];
+  const gt=d.g==="sí"?'<span class="tag ok">Garaje incluido</span>':d.g==="opc."?'<span class="tag">Garaje opcional</span>':d.g==="no"?'<span class="tag warn">Sin garaje</span>':'<span class="tag warn">Confirmar garaje</span>';
+  let mv="";
+  if(d.c==="Madrid"){const ln=d.com||["bus","—","confirmar transporte"];
+    mv=`<div class="commute"><span class="chip ${ln[0]}">${ln[1]}</span><span>${ln[2]}</span><span class="km">· ${Math.round(d.km)} km a la oficina</span></div>`+
+     (d.airAvg?`<div class="commute"><span class="chip bus">✈ Barajas</span><span>~${d.airAvg} min de media (${d.afm} sin tráfico)</span>${d.trf?`<span class="tag ${TRF[d.trf[0]][0]}" title="${d.trf[1]}">${TRF[d.trf[0]][1]}</span>`:""}</div>`:"")}
+  else mv=`<div class="commute"><span class="chip bus">✈ Aeropuerto</span><span>~${d.airAvg??"?"} min de media</span><span class="km">· ${km(d.cen)} al centro de ${d.c}</span></div>`;
+  mv+=`<div class="commute"><span class="modes"><span class="chip ${d.tr>=0&&d.tr<=1200?"c2":"off"}">Tren</span><span class="chip ${d.me>=0&&d.me<=1000?"metro":"off"}">Metro/tranvía</span><span class="chip ${d.bu>0?"bus":"off"}">Bus</span></span><span class="km">${modeTxt(d)}</span></div>`;
+  const run=[];if(d.cm)run.push(`Comunidad ${d.cm} €/mes`);if(d.ibi)run.push(`IBI ${d.ibi.toLocaleString("es-ES")} €/año`);
+  return `<article class="card${f?" liked":d.vote<0?" disl":""}">
+   <div class="top"><div style="min-width:0"><div class="where">${st.city==="all"?d.c+" · ":""}${d.mun}${d.z&&d.z!==d.mun?" · "+d.z:""}</div><h3 class="title">${d.n}</h3></div>
+   <div style="text-align:right;flex:none"><div class="rk">${d.ok?`<i>#${st.city==="all"?d.rkg:d.rk}</i>`:'<span>sin ranking</span>'}<b>${Math.round(d.sc)}</b><span>/100</span></div><div class="price">${eur(d.p)}</div>${d.pd?`<div class="total">antes ${eur(d.pd)}</div>`:""}</div></div>
+   <div class="facts"><div><b>${d.a}</b><small>m²</small></div><div><b>${Math.round(d.p/d.a).toLocaleString("es-ES")}</b><small>€/m²</small></div><div><b>${d.h}</b><small>dorm.</small></div><div><b>${d.b}</b><small>baños</small></div></div>
+   <div class="pref ${d.ps>=70?"hi":d.ps<45?"lo":""}">${d.vote>0?"<b>👍</b><span>Te gusta</span>":d.vote<0?"<b>👎</b><span>Descartada: va al final de la lista</span>":`<b>${d.ps}</b><span>/100 te gustará</span>${d.pwhy?`<i>· ${d.pwhy}</i>`:""}`}</div>
+   ${mv}
+   ${d.tz?`<div class="taste"><div><b>${d.tz.idx}</b><span>/100 parecido a vuestros favoritos</span></div>${d.vn?`<p><i>Mis notas de las fotos (${d.vv}/5):</i> ${d.vn}</p>`:""}</div>`:""}
+   <dl class="near">
+    ${d.c!=="Madrid"?`<dt>Playa</dt><dd></dd><dd class="m ${d.beach<=1?"good":d.beach>8?"far":""}">${km(d.beach)}</dd>`:""}
+    <dt>Supermercado</dt><dd>${d.su[0]||""}</dd><dd class="m ${dc(d.su[1])}">${dm(d.su[1])}</dd>
+    <dt>Colegio público</dt><dd>${d.cp[0]||""}</dd><dd class="m ${dc(d.cp[1])}">${dm(d.cp[1])}</dd>
+    <dt>Escuela infantil</dt><dd>${d.ki[0]||"0–3 años"}</dd><dd class="m ${dc(d.ki[1])}">${dm(d.ki[1])}</dd>
+    <dt>Colegios</dt><dd>${d.n1} a menos de 1 km${d.ap?" · ubicación aproximada":""}</dd><dd></dd>
+    <dt>Hospital público</dt><dd>${d.hn||""}</dd><dd class="m ${d.hd>=0&&d.hd<=4?"good":d.hd>12?"far":""}">${d.hd>=0?km(d.hd):"—"}</dd>
+    <dt>Centro de salud</dt><dd></dd><dd class="m ${dc(d.csd>=0?d.csd:null)}">${dm(d.csd>=0?d.csd:null)}</dd>
+    <dt>Parque</dt><dd>${d.pha||0} ha de parques a 1 km</dd><dd class="m ${dc(d.pkd>=0?d.pkd:null)}">${dm(d.pkd>=0?d.pkd:null)}</dd>
+   </dl>
+   <details class="sco"><summary><span>Por qué tiene ${Math.round(d.sc)} puntos</span><b>${d.ok?"#"+d.rk+" en "+d.c:"fuera del ranking"}</b></summary>${CRIT.map((c,i)=>{const v=d.sub[i];if(v==null)return"";const w=WT[c.k];return `<div class="crow${w?"":" off"}"><div class="cn">${c.n} <span class="run">· ${LV[w]}</span><small>${c.v(d)}</small></div><div class="sbar"><i style="width:${Math.round(v)}%"></i></div><div class="sv">${Math.round(v)}</div></div>`}).join("")}</details>
+   <details class="cost"><summary><span>Total con impuestos y gastos</span><b>${eur(d.tot)}</b></summary>
+    <dl><dt>Precio</dt><dd>${eur(d.p)}</dd><dt>${d.taxL}</dt><dd>${eur(d.tax)}</dd><dt>Notaría, registro, gestoría, tasación</dt><dd>≈ ${eur(FEES)}</dd><dt class="tot">Total</dt><dd class="tot">${eur(d.tot)}</dd></dl></details>
+   ${run.length?`<div class="run">${run.join(" · ")} (según el anuncio)</div>`:""}
+   <div class="tags">${d.nu?'<span class="tag pick">Nueva</span>':""}${d.cur?'<span class="tag pick">Revisada</span>':""}${d.lu?'<span class="tag">Luminosa (según anuncio)</span>':""}${d.pd?`<span class="tag down">Ha bajado ${keur(d.pd-d.p)}</span>`:""}${d.ph&&d.ph.length>1?`<span class="tag" title="Historial de precio">Precio: ${d.ph.map(x=>keur(x[1])+(x[0]?' ('+x[0].slice(8)+'/'+x[0].slice(5,7)+')':'')).join(' → ')}</span>`:""}${d.first&&d.first<D.today?`<span class="tag">En la base desde ${d.first.slice(8)}/${d.first.slice(5,7)}</span>`:""}<span class="tag">${TL[d.t]}</span>${d.x.map(x=>`<span class="tag">${x}</span>`).join("")}${gt}${d.w?`<span class="tag warn">${d.w}</span>`:""}${d.miss.length?`<span class="tag warn">No cumple: ${d.miss.join(", ")}</span>`:""}</div>
+   ${d.note?`<p class="note">${d.note}</p>`:""}
+   <div class="actions"><div class="links">${d.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join("")}<a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${d.lat},${d.lng}" target="_blank" rel="noopener">Street View ↗</a></div>${canVote?`<div class="vote"><button class="vb up" data-i="${d.i}" data-v="1" aria-pressed="${d.vote>0}" title="Me gusta">👍</button><button class="vb dn" data-i="${d.i}" data-v="-1" aria-pressed="${d.vote<0}" title="No me gusta">👎</button></div>`:""}</div>
+  </article>`}
+/* ---- map ---- */
+let map=null,dotLayer=null,tiles=null,tileOK=false,tileErr=0,sel=null,lastCity=null;
+const COL={casa:"#c2410c",atico:"#7c3aed",piso:"#0f6e7a"};
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+function decodeLine(s,o){const v=s.split(" ").map(Number);let x=0,y=0;const pts=[];for(let i=0;i<v.length;i+=2){x+=v[i];y+=v[i+1];pts.push([o[1]+y/o[2],o[0]+x/o[2]])}return pts}
+function initMap(){
+  map=L.map("lmap",{preferCanvas:true,zoomSnap:0.5,worldCopyJump:false,attributionControl:true});
+  map.attributionControl.setPrefix(false);
+  const cs=getComputedStyle(document.documentElement);const v=n=>cs.getPropertyValue(n).trim();
+  const baseP=map.createPane("base");baseP.style.zIndex=250;const labP=map.createPane("labs");labP.style.zIndex=450;labP.style.pointerEvents="none";
+  const rend=L.canvas({pane:"base"});
+  Object.values(B).forEach(b=>{
+    (b.mp||[]).forEach(s=>L.polygon(s.split("|").map(r=>decodeLine(r,b.o)),{renderer:rend,color:v("--border"),weight:0.8,fill:false,dashArray:"3 3",interactive:false}).addTo(map));
+    (b.w||[]).forEach(s=>L.polyline(decodeLine(s,b.o),{renderer:rend,color:v("--water"),weight:1.6,interactive:false}).addTo(map));
+    (b.t||[]).forEach(s=>L.polyline(decodeLine(s,b.o),{renderer:rend,color:v("--road2"),weight:1.2,interactive:false}).addTo(map));
+    (b.m||[]).forEach(s=>L.polyline(decodeLine(s,b.o),{renderer:rend,color:v("--road"),weight:1.8,interactive:false}).addTo(map));
+    (b.co||[]).forEach(s=>L.polyline(decodeLine(s,b.oc),{renderer:rend,color:v("--water"),weight:2.4,interactive:false}).addTo(map));
+    (b.pl||[]).forEach(([n,r,x,y])=>L.marker([y,x],{pane:"labs",interactive:false,keyboard:false,icon:L.divIcon({className:"pl r"+r,html:n,iconSize:null})}).addTo(map));
+  });
+  CN.forEach(c=>CITY[c].refs.forEach(([n,la,lo])=>L.marker([la,lo],{pane:"labs",interactive:false,keyboard:false,icon:L.divIcon({className:"ref-ic",html:n,iconSize:null})}).addTo(map)));
+  tiles=L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark()?"dark_all":"rastertiles/voyager"}/{z}/{x}/{y}{r}.png`,{subdomains:"abcd",maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'});
+  tiles.on("tileload",()=>{if(!tileOK){tileOK=true;document.getElementById("lmap").classList.add("tiles-on");note()}});
+  tiles.on("tileerror",()=>{tileErr++;if(!tileOK&&tileErr>=4){map.removeLayer(tiles);note()}});
+  tiles.addTo(map);
+  dotLayer=L.layerGroup().addTo(map);
+  map.on("zoomend",zcls);
+  note();
+}
+function zcls(){const z=map.getZoom();const el=document.getElementById("lmap");el.classList.toggle("lz-lo",z<11);el.classList.toggle("lz-mid",z>=11&&z<13)}
+function note(){const el=document.getElementById("mapnote");
+  el.innerHTML=tileOK?"Fondo de calles de OpenStreetMap. Toca un punto para ver la vivienda; en la ficha tienes Google Maps y Street View."
+   :"<b>El fondo de calles no se puede cargar dentro de esta vista</b>, así que el mapa muestra municipios, autovías, costa y barrios. Para ver el callejero completo abre el mapa en tu navegador con el archivo descargable, o pulsa <b>Google Maps</b> o <b>Street View</b> en cada vivienda."}
+function fitCity(){if(st.city==="all"){map.fitBounds([[36.4,-4.9],[40.75,-0.1]]);return}const b=CITY[st.city].bounds;map.fitBounds(b)}
+function drawMap(r,refit){if(!map)initMap();setTimeout(()=>map.invalidateSize(),0);
+  if(refit||lastCity!==st.city){fitCity();lastCity=st.city;zcls()}
+  dotLayer.clearLayers();
+  [...r].sort((a,b)=>(b.vote<0)-(a.vote<0)||TOP.has(a)-TOP.has(b)||a.vote-b.vote).forEach(d=>{const t=TOP.has(d);const f=d.vote>0;const x=d.vote<0;
+    const m=L.circleMarker([d.lat,d.lng],{radius:(t?7:5)*(f?1.3:1),color:d===sel?getComputedStyle(document.documentElement).getPropertyValue("--ink"):f?"#17694a":t?"#18222d":"#ffffff",weight:d===sel?3:f?3:t?2:1,fillColor:COL[d.t],fillOpacity:x?.25:.95,opacity:x?.4:1});
+    m.bindTooltip(`${d.vote>0?"👍 ":d.vote<0?"👎 ":""}${d.mun} · ${d.n} · ${eur(d.p)}${d.vote?"":" · te gustará "+d.ps}`,{direction:"top",offset:[0,-4]});
+    m.on("click",()=>{sel=d;render()});m.addTo(dotLayer)});
+  const side=document.getElementById("side");
+  side.innerHTML=sel&&r.includes(sel)?cardHTML(sel):'<p class="hint">Toca un punto para ver la vivienda. Usa la rueda o los dedos para hacer zoom. Los puntos con borde oscuro son el Top 12 de cada ciudad.</p>'}
+/* ---- render ---- */
+function render(refit){
+  const r=filtered();
+  document.getElementById("count").textContent=r.length+" de "+pool().length+" viviendas";drawVstat();
+  const isMap=st.view==="map";
+  document.getElementById("mapview").hidden=!isMap;
+  const Lst=document.getElementById("list");Lst.hidden=isMap;
+  if(isMap){drawMap(r,refit);return}
+  if(!r.length){Lst.innerHTML='<p class="empty">Ninguna vivienda con estos filtros. Prueba a quitar alguno.</p>';return}
+  Lst.innerHTML=r.slice(0,st.lim).map(cardHTML).join("")+(r.length>st.lim?`<button class="more" id="more">Ver ${Math.min(48,r.length-st.lim)} más (quedan ${r.length-st.lim})</button>`:"");
+}
+function onStar(e){const b=e.target.closest(".vb");if(b){if(!canVote)return true;setVote(A[+b.dataset.i],+b.dataset.v);return true}}
+document.getElementById("side").addEventListener("click",onStar);
+document.getElementById("list").addEventListener("click",e=>{if(onStar(e))return;if(e.target.id==="more"){st.lim+=48;render()}});
+const reset=()=>{st.lim=48};
+document.querySelectorAll("#g-view .f").forEach(b=>b.addEventListener("click",()=>{st.view=b.dataset.v;document.querySelectorAll("#g-view .f").forEach(x=>x.setAttribute("aria-pressed",x===b));try{localStorage.setItem("uni_view",st.view)}catch(e){}render()}));
+document.querySelectorAll("#g-tipo .f").forEach(b=>b.addEventListener("click",()=>{st.tipo=b.dataset.v;reset();document.querySelectorAll("#g-tipo .f").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+regSel.addEventListener("change",e=>{st.reg=e.target.value;st.mun="all";fillMun();reset();render()});
+munSel.addEventListener("change",e=>{st.mun=e.target.value;reset();render()});
+sortSel.addEventListener("change",e=>{st.sort=e.target.value;try{localStorage.setItem("uni_sort",st.sort)}catch(x){}reset();render()});
+document.getElementById("max").addEventListener("change",e=>{st.max=+e.target.value;reset();render()});
+[["only-4","four"],["only-fav","fav"],["hide-dis","hd"],["only-gar","gar"],["only-kids","kids"],["only-beach","beach"],["only-air","air"],["only-req","req"]].forEach(([id,k])=>document.getElementById(id).addEventListener("click",e=>{st[k]=!st[k];e.currentTarget.setAttribute("aria-pressed",st[k]);reset();render()}));
+document.getElementById("droplist").innerHTML=D.drop.map(t=>`<li>${t}</li>`).join("");
+{const H=D.hist||[];const fd=s=>{if(!s)return"—";const[y,m,d]=s.split("-");return `${+d} ${["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+m-1]} ${y.slice(2)}`};const TT={casa:"Casa",atico:"Ático",piso:"Piso"};
+ document.getElementById("histnote").textContent=`Cada vivienda queda guardada con la fecha en que apareció, sus cambios de precio y la fecha en que se retiró el anuncio (vendida o retirada). Histórico desde el 21 nov 2026.`;
+ document.getElementById("histsum").textContent=H.length?`Ver las ${H.length} viviendas retiradas`:"Todavía no se ha retirado ninguna vivienda desde que empezó el histórico";
+ document.getElementById("histtab").innerHTML=H.length?`<tr><th>Retirada</th><th>Ciudad</th><th>Vivienda</th><th>Precio</th><th>Días anunciada</th><th></th></tr>`+H.map(h=>{const p0=h.ph[0][1],p1=h.ph[h.ph.length-1][1];const days=h.first?Math.max(0,Math.round((Date.parse(h.gone)-Date.parse(h.first))/864e5)):"";
+  return `<tr><td>${fd(h.gone)}</td><td>${h.c} · ${h.mun}</td><td>${TT[h.t]||h.t} · ${h.a} m² · ${h.h} dorm.</td><td>${eur(p1)}${p0!==p1?` <span style="color:var(--muted,#667)">(empezó en ${eur(p0)})</span>`:""}</td><td>${days}</td><td><a href="${h.url}" target="_blank" rel="noopener">${h.src}</a></td></tr>`}).join(""):""}
+/* ---- extra filters & saved views ---- */
+const TOG=[["only-4","four"],["only-fav","fav"],["hide-dis","hd"],["only-gar","gar"],["only-kids","kids"],["only-beach","beach"],["only-air","air"],["only-req","req"]];
+document.getElementById("days").addEventListener("change",e=>{st.days=+e.target.value;reset();render()});
+document.getElementById("min").addEventListener("change",e=>{st.min=+e.target.value;reset();render()});
+document.querySelectorAll("#moref select").forEach(x=>x.addEventListener("change",e=>{const k=x.dataset.k;st[k]=k==="portal"?x.value:+x.value;reset();mfCount();render()}));
+document.querySelectorAll("#moref [data-t]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.t;st[k]=!st[k];b.setAttribute("aria-pressed",st[k]);reset();mfCount();render()}));
+function mfCount(){const n=["bedMin","bathMin","m2Min","eurMax","airMax","offMax","psMin","portal","jar","pool","ter","drop","nov","noNew","noRef","noRus"].filter(k=>st[k]).length;document.getElementById("mf-n").textContent=n?`(${n})`:""}
+function syncUI(){document.querySelectorAll("#g-tipo .f").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===st.tipo));document.querySelectorAll("#g-view .f").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===st.view));
+  TOG.forEach(([id,k])=>document.getElementById(id).setAttribute("aria-pressed",st[k]));document.getElementById("days").value=String(st.days);document.getElementById("min").value=String(st.min);document.getElementById("max").value=String(st.max);
+  document.querySelectorAll("#moref select").forEach(x=>x.value=String(st[x.dataset.k]));document.querySelectorAll("#moref [data-t]").forEach(b=>b.setAttribute("aria-pressed",st[b.dataset.t]));
+  document.getElementById("mf-off").hidden=st.city!=="Madrid";mfCount()}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PRESETS={"Nuevas de la semana, por «te gustará»":{days:7,sort:"ps"},"Casas con jardín sin votar":{tipo:"casa",jar:true,nov:true,sort:"ps"},"Bajadas de precio recientes":{drop:true,sort:"dropnew"}};
+let VIEWS={};try{VIEWS=JSON.parse(localStorage.getItem("uni_views")||"{}")||{}}catch(e){VIEWS={}}
+const vSel=document.getElementById("views"),vForm=document.getElementById("v-form"),vName=document.getElementById("v-name");
+function drawViews(cur){const mine=Object.keys(VIEWS).sort((a,b)=>a.localeCompare(b,"es"));
+  vSel.innerHTML='<option value="">Elegir vista…</option>'+(mine.length?'<optgroup label="Tus vistas">'+mine.map(n=>`<option value="u:${esc(n)}"${cur==="u:"+n?" selected":""}>${esc(n)}</option>`).join("")+'</optgroup>':"")+'<optgroup label="Sugeridas">'+Object.keys(PRESETS).map(n=>`<option value="p:${esc(n)}"${cur==="p:"+n?" selected":""}>${esc(n)}</option>`).join("")+'</optgroup>';
+  document.getElementById("v-del").hidden=!(cur&&cur.startsWith("u:"))}
+function applyState(o){FKEYS.forEach(k=>st[k]=DEF[k]);Object.entries(o||{}).forEach(([k,v])=>{if(FKEYS.includes(k))st[k]=v});if(st.city!=="all"&&!CITY[st.city])st.city="Madrid";
+  try{localStorage.setItem("uni_city",st.city);localStorage.setItem("uni_sort",st.sort)}catch(e){}reset();setup();syncUI();render(true)}
+vSel.addEventListener("change",()=>{const v=vSel.value;if(!v){drawViews("");return}const n=v.slice(2);const o=v.startsWith("u:")?VIEWS[n]:{city:st.city,...PRESETS[n]};applyState(o);drawViews(v)});
+document.getElementById("v-save").addEventListener("click",()=>{vForm.hidden=false;vForm.style.display="inline-flex";vName.value=vSel.value.startsWith("u:")?vSel.value.slice(2):"";vName.focus()});
+const closeForm=()=>{vForm.hidden=true;vForm.style.display="none"};closeForm();
+document.getElementById("v-cancel").addEventListener("click",closeForm);
+function saveView(){const n=vName.value.trim().slice(0,40);if(!n){vName.focus();return}const o={};FKEYS.forEach(k=>{if(st[k]!==DEF[k]||k==="city"||k==="sort")o[k]=st[k]});VIEWS[n]=o;
+  try{localStorage.setItem("uni_views",JSON.stringify(VIEWS))}catch(e){}closeForm();drawViews("u:"+n)}
+document.getElementById("v-ok").addEventListener("click",saveView);vName.addEventListener("keydown",e=>{if(e.key==="Enter")saveView();if(e.key==="Escape")closeForm()});
+document.getElementById("v-del").addEventListener("click",()=>{const v=vSel.value;if(!v.startsWith("u:"))return;delete VIEWS[v.slice(2)];try{localStorage.setItem("uni_views",JSON.stringify(VIEWS))}catch(e){}drawViews("")});
+document.getElementById("f-clear").addEventListener("click",()=>{applyState({city:st.city,view:st.view});drawViews("")});
+drawViews("");
+try{const v=localStorage.getItem("uni_view");if(v==="map"){st.view="map";document.querySelectorAll("#g-view .f").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="map"))}}catch(e){}
+setup();syncUI();render(true);
+</script>

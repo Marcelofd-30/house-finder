@@ -1,0 +1,375 @@
+<title>Casas Sur Madrid</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: family house hunt — south first, whole region included. Sticky filters, list or real-geography map, one card per listing with commute, supermarket and schools */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#18222d; --muted:#5d6b78; --line:#d9dfe5;
+  --accent:#0f6e7a; --accent-soft:#e1f0f1;
+  --c5:#f2b705; --c5-ink:#2b2100; --c4:#1f4e9c; --c4-ink:#ffffff; --c3:#8c3d9a; --c2:#2f8a3e; --metro:#7a8f00; --metro-ink:#ffffff; --bus:#8a96a3; --bus-ink:#ffffff;
+  --warn:#9a5a00; --warn-soft:#fdf1dc; --ok:#1d7a46; --ok-soft:#e0f3e8; --star:#d98a00;
+  --land:#eef0ea; --city:#e4e3dc; --border:#c4c9c0; --road:#e8a33d; --road2:#f0c987; --water:#7fb2d9; --map-bg:#e9eef2; --label:#4c5862;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171d; --surface:#18212a; --ink:#e6ecf1; --muted:#9aa8b5; --line:#2a3642;
+  --accent:#5cc2cc; --accent-soft:#16343a; --warn:#f0b35a; --warn-soft:#3a2a12; --ok:#6fd39b; --ok-soft:#163324; --star:#f2b705;
+  --land:#1f2a2f; --city:#2a3438; --border:#3a4850; --road:#b97a2a; --road2:#7d6235; --water:#3d6f96; --map-bg:#141c22; --label:#a8b4bd; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#11171d; --surface:#18212a; --ink:#e6ecf1; --muted:#9aa8b5; --line:#2a3642;
+  --accent:#5cc2cc; --accent-soft:#16343a; --warn:#f0b35a; --warn-soft:#3a2a12; --ok:#6fd39b; --ok-soft:#163324; --star:#f2b705;
+  --land:#1f2a2f; --city:#2a3438; --border:#3a4850; --road:#b97a2a; --road2:#7d6235; --water:#3d6f96; --map-bg:#141c22; --label:#a8b4bd; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+h2.sec{font-family:var(--f-display);font-weight:500;font-size:20px;margin:0}
+.lede{color:var(--muted);max-width:76ch;margin:8px 0 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.sum h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
+.sum p{margin:0;font-size:14px}
+.chip{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.c5{background:var(--c5);color:var(--c5-ink)} .c4{background:var(--c4);color:var(--c4-ink)} .c3{background:var(--c3);color:#fff} .c2{background:var(--c2);color:#fff} .metro{background:var(--metro);color:var(--metro-ink)} .bus{background:var(--bus);color:var(--bus-ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+button.f{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 11px;border-radius:999px;cursor:pointer}
+button.f[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.count{margin-left:auto;font-size:13px;color:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.fav{border-color:var(--star);box-shadow:0 0 0 1px var(--star) inset}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.where{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.title{font-family:var(--f-display);font-weight:500;font-size:18px;line-height:1.25;margin:2px 0 0}
+.price{font-family:var(--f-mono);font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-block:1px solid var(--line);padding-block:8px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums;font-size:15px}
+.facts small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.pick{background:var(--ink);color:var(--bg)}
+.commute{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.commute .km{color:var(--muted)}
+.near{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;font-size:13px;align-items:baseline;margin:0}
+.near dt{color:var(--muted)}
+.near dd{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.near .m{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.near .m.good{color:var(--ok)} .near .m.far{color:var(--warn)}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px;flex-wrap:wrap}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{color:var(--accent);font-weight:600;text-decoration:none;font-size:13.5px}
+.links a:hover{text-decoration:underline}
+.star{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+.star[aria-pressed="true"]{border-color:var(--star);color:var(--star)}
+.more{justify-self:center;grid-column:1/-1;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer}
+.drop{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.drop ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.drop li span{color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);max-width:80ch;display:flex;flex-direction:column;gap:6px}
+.foot p{margin:0}
+.empty{color:var(--muted);padding:24px 0}
+@media (max-width:480px){.count{margin-left:0;width:100%}}
+@media (max-width:640px){.bar{position:static}}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.mapwrap{grid-template-columns:1fr}}
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0;position:relative}
+.mapbox svg{width:100%;height:auto;display:block;background:var(--map-bg);border-radius:8px;touch-action:none;cursor:grab}
+.mapbox svg.drag{cursor:grabbing}
+.zoom{position:absolute;top:16px;right:16px;display:flex;flex-direction:column;gap:4px}
+.zoom button{font:600 16px var(--f-body);width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.zoom button.w{width:auto;font-size:12px;padding:0 8px}
+.m-land{fill:var(--land);stroke:var(--border);stroke-width:.8;vector-effect:non-scaling-stroke}
+.m-city{fill:var(--city);stroke:var(--border);stroke-width:.8;vector-effect:non-scaling-stroke}
+.m-w{fill:none;stroke:var(--water);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.m-r1{fill:none;stroke:var(--road);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.m-r2{fill:none;stroke:var(--road2);stroke-width:1.1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.m-ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.9}
+.m-ln5{stroke:var(--c5)} .m-ln4{stroke:var(--c4)}
+.m-st{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.m-lab{fill:var(--label);font-family:var(--f-body);font-weight:600;letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--map-bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.dot{stroke:var(--surface);cursor:pointer;vector-effect:non-scaling-stroke;stroke-width:1.2}
+.dot.cur{stroke:var(--ink);stroke-width:1.6}
+.dot:hover,.dot.sel{stroke:var(--ink);stroke-width:3}
+.dot.casa{fill:#c2410c} .dot.atico{fill:#7c3aed} .dot.piso{fill:#0f6e7a}
+.office{fill:var(--ink)}
+.office-l{fill:var(--ink);font-family:var(--f-body);font-weight:700;paint-order:stroke;stroke:var(--map-bg);stroke-width:3px;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);padding:8px 6px 4px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.l{border-radius:2px;height:4px;width:18px;vertical-align:2px}
+.legend i.cur{box-shadow:0 0 0 2px var(--ink)}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+[hidden]{display:none!important}
+.hint{color:var(--muted);font-size:14px;margin:0;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:16px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Viviendas para la familia que teletrabaja</h1>
+    <p class="lede">__N__ viviendas en toda la Comunidad de Madrid con 3+ dormitorios, al menos 2 baños, sin plantas bajas y hasta ~520.000 €. Como los dos trabajáis casi siempre desde casa, el orden <b>Recomendadas</b> premia tener 4+ dormitorios (un despacho para cada uno), casa o ático con espacio exterior, súper y colegio cerca, y precio cerca de 400k; la distancia a la oficina pesa poco. Las __NC__ marcadas como <b>revisadas</b> se comprobaron una a una; el resto aparecen en Fotocasa (29 oct–1 nov 2026) y conviene abrirlas antes de llamar.</p>
+  </header>
+
+  <section class="summary" aria-label="Cómo llegar a Méndez Álvaro">
+    <div class="sum"><h3>Sur · Leganés y Fuenlabrada</h3><p><span class="chip c5">C-5</span> directo a Méndez Álvaro, unos 15–25 min. La mejor combinación de precio y trayecto.</p></div>
+    <div class="sum"><h3>Sur · Getafe, Parla, Pinto, Valdemoro</h3><p><span class="chip c4">C-4</span> o <span class="chip c3">C-3</span> hasta Atocha y transbordo de una parada.</p></div>
+    <div class="sum"><h3>Aeropuerto (Barajas T4)</h3><p>Lo más cómodo: Alcobendas, Sanse y Paracuellos (10–15 min por la M-12 o carreteras locales) y Coslada o San Fernando (13–17 min). Torrejón está a unos 20 min, pero la A-2 se atasca por la mañana; la M-21 es la alternativa.</p></div>
+    <div class="sum"><h3>Madrid capital</h3><p>Usera, Villaverde y Vallecas quedan a 2–8 km de la oficina, en metro o Cercanías. Hay menos casas y los pisos son más pequeños por el precio.</p></div>
+    <div class="sum"><h3>Suroeste · Navalcarnero, Arroyomolinos, El Álamo…</h3><p><span class="chip bus">Bus</span> sin tren: coche por la A-5 o la A-42, 35–50 min a Méndez Álvaro. A cambio, casas de 4–5 dormitorios con jardín por 380–480k.</p></div>
+    <div class="sum"><h3>Este, norte y oeste</h3><p>Más metros por el precio en Alcalá, Torrejón o Arganda, pero de 30 a 60 min a la oficina con transbordo. Paracuellos y Villaviciosa no tienen tren.</p></div>
+  </section>
+
+  <nav class="bar" aria-label="Filtros">
+    <div class="grp" id="g-view"><span>Vista</span>
+      <button class="f" data-v="list" aria-pressed="true">Lista</button>
+      <button class="f" data-v="map" aria-pressed="false">Mapa</button>
+    </div>
+    <div class="grp" id="g-tipo"><span>Tipo</span>
+      <button class="f" data-v="all" aria-pressed="true">Todos</button>
+      <button class="f" data-v="casa" aria-pressed="false">Casas</button>
+      <button class="f" data-v="atico" aria-pressed="false">Áticos y dúplex</button>
+      <button class="f" data-v="piso" aria-pressed="false">Pisos</button>
+    </div>
+    <div class="grp"><span>Zona</span>
+      <select id="reg" aria-label="Región"><option value="all">Todas las zonas</option></select>
+      <select id="mun" aria-label="Municipio"><option value="all">Todos los municipios</option></select>
+    </div>
+    <div class="grp"><span>Orden</span>
+      <select id="sort" aria-label="Ordenar">
+        <option value="rec">Recomendadas (teletrabajo)</option>
+        <option value="sur">Revisadas y sur primero</option>
+        <option value="price">Precio ↑</option>
+        <option value="eurm2">€/m² ↑</option>
+        <option value="m2">Tamaño ↓</option>
+        <option value="km">Cerca de la oficina</option>
+        <option value="air">Cerca del aeropuerto</option>
+        <option value="kids">Súper y cole más cerca</option>
+      </select>
+    </div>
+    <div class="grp">
+      <button class="f" id="only-4" aria-pressed="false">4+ dormitorios</button>
+      <button class="f" id="only-air" aria-pressed="false">Aeropuerto ≤25 min sin atascos</button>
+      <button class="f" id="only-cur" aria-pressed="false">Solo revisadas</button>
+      <button class="f" id="only-kids" aria-pressed="false">Cole y súper a &lt;500 m</button>
+      <button class="f" id="only-gar" aria-pressed="false">Con garaje</button>
+      <button class="f" id="only-fav" aria-pressed="false">★ Favoritos</button>
+    </div>
+    <div class="count" id="count"></div>
+  </nav>
+
+  <section class="mapwrap" id="mapview" hidden>
+    <div class="mapbox">
+      <svg id="map" role="img" aria-label="Mapa de la Comunidad de Madrid con municipios, autovías, ríos, Cercanías y las viviendas"></svg>
+      <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button class="w" id="zsur">Sur y suroeste</button><button class="w" id="zall">Todo</button></div>
+      <div class="legend">
+        <span><i style="background:#c2410c"></i>Casa</span><span><i style="background:#7c3aed"></i>Ático / dúplex</span><span><i style="background:#0f6e7a"></i>Piso</span><span><i class="cur" style="background:var(--muted)"></i>Revisada</span>
+        <span><i class="l" style="background:var(--c5)"></i>C-5</span><span><i class="l" style="background:var(--c4)"></i>C-4</span><span><i class="l" style="background:var(--road)"></i>Autovía</span><span><i class="l" style="background:var(--water)"></i>Río</span>
+      </div>
+    </div>
+    <div class="side" id="side"></div>
+  </section>
+
+  <main class="list" id="list" aria-live="polite"></main>
+
+  <section class="drop" aria-labelledby="drop-h">
+    <h2 class="sec" id="drop-h">Descartados al comprobar</h2>
+    <ul>
+      <li>Casa en C/ del Faisán (Leganés), piso con jardín en Av. María Guerrero (Leganés Norte) <span>· retirados de habitaclia</span></li>
+      <li>Adosados "nuevos" en Leganés (Solagua, La Fortuna) y Fuenlabrada (Hospital) de 428k a 512k <span>· son ofertas de construcción a medida sobre plano, sin garaje y con precio sin impuestos</span></li>
+      <li>Casa de 395k en Las Dehesillas <span>· en realidad se vende un solar para un edificio</span></li>
+      <li>Chalets en El Bercial, Sector 3 (C/ Islas Lealtad), Leganés Norte, El Carrascal y Perales del Río a 344k–498k <span>· ocupados, alquilados, sin posesión o venta de crédito: no se pueden visitar ni hipotecar</span></li>
+      <li>Plantas bajas: V Centenario (475k), C/ Coslada y C/ Carmen Martín Gaite (Leganés), dúplex bajo en Av. Ocho de Marzo (Loranca) y todas las de Fotocasa marcadas como bajo <span>· descartadas por ser bajos</span></li>
+      <li>Adosado con patio en Orcasitas (Usera), 399.500 € <span>· solo 1 baño completo y un aseo</span></li>
+      <li>__NS__ anuncios de Fotocasa con precio por debajo de 1.300 €/m² (casas de 400 m² a 300k en Móstoles, un ático de 187 m² a 250k en Parla…) <span>· casi siempre son nuda propiedad, subastas u ocupadas</span></li>
+      <li>48 "chalets" en el suroeste (Navalcarnero, Brunete, Sevilla la Nueva…) <span>· son parcelas con proyecto de casa a medida, no viviendas construidas</span></li>
+      <li>Dúplex de 70 m² en C/ Aragón (San Nicasio) y pisos de menos de 100 m² sin exterior <span>· demasiado pequeños para lo que buscáis</span></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>Distancias en línea recta desde la vivienda, calculadas con OpenStreetMap: a pie suelen ser un 20–30 % más. "Colegio público" es el CEIP más cercano; la plaza depende de la zona y del baremo de la Comunidad. "Escuela infantil" incluye públicas y privadas de 0–3 años. Si pone "ubicación aproximada", el anuncio no da coordenadas y se ha usado el centro del barrio.</p>
+    <p>El mapa está dibujado con datos reales (límites municipales del IGN, autovías y ríos de OpenStreetMap). Las Cercanías se dibujan uniendo las estaciones, no con el trazado exacto. Las posiciones de Fotocasa son las que publica el anuncio, que a veces están desplazadas unas calles.</p>
+    <p>Las webs de las inmobiliarias grandes (Tecnocasa, Redpiso, Engel &amp; Völkers, Huspy, Hogares) publican su cartera en estos portales, así que ya están incluidas. Los favoritos se guardan solo en este navegador.</p>
+  </footer>
+</div>
+
+<script>
+const HB="https://english.habitaclia.com/buy/", ID="https://www.idealista.com/inmueble/", FC="https://www.fotocasa.es/es/comprar/vivienda/", PC="https://www.pisos.com/comprar/";
+const L={lc:["c5","C-5","Leganés Central"],lz:["c5","C-5","Zarzaquemada"],lp:["c5","C-5","Parque Polvoranca"],l11:["metro","Metro 11","La Fortuna, luego transbordo"],
+ fc:["c5","C-5","Fuenlabrada Central"],fs:["c5","C-5","La Serna"],fh:["metro","Metro 12","y luego C-5"],
+ gs:["c4","C-4","Getafe Sector 3 + transbordo"],gc:["c4","C-4","Getafe Centro + transbordo"],gm:["metro","Metro 12","El Bercial / Las Margaritas + C-4"],gp:["bus","Bus","Perales del Río, sin tren"],
+ ac:["c5","C-5","Alcorcón (vía Atocha)"],ar:["c5","C-5","Las Retamas (vía Atocha)"],av:["c5","C-5","San José de Valderas (vía Atocha)"],
+ or:["c5","C-5","Orcasitas, 2 paradas"],hu:["c5","C-5","Humanes, final de línea"],pa:["c4","C-4","Parla + transbordo"],bu:["c5","C-5","Cercanías a pie, confirmar línea"],nv:["bus","Bus / coche","sin tren · A-5 + M-40"]};
+const D=[
+/*CUR*/
+];
+const CM=/*CM*/;
+const MUNS=/*MUNS*/, SLUGS=/*SLUGS*/;
+const NEW=/*NEW*/;
+const NEW3=/*NEW3*/;
+const FLAGS={185020577:"X",188929168:"Necesita adecuaciones",189883040:"Para reformar",191181002:"Para reformar",190248462:"En construcción"};
+const GEO=/*GEO*/, GEO2=/*GEO2*/, MP=/*MUNIGEO*/;
+const REG={"Sur":["Leganés","Getafe","Fuenlabrada","Alcorcón","Parla","Humanes de Madrid","Pinto","Valdemoro","Móstoles"],"Madrid capital":["Madrid"],
+ "Este y Henares":["Rivas-Vaciamadrid","Coslada","San Fernando de Henares","Torrejón de Ardoz","Alcalá de Henares","Arganda del Rey","Paracuellos de Jarama"],
+ "Suroeste":["Navalcarnero","Arroyomolinos","Sevilla la Nueva","Moraleja de Enmedio","Griñón","Torrejón de la Calzada","Villanueva de la Cañada","Villanueva del Pardillo","Brunete","El Álamo","Casarrubuelos","Cubas de la Sagra","Torrejón de Velasco","Serranillos del Valle","Batres"],
+ "Norte":["Alcobendas","San Sebastián de los Reyes","Colmenar Viejo"],"Oeste":["Boadilla del Monte","Majadahonda","Las Rozas de Madrid","Villaviciosa de Odón"]};
+const REGOF={};Object.entries(REG).forEach(([r,ms])=>ms.forEach(m=>REGOF[m]=r));
+const COM={"Madrid":["metro","Metro / Cercanías","dentro de Madrid"],"Getafe":["c4","C-4","+ transbordo en Atocha"],"Fuenlabrada":["c5","C-5","directo"],"Alcorcón":["c5","C-5","directo, vía Atocha"],
+ "Parla":["c4","C-4","+ transbordo en Atocha"],"Humanes de Madrid":["c5","C-5","directo, final de línea"],"Pinto":["c3","C-3","+ transbordo en Atocha"],"Valdemoro":["c3","C-3","+ transbordo en Atocha"],
+ "Móstoles":["c5","C-5","directo, vía Atocha (largo)"],"Rivas-Vaciamadrid":["metro","Metro 9","+ transbordos"],"Arganda del Rey":["metro","Metro 9","+ transbordos (largo)"],
+ "Coslada":["c2","C-2 / C-7","hasta Atocha + transbordo"],"San Fernando de Henares":["c2","C-2 / C-7","hasta Atocha + transbordo"],"Torrejón de Ardoz":["c2","C-2 / C-7","hasta Atocha + transbordo"],"Alcalá de Henares":["c2","C-2 / C-7","hasta Atocha + transbordo (largo)"],
+ "Paracuellos de Jarama":["bus","Bus","sin tren: coche"],"Alcobendas":["c4","C-4","+ transbordo en Atocha (largo)"],"San Sebastián de los Reyes":["c4","C-4","+ transbordo en Atocha (largo)"],"Colmenar Viejo":["c4","C-4","+ transbordo en Atocha (largo)"],
+ "Majadahonda":["c2","C-7 / C-10","vía Príncipe Pío (largo)"],"Las Rozas de Madrid":["c2","C-7 / C-10","vía Príncipe Pío (largo)"],"Boadilla del Monte":["metro","Metro Ligero","+ metro (largo)"],"Villaviciosa de Odón":["bus","Bus","sin tren: coche"]};
+REG["Suroeste"].forEach(m=>{if(!COM[m])COM[m]=["bus","Bus / coche",["Villanueva de la Cañada","Villanueva del Pardillo","Brunete"].includes(m)?"sin tren · M-503 + M-40 (largo)":"sin tren · A-5 / A-42 + M-40"]});
+const OFF=[40.3955,-3.6780];
+const AIR=/*AIR*/;
+const TRF={lo:["ok","Fluida"],mid:["","Atascos evitables"],hi:["warn","Atascos en hora punta"]};
+const TRAF={"Alcobendas":["lo","M-12 directa a la T4, sin pasar por Madrid"],"San Sebastián de los Reyes":["lo","M-12 directa a la T4, sin pasar por Madrid"],"Paracuellos de Jarama":["lo","por carreteras locales (M-111/M-113) junto al aeropuerto"],"Coslada":["lo","solo 3 km de M-40 hasta la M-12"],"San Fernando de Henares":["lo","por la M-21, poco cargada"],
+ "Torrejón de Ardoz":["mid","la A-2 hacia Madrid se atasca de 7 a 9:30 (hay carril Bus-VAO para 2+ ocupantes); la alternativa M-50 → M-21 suele ir más fluida"],"Alcalá de Henares":["mid","15 km de A-2, muy cargada en hora punta; alternativa R-2 de peaje, normalmente fluida"],"Madrid":["mid","M-40 este; retenciones en hora punta según el barrio"],"Colmenar Viejo":["mid","M-607 y M-40 norte, retenciones en hora punta"],"Fuenlabrada":["mid","M-40 sur muy cargada; alternativa R-5 + M-50 de peaje"],
+ "Rivas-Vaciamadrid":["hi","A-3 y M-40 este, de los tramos más cargados por la mañana"],"Arganda del Rey":["hi","A-3 y M-40 este, de los tramos más cargados por la mañana"]};
+const trafOf=m=>TRAF[m]||(["Majadahonda","Las Rozas de Madrid","Boadilla del Monte"].includes(m)?["hi","A-6/M-40 oeste y norte en hora punta"]:["hi","M-40 sur/este, de los tramos más atascados en hora punta"]);
+const kmTo=(la,lo)=>Math.hypot((lo-OFF[1])*85.2,(la-OFF[0])*111.2);
+const eur=n=>n.toLocaleString("es-ES",{maximumFractionDigits:0})+" €";
+const TN={c:"casa",a:"atico",p:"piso"}, TL={casa:"Casa",atico:"Ático / dúplex",piso:"Piso"};
+/* ---- unify ---- */
+const OTH={38:"Humanes de Madrid",39:"Parla",40:"Parla",41:"Madrid"};
+const A=[];
+D.forEach((d,i)=>{const c=CM[i];const mun=d.m==="Otros"?OTH[i]:d.m;
+ A.push({k:d.s[0][1],cur:1,mun,z:d.z,t:d.t,n:d.n,p:d.p,a:d.a,h:d.h,b:d.b,g:d.g,x:d.x.filter(x=>x!=="Casa"),w:d.w,s:d.s,note:d.note,com:L[d.l],
+  lat:c[1],lng:c[2],ap:c[3],su:c[4],cp:c[6],ki:c[7],n1:c[8]})});
+const curIds=new Set(D.flatMap(d=>d.s.map(s=>(s[1].match(/\/(\d{8,9})\/d$/)||[])[1]).filter(Boolean)));
+[...NEW,...NEW3].forEach(r=>{if(curIds.has(String(r[0]))||FLAGS[r[0]]==="X")return;const mun=typeof r[1]==="string"?r[1]:MUNS[r[1]];const t=TN[r[4]];
+ const url=typeof r[2]==="string"?FC+r[2]:FC+SLUGS[r[2]]+"/x/"+r[0]+"/d";
+ const x=[];if(r[10].includes("T"))x.push("Terraza");if(r[10].includes("J"))x.push("Jardín");if(r[10].includes("P"))x.push("Piscina");
+ A.push({k:url,cur:0,mun,z:r[3]||mun,t,n:`${TL[t]} de ${r[7]} dormitorios`,p:r[5],a:r[6],h:r[7],b:r[8],g:r[9]?"sí":"?",x,w:FLAGS[r[0]]||(r[20]?"Obra nueva":""),s:[["Fotocasa",url]],note:"",
+  com:COM[mun]||["bus","—","confirmar transporte"],lat:r[11],lng:r[12],ap:0,su:[r[13],r[14]],cp:[r[15],r[16]],ki:[null,r[18]],n1:r[19]})});
+A.forEach(d=>{d.reg=REGOF[d.mun]||"Otros";d.km=kmTo(d.lat,d.lng);d.kid=Math.max(d.su[1],d.cp[1]);d.air=AIR[String(+d.lng.toFixed(4))+","+String(+d.lat.toFixed(4))]||null;d.trf=trafOf(d.mun);
+ const xs=d.x.join(" ");let s=0;s+=d.h>=4?25:0;s+=d.t==="casa"?12:d.t==="atico"?8:0;
+ s+=(/Terraza|Azotea|Solárium/.test(xs)?4:0)+(/Jardín|Patio|Huerto/.test(xs)?6:0)+(/Piscina/.test(xs)?3:0);
+ s+=(d.su[1]<=500?4:d.su[1]<=1000?2:d.su[1]>1500?-5:0)+(d.cp[1]<=500?5:d.cp[1]<=1000?2:d.cp[1]>1500?-5:0)+(d.ki[1]<=600?2:0);
+ s-=Math.max(0,d.p-400000)/10000*1.5;s+=Math.max(0,400000-d.p)/10000*0.5;s+=Math.min(d.a,220)/20;s-=d.km*0.15;s+=d.cur?3:0;s+=d.g==="sí"?2:0;if(/reform|adecu/i.test(d.w||""))s-=6;if(d.air)s-=Math.max(0,d.air[0]-25)*0.12+(d.trf[0]==="hi"?1.5:0);d.sc=s});
+const TOP=new Set([...A].sort((a,b)=>b.sc-a.sc).slice(0,12));
+/* ---- state ---- */
+let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("favs2")||"[]"))}catch(e){}
+function save(){try{localStorage.setItem("favs2",JSON.stringify([...favs]))}catch(e){}}
+const st={tipo:"all",reg:"all",mun:"all",sort:"rec",fav:false,gar:false,cur:false,kids:false,four:false,air:false,view:"list",lim:48};
+const regSel=document.getElementById("reg"),munSel=document.getElementById("mun");
+Object.keys(REG).forEach(r=>{const n=A.filter(d=>d.reg===r).length;if(n)regSel.insertAdjacentHTML("beforeend",`<option value="${r}">${r} (${n})</option>`)});
+function fillMun(){const ms=[...new Set(A.filter(d=>st.reg==="all"||d.reg===st.reg).map(d=>d.mun))].sort((a,b)=>a.localeCompare(b,"es"));
+ munSel.innerHTML='<option value="all">Todos los municipios</option>'+ms.map(m=>`<option${m===st.mun?" selected":""}>${m}</option>`).join("");if(!ms.includes(st.mun))st.mun="all"}
+fillMun();
+const RR={"Sur":0,"Suroeste":1,"Madrid capital":2,"Este y Henares":3,"Oeste":4,"Norte":5};
+function filtered(){
+  let r=A.filter(d=>(st.tipo==="all"||d.t===st.tipo)&&(st.reg==="all"||d.reg===st.reg)&&(st.mun==="all"||d.mun===st.mun)&&(!st.fav||favs.has(d.k))&&(!st.gar||d.g==="sí")&&(!st.cur||d.cur)&&(!st.kids||d.kid<=500)&&(!st.four||d.h>=4)&&(!st.air||(d.air&&d.air[0]<=25&&d.trf[0]!=="hi")));
+  const S={rec:(a,b)=>b.sc-a.sc,sur:(a,b)=>(b.cur-a.cur)||(RR[a.reg]-RR[b.reg])||a.p-b.p,price:(a,b)=>a.p-b.p,eurm2:(a,b)=>a.p/a.a-b.p/b.a,m2:(a,b)=>b.a-a.a,km:(a,b)=>a.km-b.km,air:(a,b)=>(a.air?a.air[0]:99)-(b.air?b.air[0]:99),kids:(a,b)=>a.kid-b.kid};
+  return r.sort(S[st.sort]);
+}
+const dm=m=>m==null?"—":m<1000?m+" m":(m/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km";
+const dc=m=>m<=400?"good":m>900?"far":"";
+function cardHTML(d){const f=favs.has(d.k);const ln=d.com;
+  const gt=d.g==="sí"?'<span class="tag ok">Garaje incluido</span>':d.g==="opc."?'<span class="tag">Garaje opcional</span>':d.g==="no"?'<span class="tag warn">Sin garaje</span>':'<span class="tag warn">Confirmar garaje</span>';
+  return `<article class="card${f?" fav":""}">
+   <div class="top"><div><div class="where">${d.mun} · ${d.z.replace(/^(Madrid|Otros) · /,"")}</div><h3 class="title">${d.n}</h3></div>
+   <div style="text-align:right"><div class="price">${eur(d.p)}</div><div class="total">≈ ${eur(Math.round(d.p*1.07/1000)*1000)} con gastos</div></div></div>
+   <div class="facts"><div><b>${d.a}</b><small>m²</small></div><div><b>${Math.round(d.p/d.a).toLocaleString("es-ES")}</b><small>€/m²</small></div><div><b>${d.h}</b><small>dorm.</small></div><div><b>${d.b}</b><small>baños</small></div></div>
+   <div class="commute"><span class="chip ${ln[0]}">${ln[1]}</span><span>${ln[2]}</span><span class="km">· ${d.km.toLocaleString("es-ES",{maximumFractionDigits:0})} km a la oficina</span></div>
+   ${d.air?`<div class="commute"><span class="chip bus">✈ T4</span><span>${d.air[0]} min · ${d.air[1].toLocaleString("es-ES")} km sin tráfico</span><span class="tag ${TRF[d.trf[0]][0]}" title="${d.trf[1]}">${TRF[d.trf[0]][1]}</span></div><p class="note" style="font-size:12.5px">${d.trf[1]}.</p>`:""}
+   <dl class="near">
+    <dt>Supermercado</dt><dd>${d.su[0]||""}</dd><dd class="m ${dc(d.su[1])}">${dm(d.su[1])}</dd>
+    <dt>Colegio público</dt><dd>${d.cp[0]||""}</dd><dd class="m ${dc(d.cp[1])}">${dm(d.cp[1])}</dd>
+    <dt>Escuela infantil</dt><dd>${d.ki[0]||"0–3 años"}</dd><dd class="m ${dc(d.ki[1])}">${dm(d.ki[1])}</dd>
+    <dt>Colegios</dt><dd>${d.n1} a menos de 1 km${d.ap?" · ubicación aproximada":""}</dd><dd></dd>
+   </dl>
+   <div class="tags">${TOP.has(d)?'<span class="tag ok">★ Top 12 teletrabajo</span>':""}${d.cur?'<span class="tag pick">Revisada</span>':""}<span class="tag">${TL[d.t]}</span>${d.x.map(x=>`<span class="tag">${x}</span>`).join("")}${gt}${d.w?`<span class="tag warn">${d.w}</span>`:""}</div>
+   ${d.note?`<p class="note">${d.note}</p>`:""}
+   <div class="actions"><div class="links">${d.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join("")}<a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Mapa ↗</a></div><button class="star" data-k="${d.k}" aria-pressed="${f}">${f?"★ Favorito":"☆ Guardar"}</button></div>
+  </article>`}
+/* ---- map ---- */
+const B={w:-4.10,e:-3.30,s:40.15,n:40.70},K=1100,CX=0.763,ORG=[-3.98,40.15];
+const PX=(lng,lat)=>[(lng-B.w)*CX*K,(B.n-lat)*K];
+const W=(B.e-B.w)*CX*K,H=(B.n-B.s)*K;
+function dec(str,x0=ORG[0],y0=ORG[1]){const v=str.split(" ").map(Number);let x=0,y=0,pts=[];for(let i=0;i<v.length;i+=2){x+=v[i];y+=v[i+1];const p=PX(x0+x/1000,y0+y/1000);pts.push(p[0].toFixed(1)+","+p[1].toFixed(1))}return pts}
+const ST={ma:[40.3955,-3.6780],at:[40.4065,-3.6895],em:[40.4040,-3.7030],la:[40.3990,-3.7440],al:[40.3850,-3.7600],ag:[40.3790,-3.7820],cv:[40.3740,-3.7900],sj:[40.3530,-3.8140],ac:[40.3495,-3.8260],re:[40.3400,-3.8410],ms:[40.3270,-3.8640],mc:[40.3220,-3.8650],
+ dd:[40.3800,-3.6980],oc:[40.3710,-3.7090],pa:[40.3600,-3.7110],va:[40.3415,-3.7120],za:[40.3367,-3.7458],le:[40.3283,-3.7716],po:[40.3255,-3.7877],se:[40.2960,-3.7890],fu:[40.2850,-3.7980],hu:[40.2530,-3.8300],
+ vb:[40.3510,-3.6930],mg:[40.3200,-3.7260],gc:[40.3080,-3.7330],g3:[40.2945,-3.7435],pl:[40.2400,-3.7720]};
+const LINES=[["m-ln5",["ma","dd","oc","pa","va","za","le","po","se","fu","hu"]],["m-ln5",["at","em","la","al","ag","cv","sj","ac","re","ms","mc"]],["m-ln5",["at","ma"]],["m-ln4",["at","vb","va","mg","gc","g3","pl"]]];
+const LABS=new Set([...A.map(d=>d.mun),"Pozuelo de Alarcón","Tres Cantos"]);
+let base="";
+function buildBase(){let h="";
+  MP.p.forEach(([city,s])=>{h+=`<path class="${city?"m-city":"m-land"}" d="${s.split("|").map(r=>"M"+dec(r).join("L")+"Z").join("")}"/>`});
+  [...GEO.w,...GEO2.w].forEach(s=>h+=`<polyline class="m-w" points="${dec(s).join(" ")}"/>`);
+  [...GEO.t,...GEO2.t].forEach(s=>h+=`<polyline class="m-r2" points="${dec(s).join(" ")}"/>`);
+  [...GEO.m,...GEO2.m].forEach(s=>h+=`<polyline class="m-r1" points="${dec(s).join(" ")}"/>`);
+  LINES.forEach(([c,ids])=>{h+=`<polyline class="m-ln ${c}" points="${ids.map(i=>PX(ST[i][1],ST[i][0]).join(",")).join(" ")}"/>`});
+  base=h}
+let vb=[0,0,W,H];
+const SUR=[PX(-4.07,40.37),PX(-3.62,40.16)];
+function lab(){let h="";const z=W/vb[2];const fs=11/z*Math.min(1.6,Math.max(1,z/1.5));
+  MP.l.forEach(([n,x,y])=>{if(!LABS.has(n)&&n!=="Madrid")return;const[px,py]=PX(x,y);h+=`<text class="m-lab" x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" style="font-size:${(n==="Madrid"?fs*1.5:fs).toFixed(2)}px">${n.replace(" de Madrid","").replace("San Sebastián de los Reyes","S.S. Reyes")}</text>`});
+  return h}
+let sel=null;
+function drawMap(r){
+  const svg=document.getElementById("map");const z=W/vb[2];svg.setAttribute("viewBox",vb.map(v=>v.toFixed(1)).join(" "));
+  let h=base;
+  Object.values(ST).forEach(s=>{const[x,y]=PX(s[1],s[0]);h+=`<circle class="m-st" cx="${x}" cy="${y}" r="${(2.6/z).toFixed(2)}"/>`});
+  h+=lab();
+  const[ox,oy]=PX(OFF[1],OFF[0]);const o=6/z;h+=`<rect class="office" x="${ox-o}" y="${oy-o}" width="${2*o}" height="${2*o}" rx="${o/4}" transform="rotate(45 ${ox} ${oy})"/><text class="office-l" x="${ox+o*1.8}" y="${oy-o*1.4}" style="font-size:${(12/z).toFixed(2)}px">Oficina</text>`;
+  [...r].sort((a,b)=>a.cur-b.cur).forEach(d=>{const[x,y]=PX(d.lng,d.lat);const rr=(d.cur?6:4.5)*(favs.has(d.k)?1.35:1)/Math.pow(z,0.85)*1.15;
+    h+=`<circle class="dot ${d.t}${d.cur?" cur":""}${d===sel?" sel":""}" data-k="${d.k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" tabindex="0" role="button" aria-label="${d.n}, ${d.mun}, ${eur(d.p)}"><title>${d.mun} · ${d.n} · ${eur(d.p)}</title></circle>`});
+  svg.innerHTML=h;
+  const side=document.getElementById("side");
+  side.innerHTML=sel&&r.includes(sel)?cardHTML(sel):'<p class="hint">Toca un punto para ver la vivienda. Usa la rueda o los botones para hacer zoom y arrastra para moverte. Los puntos con borde oscuro son las revisadas a mano.</p>';
+}
+function zoomAt(f,cx,cy){const nw=Math.min(W,Math.max(W/14,vb[2]/f)),nh=nw*H/W;cx??=vb[0]+vb[2]/2;cy??=vb[1]+vb[3]/2;
+  const rx=(cx-vb[0])/vb[2],ry=(cy-vb[1])/vb[3];vb=[cx-rx*nw,cy-ry*nh,nw,nh];clampVB();render()}
+function clampVB(){vb[0]=Math.min(Math.max(vb[0],-vb[2]*.3),W-vb[2]*.7);vb[1]=Math.min(Math.max(vb[1],-vb[3]*.3),H-vb[3]*.7)}
+function fit(a,b){const w=b[0]-a[0];const h=w*H/W;vb=[a[0],(a[1]+b[1])/2-h/2,w,h];render()}
+const svgEl=document.getElementById("map");
+function svgPt(e){const r=svgEl.getBoundingClientRect();return[vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]}
+svgEl.addEventListener("wheel",e=>{e.preventDefault();const[x,y]=svgPt(e);zoomAt(e.deltaY<0?1.35:1/1.35,x,y)},{passive:false});
+let drag=null,moved=false;
+svgEl.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,v:[...vb]};moved=false});
+window.addEventListener("pointermove",e=>{if(!drag)return;const r=svgEl.getBoundingClientRect();const dx=(e.clientX-drag.x)/r.width*vb[2],dy=(e.clientY-drag.y)/r.height*vb[3];
+  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4){moved=true;svgEl.classList.add("drag");vb[0]=drag.v[0]-dx;vb[1]=drag.v[1]-dy;clampVB();svgEl.setAttribute("viewBox",vb.join(" "))}});
+window.addEventListener("pointerup",()=>{if(drag&&moved)render();drag=null;svgEl.classList.remove("drag")});
+function pick(e){if(moved)return;const c=e.target.closest(".dot");if(!c)return;sel=A.find(d=>d.k===c.dataset.k);render()}
+svgEl.addEventListener("click",pick);
+svgEl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+document.getElementById("zin").onclick=()=>zoomAt(1.5);document.getElementById("zout").onclick=()=>zoomAt(1/1.5);
+document.getElementById("zall").onclick=()=>{vb=[0,0,W,H];render()};document.getElementById("zsur").onclick=()=>fit(SUR[0],SUR[1]);
+/* ---- render ---- */
+function render(){
+  const r=filtered();
+  document.getElementById("count").textContent=r.length+" de "+A.length+" viviendas";
+  const isMap=st.view==="map";
+  document.getElementById("mapview").hidden=!isMap;
+  const Lst=document.getElementById("list");Lst.hidden=isMap;
+  if(isMap){drawMap(r);return}
+  if(!r.length){Lst.innerHTML='<p class="empty">Ninguna vivienda con estos filtros. Prueba a quitar alguno.</p>';return}
+  Lst.innerHTML=r.slice(0,st.lim).map(cardHTML).join("")+(r.length>st.lim?`<button class="more" id="more">Ver ${Math.min(48,r.length-st.lim)} más (quedan ${r.length-st.lim})</button>`:"");
+}
+function onStar(e){const b=e.target.closest(".star");if(b){const k=b.dataset.k;favs.has(k)?favs.delete(k):favs.add(k);save();render();return true}}
+document.getElementById("side").addEventListener("click",onStar);
+document.getElementById("list").addEventListener("click",e=>{if(onStar(e))return;if(e.target.id==="more"){st.lim+=48;render()}});
+const reset=()=>{st.lim=48};
+document.querySelectorAll("#g-view .f").forEach(b=>b.addEventListener("click",()=>{st.view=b.dataset.v;document.querySelectorAll("#g-view .f").forEach(x=>x.setAttribute("aria-pressed",x===b));try{localStorage.setItem("view",st.view)}catch(e){}render()}));
+document.querySelectorAll("#g-tipo .f").forEach(b=>b.addEventListener("click",()=>{st.tipo=b.dataset.v;reset();document.querySelectorAll("#g-tipo .f").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+regSel.addEventListener("change",e=>{st.reg=e.target.value;st.mun="all";fillMun();reset();render()});
+munSel.addEventListener("change",e=>{st.mun=e.target.value;reset();render()});
+document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;reset();render()});
+[["only-air","air"],["only-4","four"],["only-fav","fav"],["only-gar","gar"],["only-cur","cur"],["only-kids","kids"]].forEach(([id,k])=>document.getElementById(id).addEventListener("click",e=>{st[k]=!st[k];e.currentTarget.setAttribute("aria-pressed",st[k]);reset();render()}));
+buildBase();
+try{const v=localStorage.getItem("view");if(v==="map"){st.view="map";document.querySelectorAll("#g-view .f").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="map"))}}catch(e){}
+render();
+</script>
