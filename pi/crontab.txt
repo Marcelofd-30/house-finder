@@ -4,3 +4,6 @@
 12 6 * * * /home/claude/claude-work/house-finder/pi/run-update.sh
 # Daily email: every 2 h from 08:42 to 22:42; the task itself sends at most one email a day.
 42 8-22/2 * * * /home/claude/claude-work/house-finder/pi/run-task.sh mail
+# Wi-Fi dashboard (http://kitchen.local:8090): start at boot, restart within 10 min if it stops.
+@reboot sleep 30; /home/claude/claude-work/house-finder/pi/serve.sh
+*/10 * * * * /home/claude/claude-work/house-finder/pi/serve.sh

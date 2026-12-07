@@ -91,7 +91,7 @@ ${d.w?`<tr><td style="color:#5b6773;padding-right:12px">Ojo</td><td>${esc(d.w)}<
  if(pend.length)html+=h2(`Recientes sin votar (últimos ${RECENT_DAYS} días)`,'Salieron en emails anteriores y aún no tienen 👍 ni 👎. Siguen aquí hasta que las votes en el dashboard o pasen 7 días.')+small(pend)+(R.pend.length>MAXSMALL?`<p style="font-size:13px;color:#5b6773">Y ${R.pend.length-MAXSMALL} más en el dashboard.</p>`:'');
  if(R.drops.length)html+=h2('Han bajado de precio')+small(R.drops.slice(0,10));
  html+=h2('Tus favoritas',favRows.length?'Las que marcaste con 👍 y qué ha cambiado desde el último email.':'Todavía no has marcado ninguna con 👍 en el dashboard.')+(favRows.length?`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;border-collapse:collapse">${favRows.map(favRow).join('')}</table>`:'');
- html+=`<p style="font-size:13px;color:#5b6773;margin-top:16px">Hay ${R.ok} viviendas que cumplen todo${enC} en el dashboard${CITIES.length?' (el dashboard sigue teniendo también las demás ciudades)':''}.<br>Dashboard completo, con 👍/👎 para afinar las recomendaciones: <a href="https://claude.ai/artifact/JoQgsaErXQQriPsdZm8k5G">Casas para teletrabajar</a>.</p></div>`;
+ html+=`<p style="font-size:13px;color:#5b6773;margin-top:16px">Hay ${R.ok} viviendas que cumplen todo${enC} en el dashboard${CITIES.length?' (el dashboard sigue teniendo también las demás ciudades)':''}.<br>Dashboard completo, con 👍/👎 para afinar las recomendaciones: <a href="http://kitchen.local:8090">Casas para teletrabajar</a> (en el wifi de casa: http://kitchen.local:8090 o http://192.168.1.67:8090).</p></div>`;
  const strip=s=>String(s).replace(/<[^>]+>/g,'');
  const line=(d,i)=>`${i+1}. [${d.ps}] ${d.c} · ${d.mun}${d.z?' · '+d.z:''} — ${T[d.t]} de ${d.h} dorm. · ${eur(d.p)} (total ${eur(d.tot)}). ${d.a} m², aeropuerto ~${d.air} min.${d.pwhy?' '+d.pwhy+'.':''} ${d.url}`;
  const txt=[subject,'',N?'':`No hay casas nuevas que cumplan todo ${per}. Se revisaron ${R.newAll} anuncios nuevos.`,
@@ -99,7 +99,7 @@ ${d.w?`<tr><td style="color:#5b6773;padding-right:12px">Ojo</td><td>${esc(d.w)}<
   pend.length?`\nRECIENTES SIN VOTAR (ÚLTIMOS ${RECENT_DAYS} DÍAS)\n`+pend.map(line).join('\n'):'',
   R.drops.length?'\nHAN BAJADO DE PRECIO\n'+R.drops.slice(0,10).map(line).join('\n'):'',
   '\nTUS FAVORITAS\n'+(favRows.length?favRows.map(({f,ch})=>`- ${T[f.t]||'Vivienda'} · ${f.mun} · ${eur(f.p)}: ${strip(ch)} ${f.url||''}`).join('\n'):'Todavía no has marcado ninguna con 👍.'),
-  '',`Dashboard: https://claude.ai/artifact/JoQgsaErXQQriPsdZm8k5G`].filter(x=>x!=='').join('\n');
+  '',`Dashboard (wifi de casa): http://kitchen.local:8090 · http://192.168.1.67:8090`].filter(x=>x!=='').join('\n');
  if(process.argv.includes('--log')&&N){const TT={atico:'atico',casa:'casa',piso:'piso'};const prev=fs.existsSync('nuevas_log.csv')?fs.readFileSync('nuevas_log.csv','utf8'):'﻿date,city,municipality,type,price,m2,bedrooms,baths,airport_min,taste_index,my_note,url\n';
   const have=new Set(prev.split('\n').map(l=>l.split(',').pop()));const add=R.nw.filter(d=>!have.has(d.url)).map(d=>[TODAY,d.c,d.mun.replace(/,/g,' '),TT[d.t],d.p,d.a,d.h,d.b,d.air,d.idx??'',d.vv??'',d.url].join(','));
   if(add.length)fs.writeFileSync('nuevas_log.csv',prev.replace(/\n?$/,'\n')+add.join('\n')+'\n')}

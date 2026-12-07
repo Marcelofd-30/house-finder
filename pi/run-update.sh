@@ -21,6 +21,7 @@ git config user.name "House finder (Pi)"; git config user.email "Marcelofd-30@us
 if ! pgrep -x Xvfb >/dev/null; then setsid Xvfb :99 -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 & sleep 3; fi
 export DISPLAY=:99 NODE_PATH=$R/node/node_modules HF_CHROME=/usr/bin/chromium HF_PROFILE=$R/profile HF_TODAY=$TODAY
 cd datos
+node ../pi/votes-export.js                         # votes from the Wi-Fi dashboard (backup in the repo)
 node build_uni.js | tail -1                         # fresh check lists (state/*_check.txt)
 nice -n 10 timeout 150m node ../pi/update.js "$@"; RC=$?
 [ $RC -ne 0 ] && echo "$TODAY | Pi: la actualización terminó con error ($RC); ver el log de la Pi." >> state/update_notes.txt

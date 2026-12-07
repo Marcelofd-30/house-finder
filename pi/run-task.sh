@@ -20,6 +20,7 @@ cd "$R/house-finder" || exit 1
 for i in 1 2 3; do git fetch -q origin main && break; sleep 20; done
 git reset -q --hard origin/main && git clean -qfd
 git config user.name "House finder (Pi)"; git config user.email "Marcelofd-30@users.noreply.github.com"
+(cd datos && node ../pi/votes-export.js)   # latest votes from the Wi-Fi dashboard
 PROMPT="$R/house-finder/pi/tasks/$TASK.md"
 [ -f "$PROMPT" ] || { echo "no prompt $PROMPT"; exit 1; }
 export NODE_PATH=$R/node/node_modules HF_CHROME=/usr/bin/chromium HF_DRY=${HF_DRY:-0} HF_REPO=$R/house-finder
