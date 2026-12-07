@@ -24,7 +24,9 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
 (async () => {
   const ctx = await chromium.launchPersistentContext(PROFILE, {
     executablePath: process.env.HF_CHROME || '/usr/bin/chromium', headless: false, locale: 'es-ES', timezoneId: 'Europe/Madrid',
-    viewport: { width: 1280, height: 800 }, args: ['--disable-blink-features=AutomationControlled', '--disable-dev-shm-usage'],
+    viewport: { width: 1280, height: 800 }, // the virtual screen counts as "hidden": without these flags Chrome runs page timers only once a minute
+    args: ['--disable-blink-features=AutomationControlled', '--disable-dev-shm-usage', '--disable-background-timer-throttling',
+      '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=IntensiveWakeUpThrottling,CalculateNativeWinOcclusion'],
     ignoreDefaultArgs: ['--enable-automation'],
   });
   const page = ctx.pages()[0] || await ctx.newPage();
@@ -119,7 +121,17 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
       const list = read(file); if (!list) return { skipped: 'empty list' };
       await open(url, portal === 'idealista' ? 8000 : 4000);
       await page.evaluate(LIB('portals_lib.js'));
-      const r = await page.evaluate(([p, l]) => __PT.check(p, l), [portal, list]);
+      // one request at a time (with 3 in parallel Idealista starts refusing); poll progress and give up early if the portal refuses
+      await page.evaluate(([p, l]) => { window.__ck = null; __PT.check(p, l, 1).then(r => window.__ck = r, e => window.__ck = { err: String(e) }); }, [portal, list]);
+      const n = list.split(',').filter(Boolean).length; const T0 = Date.now(); let r = null, last = -1;
+      while (!r) {
+        await sleep(30000);
+        r = await page.evaluate(() => window.__ck);
+        const done = await page.evaluate(() => (__PT.cs || {}).done || 0);
+        if (done !== last) { log(name, done + '/' + n); last = done; }
+        if (!r && Date.now() - T0 > 4 * 6e4 && done < 3) throw new Error(`${portal} no responde a la comprobación (¿bloqueo?): ${done}/${n} en 4 min`);
+      }
+      if (r.err) throw new Error(r.err);
       fs.writeFileSync(`state/${name}_out.json`, JSON.stringify(r)); apply(name, `state/${name}_out.json`);
       if (r.fail > list.split(',').length / 4) problem(`${portal}: ${r.fail} anuncios no respondieron en la comprobación; se mantienen como estaban.`);
       return { dead: r.dead.split(',').filter(Boolean).length, changed: r.ch.split(',').filter(Boolean).length, fail: r.fail };
