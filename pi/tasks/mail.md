@@ -8,7 +8,7 @@ El repo ya está clonado y al día en $HF_REPO (variable de entorno); DATOS = $H
    - Si no, sigue (a partir de las 20:00 se envía aunque los datos sean de otro día, con el aviso del paso 4 de MAIL.md).
 2. Lee DATOS/update/MAIL.md y síguelo desde el paso 2 hasta el 6, trabajando en DATOS, con estos cambios:
    - Paso 2: no instales Playwright.
-   - Paso 2b: votos con mcp__claude-artifacts__db_list (artefacto 90262b25-f551-40f5-801e-b4193a9979db, colección votes). Nunca escribas votos.
+   - Paso 2b: si tienes mcp__claude-artifacts__db_list, exporta los votos como dice MAIL.md (nunca escribas votos). En la Pi normalmente NO está: entonces usa el state/votes.json que ya hay en el repo (lo guarda la actualización diaria) y NO lo sobrescribas. Solo si el último commit que tocó votes.json (`git log -1 --format=%cs -- datos/state/votes.json`) tiene más de 3 días, añade al final del email: «Tus 👍/👎 pueden no estar al día (copia del <fecha>)».
    - Paso 3: `cd $HF_REPO/datos && node update/mail.js <hoy> --since --log`.
    - Paso 5: envía con mcp__claude_ai_Gmail__send_message SOLO a marcelo_fd@hotmail.com y brunaadekassia@gmail.com.
    - Paso 6: commit y push desde $HF_REPO (git ya tiene permiso).

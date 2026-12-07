@@ -1,0 +1,4 @@
+# House finder · crontab of the "claude" user on the kitchen Pi (Pi time zone = Europe/Madrid).
+# Install or refresh:  crontab /home/claude/claude-work/house-finder/pi/crontab.txt
+# Daily email: every 2 h from 08:42 to 22:42; the task itself sends at most one email a day.
+42 8-22/2 * * * /home/claude/claude-work/house-finder/pi/run-task.sh mail
