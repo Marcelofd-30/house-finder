@@ -121,7 +121,9 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
   const H = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 1000003; return h; };
   for (const [name, portal, url, file, min, size] of [['id_check', 'idealista', 'https://www.idealista.com/', 'state/id_check.txt', 45, 20], ['ye_check', 'yaencontre', 'https://www.yaencontre.com/', 'state/ye_check.txt', 25, 10]]) {
     await step(name, min, async () => {
-      const items = read(file).split(',').filter(Boolean); if (!items.length) return { skipped: 'empty list' };
+      let items = read(file).split(',').filter(Boolean); if (!items.length) return { skipped: 'empty list' };
+      // the portal usually stops us after ~200 (Idealista) / ~30 (yaencontre): start at a different place each day so every ad gets checked within a few days
+      const off = (Math.floor(Date.parse(TODAY) / 864e5) * (portal === 'idealista' ? 200 : 30)) % items.length; items = [...items.slice(off), ...items.slice(0, off)];
       await open(url, portal === 'idealista' ? 8000 : 4000);
       await page.evaluate(LIB('portals_lib.js'));
       const dead = [], ch = []; let fail = 0, done = 0, stop = '';
