@@ -139,7 +139,8 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
       }
       const out = { dead: dead.join(','), ch: ch.join(','), fail, h: H(dead.join(',') + '|' + ch.join(',')) };
       fs.writeFileSync(`state/${name}_out.json`, JSON.stringify(out)); if (dead.length || ch.length) apply(name, `state/${name}_out.json`);
-      if (stop) problem(`${portal}: la comprobación de anuncios se paró: ${stop}. El resto se mantiene como estaba.`);
+      // stopping part-way is expected (the portal slows us down; the start rotates daily): only report when almost nothing was checked
+      if (stop && done < Math.min(20, items.length)) problem(`${portal}: no se pudieron comprobar los anuncios (${stop}).`); else if (stop) log(name, 'stopped (expected):', stop);
       else if (fail > items.length / 4) problem(`${portal}: ${fail} anuncios no respondieron en la comprobación; se mantienen como estaban.`);
       return { dead: dead.length, changed: ch.length, fail, checked: done, of: items.length, stopped: stop || undefined };
     });
@@ -152,7 +153,7 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
     const list = read('state/tp_check.txt');
     const r = await page.evaluate(l => __TP.check(l), list);
     fs.writeFileSync('state/tp_out.json', JSON.stringify(r)); apply('tp_check', 'state/tp_out.json');
-    if (r.fail) problem(`Todopisos: ${r.fail} de ${list.split(',').length} anuncios no respondieron en la comprobación; se mantienen como estaban.`);
+    if (r.fail > list.split(',').length / 4) problem(`Todopisos: ${r.fail} de ${list.split(',').length} anuncios no respondieron en la comprobación; se mantienen como estaban.`);
     return { dead: r.dead.split(',').filter(Boolean).length, changed: r.ch.split(',').filter(Boolean).length, fail: r.fail };
   });
 
