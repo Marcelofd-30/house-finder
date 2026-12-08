@@ -9,6 +9,7 @@ El repo ya está clonado y al día en $HF_REPO (variable de entorno); DATOS = $H
 2. Lee DATOS/update/MAIL.md y síguelo desde el paso 2 hasta el 6, trabajando en DATOS, con estos cambios:
    - Paso 2: no instales Playwright.
    - Paso 2b: NO uses db_list. Los votos ya están en state/votes.json (los copió pi/votes-export.js desde el dashboard del wifi). No lo sobrescribas.
+   - Avisos: si DATOS/state/update_notes.txt tiene líneas con la fecha de hoy, añádelas al final del email (en el HTML antes del último </div>, y en el texto), bajo «Avisos de la actualización:». Si no hay, no pongas nada.
    - Paso 3: `cd $HF_REPO/datos && node update/mail.js <hoy> --since --log`.
    - Paso 5: envía con mcp__claude_ai_Gmail__send_message SOLO a marcelo_fd@hotmail.com y brunaadekassia@gmail.com.
    - Paso 6: commit y push desde $HF_REPO (git ya tiene permiso).

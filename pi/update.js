@@ -3,13 +3,15 @@
 // visible Chromium on a virtual screen (Xvfb), then saves the results with update/apply.js and rebuilds with build_uni.js.
 // Run from DATOS (the datos/ folder) via pi/run-update.sh, which starts Xvfb and handles git.
 //   node ../pi/update.js [--only=fc_check,idealista,...]
-// Steps: fc_check idealista yaencontre todopisos fc_new id_check ye_check tp_check  (default: all, in this order)
+// Phase 1 (default, morning): fc_check idealista yaencontre todopisos fc_new id_check ye_check tp_check
+// Phase 2 (--phase=2, rest of the day, slow): id_rest ye_rest tp_rest  (state/id_rest.txt, ye_rest.txt, tp_rest.txt)
 // Env: HF_TODAY (YYYY-MM-DD, Madrid), HF_CHROME (/usr/bin/chromium), HF_PROFILE (browser profile dir), DISPLAY.
 // Writes: the usual data files (via apply.js), state/pi_run.json (summary), lines in state/update_notes.txt for problems.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const TODAY = process.env.HF_TODAY || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
-const ONLY = ((process.argv.find(a => a.startsWith('--only=')) || '').slice(7) || 'fc_check,idealista,yaencontre,todopisos,fc_new,id_check,ye_check,tp_check').split(',');
+const PHASE = process.argv.includes('--phase=2') ? 2 : 1;
+const ONLY = ((process.argv.find(a => a.startsWith('--only=')) || '').slice(7) || (PHASE === 2 ? 'id_rest,ye_rest,tp_rest' : 'fc_check,idealista,yaencontre,todopisos,fc_new,id_check,ye_check,tp_check')).split(',');
 const PROFILE = process.env.HF_PROFILE || path.join(process.env.HOME, 'hf-runner/profile');
 const sleep = t => new Promise(r => setTimeout(r, t));
 const t0 = Date.now(); const ts = () => new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' });
@@ -115,50 +117,72 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
     return { fotocasa: fn.candidates, checked: fn.checked, imported: imp, metrics: met, rows: enc.n, saved };
   });
 
-  // 4. Availability + price of Idealista and yaencontre listings already in the dashboard
-  // Idealista allows ~60 quick requests and then slows to one a minute, so: small batches, one request at a time, a pause between batches.
-  // If a batch is refused or too slow, stop and keep what was checked (the rest stays as it was).
+  // 4–5. Availability + price of listings already in the dashboard (Idealista, yaencontre, Todopisos).
+  // The lists are Madrid first (build_uni.js). Phase 1 (morning) goes fast until the portal slows us down and saves the rest in
+  // state/<x>_rest.txt; phase 2 (the rest of the day) goes through the rest slowly, like a person: small batches, long random
+  // pauses, and when the portal slows down it waits 15–20 min and goes on, until everything is checked or 21:30.
   const H = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 1000003; return h; };
-  for (const [name, portal, url, file, min, size] of [['id_check', 'idealista', 'https://www.idealista.com/', 'state/id_check.txt', 45, 20], ['ye_check', 'yaencontre', 'https://www.yaencontre.com/', 'state/ye_check.txt', 25, 10]]) {
-    await step(name, min, async () => {
-      let items = read(file).split(',').filter(Boolean); if (!items.length) return { skipped: 'empty list' };
-      // the portal usually stops us after ~200 (Idealista) / ~30 (yaencontre): start at a different place each day so every ad gets checked within a few days
-      const off = (Math.floor(Date.parse(TODAY) / 864e5) * (portal === 'idealista' ? 200 : 30)) % items.length; items = [...items.slice(off), ...items.slice(0, off)];
-      await open(url, portal === 'idealista' ? 8000 : 4000);
-      await page.evaluate(LIB('portals_lib.js'));
-      const dead = [], ch = []; let fail = 0, done = 0, stop = '';
-      for (let i = 0; i < items.length; i += size) {
-        const part = items.slice(i, i + size);
-        let r;
-        try { r = await withTimeout(page.evaluate(([p, l]) => __PT.check(p, l, 1), [portal, part.join(',')]), 4, 'lote'); }
-        catch (e) { stop = `un lote tardó más de 4 min (${done}/${items.length} comprobados)`; break; }
-        dead.push(...r.dead.split(',').filter(Boolean)); ch.push(...r.ch.split(',').filter(Boolean)); fail += r.fail; done += part.length;
-        log(name, done + '/' + items.length, 'fail', fail);
-        if (r.fail > part.length / 2) { stop = `${r.fail} de ${part.length} fallaron en un lote (${done}/${items.length} comprobados)`; break; }
-        if (i + size < items.length) await sleep(60000);
+  const jitter = (a, b) => a + Math.random() * (b - a);
+  const madridNow = () => new Date().toLocaleTimeString('sv-SE', { timeZone: 'Europe/Madrid', hour12: false }).slice(0, 5);
+  const applyPart = (kind, dead, ch) => { if (!dead.length && !ch.length) return; const o = { dead: dead.join(','), ch: ch.join(','), h: H(dead.join(',') + '|' + ch.join(',')) };
+    fs.writeFileSync(`state/${kind}_part.json`, JSON.stringify(o)); apply(kind, `state/${kind}_part.json`); };
+  const CK = {
+    idealista: { kind: 'id_check', url: 'https://www.idealista.com/', wait: 8000, lib: 'portals_lib.js', run: (l, c) => __PT.check('idealista', l, c), fails: () => __PT.failIds || [] },
+    yaencontre: { kind: 'ye_check', url: 'https://www.yaencontre.com/', wait: 4000, lib: 'portals_lib.js', run: (l, c) => __PT.check('yaencontre', l, c), fails: () => __PT.failIds || [] },
+    todopisos: { kind: 'tp_check', url: 'https://www.todopisos.es/', wait: 4000, lib: 'tp_lib.js', run: (l, c) => __TP.check(l, c), fails: () => (__TP.out && __TP.out.fail) || [] },
+  };
+  const checkList = async (portal, items, o) => {
+    const P = CK[portal]; const dead = [], ch = [], failed = []; let i = 0, troubles = 0, stop = '';
+    const prep = async () => { for (let t = 0; ; t++) { try { await open(P.url, P.wait); await page.evaluate(LIB(P.lib)); return; }
+      catch (e) { if (!o.slow || t >= 6) throw e; const w = jitter(15, 20); log(o.name, `no se pudo abrir ${P.url}: espero ${w.toFixed(0)} min`); await sleep(w * 6e4); } } };
+    await prep();
+    while (i < items.length) {
+      if (o.slow && madridNow() >= '21:30') { stop = 'hora límite 21:30'; break; }
+      const part = items.slice(i, i + o.size); let r = null, fl = [];
+      try { r = await withTimeout(page.evaluate(([l, c, src]) => (0, eval)(src)(l, c), [part.join(','), o.conc, P.run.toString()]), o.batchMin, 'lote');
+        fl = await page.evaluate(src => (0, eval)(src)(), P.fails.toString()); } catch (e) { r = null; }
+      const bad = !r || r.fail > part.length / 2;
+      if (bad) {
+        if (!o.slow) { stop = r ? `${r.fail} de ${part.length} fallaron en un lote` : `un lote tardó más de ${o.batchMin} min`; break; }
+        if (++troubles > 10) { stop = 'el portal siguió frenando tras 10 esperas'; break; }
+        const w = jitter(15, 20); log(o.name, `portal frena (${r ? r.fail + ' fallos' : 'lento'}): espero ${w.toFixed(0)} min (${troubles}/10)`);
+        await sleep(w * 6e4); await prep(); continue;
       }
-      const out = { dead: dead.join(','), ch: ch.join(','), fail, h: H(dead.join(',') + '|' + ch.join(',')) };
-      fs.writeFileSync(`state/${name}_out.json`, JSON.stringify(out)); if (dead.length || ch.length) apply(name, `state/${name}_out.json`);
-      // stopping part-way is expected (the portal slows us down; the start rotates daily): only report when almost nothing was checked
-      if (stop && done < Math.min(20, items.length)) problem(`${portal}: no se pudieron comprobar los anuncios (${stop}).`); else if (stop) log(name, 'stopped (expected):', stop);
-      else if (fail > items.length / 4) problem(`${portal}: ${fail} anuncios no respondieron en la comprobación; se mantienen como estaban.`);
-      return { dead: dead.length, changed: ch.length, fail, checked: done, of: items.length, stopped: stop || undefined };
+      const d = r.dead.split(',').filter(Boolean), c = r.ch.split(',').filter(Boolean); dead.push(...d); ch.push(...c); applyPart(P.kind, d, c);
+      const fset = new Set(fl.map(String)); part.forEach(it => { if (fset.has(it.slice(0, -2))) failed.push(it); });
+      i += part.length; log(o.name, `${i}/${items.length}`, 'muertos', dead.length, 'precio', ch.length, 'fallos', failed.length);
+      if (i < items.length) await sleep(o.slow ? jitter(90, 180) * 1000 : o.pause * 1000);
+    }
+    return { dead: dead.length, changed: ch.length, failed, rest: items.slice(i), checked: i, of: items.length, stop };
+  };
+  const NM = JSON.parse(read('state/check_madrid.json') || '{}');
+  const restFile = p => `state/${CK[p].kind.slice(0, 2)}_rest.txt`;
+  // phase 1: fast, Madrid first; whatever is left goes to the rest file for phase 2
+  for (const [portal, min, o] of [['idealista', 45, { size: 20, pause: 60, conc: 1, batchMin: 4 }], ['yaencontre', 25, { size: 10, pause: 60, conc: 1, batchMin: 4 }], ['todopisos', 40, { size: 1000, pause: 0, conc: 4, batchMin: 35 }]]) {
+    const name = CK[portal].kind;
+    await step(name, min, async () => {
+      const items = read(`state/${name}.txt`).split(',').filter(Boolean); if (!items.length) { fs.writeFileSync(restFile(portal), ''); return { skipped: 'empty list' }; }
+      const r = await checkList(portal, items, { ...o, name });
+      fs.writeFileSync(restFile(portal), [...r.failed, ...r.rest].join(','));
+      const m = NM[name === 'id_check' ? 'i' : 'y']; const madridDone = m == null || r.checked >= m;
+      if (!madridDone) problem(`${portal}: esta mañana no dio tiempo a comprobar todo Madrid (${r.checked}/${m}); se sigue durante el día.`);
+      return { dead: r.dead, changed: r.changed, checked: r.checked, of: r.of, failed: r.failed.length, rest: r.rest.length + r.failed.length, madridDone, stop: r.stop || undefined };
+    });
+  }
+  // phase 2: slow, like a person, until everything is checked (or 21:30)
+  for (const portal of ['idealista', 'yaencontre', 'todopisos']) {
+    const name = CK[portal].kind.slice(0, 2) + '_rest';
+    await step(name, 900, async () => {
+      const items = read(restFile(portal)).split(',').filter(Boolean); if (!items.length) return { skipped: 'nothing left' };
+      const r = await checkList(portal, items, { size: 10, conc: 1, batchMin: 6, slow: true, name });
+      fs.writeFileSync(restFile(portal), r.rest.join(','));
+      if (r.rest.length) problem(`${portal}: quedaron ${r.rest.length} de ${r.of} anuncios sin comprobar hoy (${r.stop}).`);
+      return { dead: r.dead, changed: r.changed, checked: r.checked, of: r.of, failed: r.failed.length, left: r.rest.length, stop: r.stop || undefined };
     });
   }
 
-  // 5. Todopisos availability + price
-  await step('tp_check', 30, async () => {
-    await open('https://www.todopisos.es/');
-    log(await page.evaluate(LIB('tp_lib.js')));
-    const list = read('state/tp_check.txt');
-    const r = await page.evaluate(l => __TP.check(l), list);
-    fs.writeFileSync('state/tp_out.json', JSON.stringify(r)); apply('tp_check', 'state/tp_out.json');
-    if (r.fail > list.split(',').length / 4) problem(`Todopisos: ${r.fail} de ${list.split(',').length} anuncios no respondieron en la comprobación; se mantienen como estaban.`);
-    return { dead: r.dead.split(',').filter(Boolean).length, changed: r.ch.split(',').filter(Boolean).length, fail: r.fail };
-  });
-
   await ctx.close();
   SUM.minutes = +((Date.now() - t0) / 6e4).toFixed(1);
-  fs.writeFileSync('state/pi_run.json', JSON.stringify(SUM, null, 1));
+  fs.writeFileSync(PHASE === 2 ? 'state/pi_run2.json' : 'state/pi_run.json', JSON.stringify(SUM, null, 1));
   log('SUMMARY', JSON.stringify(SUM));
 })().catch(e => { console.error('FATAL', e); process.exit(1); });

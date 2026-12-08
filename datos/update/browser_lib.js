@@ -29,7 +29,7 @@ HF.check=async(list,conc=6)=>{const items=list.split(',').filter(Boolean).map(s=
 HF.search=async u=>{const r=await fetch(u);const t=await r.text();const doc=new DOMParser().parseFromString(t,'text/html');const sc=[...doc.querySelectorAll('script')].find(s=>s.textContent.includes('"realEstates"'));if(!sc)return null;const J=JSON.parse(sc.textContent);const find=(o,d=0)=>{if(!o||typeof o!=='object'||d>8)return null;if(Array.isArray(o.realEstates))return o;for(const k in o){const x=find(o[k],d+1);if(x)return x}return null};return find(J)};
 HF.CFG={PROV:{madrid:'madrid-provincia',valencia:'valencia-provincia',malaga:'malaga-provincia',alicante:'alicante-provincia'},
  BOX:{madrid:[40.10,-4.15,40.70,-3.30],valencia:[39.31,-0.70,39.71,-0.28],malaga:[36.50,-4.80,36.90,-3.85],alicante:[38.17,-0.76,38.55,-0.22]},
- AIR:{madrid:[[40.4915,-3.5936],[40.4672,-3.5701]],valencia:[[39.4893,-0.4816]],malaga:[[36.6779,-4.4915]],alicante:[[38.2860,-0.5612]]},OFF:[40.3955,-3.6780],MAXP:520000};
+ AIR:{madrid:[[40.4915,-3.5936],[40.4672,-3.5701]],valencia:[[39.4893,-0.4816]],malaga:[[36.6779,-4.4915]],alicante:[[38.2860,-0.5612]]},OFF:[40.3955,-3.6780],MAXP:620000};
 HF.BAD=/ocupad|okupa|nuda propiedad|subasta|alquilad[oa]|inquilino|para inversores|en rentabilidad|rentabilidad (?:del|anual|bruta|neta)|cesi[oó]n de remate|derechos de socio|cooperativ|sin posesi/i;
 // seen: comma list of decimal ids already known (seen_ids.json fotocasa) — check() also adds the dashboard ids
 HF.findNew=async(seen,days=3)=>{const CUT=Date.now()-days*864e5;const KN=new Set([...(HF.known||[]),...String(seen||'').split(',').filter(Boolean)]);const NEW=[],why={},checked=[];const W=k=>why[k]=(why[k]||0)+1;

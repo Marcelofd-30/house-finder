@@ -6,7 +6,7 @@
 // Use __PT.start('<portal>') and poll __PT.status / __PT.out (runs take minutes).
 (()=>{const PT=window.__PT={v:3};const sleep=t=>new Promise(r=>setTimeout(r,t));
 const H=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1000003;return h};PT.hash=H;
-const BOX={madrid:[40.10,-4.15,40.70,-3.30],valencia:[39.31,-0.70,39.71,-0.28],malaga:[36.50,-4.80,36.90,-3.85],alicante:[38.17,-0.76,38.55,-0.22]};const MAXP=520000;
+const BOX={madrid:[40.10,-4.15,40.70,-3.30],valencia:[39.31,-0.70,39.71,-0.28],malaga:[36.50,-4.80,36.90,-3.85],alicante:[38.17,-0.76,38.55,-0.22]};const MAXP=620000;
 const BAD=/ocupad|okupa|nuda propiedad|subasta|alquilad[oa]|inquilino|para inversores|en rentabilidad|rentabilidad (?:del|anual|bruta|neta)|cesi[oó]n de remate|derechos de socio|cooperativ|sin posesi/i;
 const num=s=>s==null?null:+String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'')||null;
 const typ=s=>/chalet|casa|adosad|pareado|villa|finca|bungalow|cortijo|masia|torre|house|row_house|semi|detached/i.test(s)?'c':/[aá]tico|d[uú]plex|penthouse|attic|duplex/i.test(s)?'a':'p';
@@ -38,7 +38,7 @@ PT.idealistaOne=async(id,c)=>{const g=await get(`/inmueble/${id}/`);if(!g||g.gon
   gar:/garaje/i.test(fs),ter:/terraza|balc[oó]n/i.test(fs),jar:/jard[ií]n/i.test(fs),pis:/piscina/i.test(fs),tr:/trastero/i.test(fs),sur:/orientaci[oó]n sur/i.test(fs)?1:0,floor,nw:/obra nueva/i.test(fs),
   mun:loc.length>=2?loc[loc.length-2]:'',z:loc.length>2?loc[0]:'',desc:((d.querySelector('.comment')||{}).textContent||'').replace(/\s+/g,' ').trim(),media:ims})};
 PT.idealista=async(S,maxPages=25)=>{const st=S.idealista||{};const seen=new Set((st.seen||[]).map(String));let max=st.max||0;const NEW=[];let curMax=0,listed=0;
- for(const [c,slug] of Object.entries(PT.ID)){const base=`/venta-viviendas/${slug}/con-precio-hasta_500000,metros-cuadrados-mas-de_100,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas,dos-banos,tres-banos-o-mas,garaje/`;
+ for(const [c,slug] of Object.entries(PT.ID)){const base=`/venta-viviendas/${slug}/con-precio-hasta_600000,metros-cuadrados-mas-de_100,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas,dos-banos,tres-banos-o-mas,garaje/`;
   for(let pg=1;pg<=maxPages;pg++){const g=await get(base+(pg>1?`pagina-${pg}.htm`:'')+'?ordenado-por=fecha-publicacion-desc');if(!g||g.gone)break;const d=new DOMParser().parseFromString(g.t,'text/html');
    const ids=[...d.querySelectorAll('article.item[data-element-id]')].map(a=>+a.dataset.elementId).filter(Boolean);if(!ids.length)break;listed+=ids.length;ids.forEach(i=>{if(i>curMax)curMax=i});
    const thr=max||(Math.max(...ids)-50000);let old=0;
@@ -76,7 +76,7 @@ PT.todopisosOne=async(id,c)=>{const g=await get('/inmueble/'+id,6);if(!g||g.gone
   gar:/Garaje: Si/i.test(car),ter:/Terraza: Si|Balc[oó]n: Si/i.test(car),jar:/Jard[ií]n: Si|Parcela/i.test(car),pis:/Piscina: Si/i.test(car),tr:/Trastero: Si/i.test(car),floor,mun:(title.match(/ en (.+?) por /)||[])[1]||'',z:'',desc,media:[]})};
 PT.todopisos=async(S,minutes=25)=>{const st=S.todopisos||{};const seen=new Set((st.seen||[]).map(String));const max=st.max||0;const T0=Date.now();const NEW=[];let listed=0,curMax=0;const cand=[];
  for(const [c,slug] of Object.entries(PT.TP)){for(let start=0;start<6000;start+=30){if(Date.now()-T0>minutes*6e4){W('tiempo agotado en el listado');break}
-  const g=await get(`/comprar/vivienda/${slug}/todas-las-zonas/f-garaje,-500000euros,100-m2,3-habitaciones,2-banos${start?'?start='+start:''}`,6);if(!g||g.gone)break;
+  const g=await get(`/comprar/vivienda/${slug}/todas-las-zonas/f-garaje,-600000euros,100-m2,3-habitaciones,2-banos${start?'?start='+start:''}`,6);if(!g||g.gone)break;
   const ids=[...new Set([...g.t.matchAll(/\/inmueble\/(\d+)/g)].map(m=>+m[1]))];if(!ids.length)break;listed+=ids.length;ids.forEach(i=>{if(i>curMax)curMax=i});
   ids.forEach(i=>{if(max&&i>max&&!seen.has(String(i)))cand.push([i,c])});if(ids.length<30)break;await sleep(1800)}}
  for(const [id,c] of cand){if(seen.has(String(id)))continue;seen.add(String(id));await sleep(1800);const n=await PT.todopisosOne(id,c);if(n&&PT.keep(n))NEW.push(n)}
@@ -86,7 +86,7 @@ PT.check=async(portal,list,conc=3)=>{const items=list.split(',').filter(Boolean)
  async function one(key){if(portal==='idealista'){const id=parseInt(key,36);const g=await get(`/inmueble/${id}/`);if(!g)throw 'x';if(g.gone||!g.url.includes(String(id)))return {g:1};const d=new DOMParser().parseFromString(g.t,'text/html');const pr=d.querySelector('.info-data-price');if(!pr){if(/desactivad|ya no est[aá]|no est[aá] disponible/i.test(g.t))return {g:1};throw 'x'}return {p:num(pr.textContent)}}
   const [a,b]=key.split('-').map(v=>parseInt(v,36));const g=await get(`/venta/piso/inmueble-${a}-${b}`);if(!g)throw 'x';if(g.gone)return {g:1};const S=yState(g.t);const x=S&&yFind(S.details||S,'businessFeatures');if(!x)return {g:1};return {p:x.price}}
  async function w(){while(i<items.length){const [k,cc]=items[i++];let ok=0;for(let t=0;t<3&&!ok;t++){try{const x=await one(k);ok=1;if(x.g)dead.push(k);else if(x.p&&(x.p%1296).toString(36).padStart(2,'0')!==cc)ch.push(k+':'+x.p.toString(36))}catch(e){await sleep(3000)}}if(!ok)fail.push(k);PT.cs.done++;await sleep(700)}}
- await Promise.all(Array.from({length:conc},w));PT.checkOut={dead:dead.join(','),ch:ch.join(','),fail:fail.length,h:H(dead.join(',')+'|'+ch.join(','))};return PT.checkOut};
+ await Promise.all(Array.from({length:conc},w));PT.checkOut={dead:dead.join(','),ch:ch.join(','),fail:fail.length,h:H(dead.join(',')+'|'+ch.join(','))};PT.failIds=fail;return PT.checkOut};
 // ---------------- runner ----------------
 PT.run=async(portal)=>{PT.why={};let S={};try{S=JSON.parse(localStorage.getItem('hf_state')||'{}')}catch(e){}PT.status='running '+portal;
  const r=await PT[portal](S);try{localStorage.setItem('hf_state',JSON.stringify(S))}catch(e){}PT.NEW=r.NEW;let prev=[];try{const w=JSON.parse(window.name||'{}');if(Array.isArray(w.NEW))prev=w.NEW}catch(e){}

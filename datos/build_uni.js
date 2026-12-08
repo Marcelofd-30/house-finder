@@ -101,8 +101,10 @@ const HIST=Object.entries(HIS).filter(([k,h])=>h.st==='retirada').map(([k,h])=>(
 console.log('historico',Object.keys(HIS).length,'new',nHisNew,'retired now',nHisGone,'retired total',HIST.length);
 // state for the next daily check (update/RUNBOOK.md)
 fs.mkdirSync('state',{recursive:true});
-{const fc=[],tp=[];for(const d of L){const fl=d.s.find(x=>fcId(x[1]));if(fl){fc.push((+fcId(fl[1])).toString(36)+(Math.round(d.p)%1296).toString(36).padStart(2,'0'));continue}const t=d.s.find(x=>/todopisos/.test(x[1]));if(t)tp.push((+t[1].match(/inmueble\/(\d+)/)[1]).toString(36)+(Math.round(d.p)%1296).toString(36).padStart(2,'0'))}
- const oth={i:[],y:[]};for(const d of L){for(const x of d.s){const m=x[1].match(/idealista\.com\/inmueble\/(\d+)/);if(m)oth.i.push((+m[1]).toString(36)+(Math.round(d.p)%1296).toString(36).padStart(2,'0'));const y=x[1].match(/yaencontre\.com(\/venta\/[^\s]+?inmueble-(\d+)-(\d+))$/);if(y)oth.y.push((+y[2]).toString(36)+'-'+(+y[3]).toString(36)+(Math.round(d.p)%1296).toString(36).padStart(2,'0'))}}
+{const LM=[...L.filter(d=>d.c==='Madrid'),...L.filter(d=>d.c!=='Madrid')]; // Madrid first: the daily check always covers Madrid first
+ const fc=[],tp=[];for(const d of LM){const fl=d.s.find(x=>fcId(x[1]));if(fl){fc.push((+fcId(fl[1])).toString(36)+(Math.round(d.p)%1296).toString(36).padStart(2,'0'));continue}const t=d.s.find(x=>/todopisos/.test(x[1]));if(t)tp.push((+t[1].match(/inmueble\/(\d+)/)[1]).toString(36)+(Math.round(d.p)%1296).toString(36).padStart(2,'0'))}
+ const oth={i:[],y:[]},nm={i:0,y:0};for(const d of LM){const n0=[oth.i.length,oth.y.length];for(const x of d.s){const m=x[1].match(/idealista\.com\/inmueble\/(\d+)/);if(m)oth.i.push((+m[1]).toString(36)+(Math.round(d.p)%1296).toString(36).padStart(2,'0'));const y=x[1].match(/yaencontre\.com(\/venta\/[^\s]+?inmueble-(\d+)-(\d+))$/);if(y)oth.y.push((+y[2]).toString(36)+'-'+(+y[3]).toString(36)+(Math.round(d.p)%1296).toString(36).padStart(2,'0'))}if(d.c==='Madrid'){nm.i+=oth.i.length-n0[0];nm.y+=oth.y.length-n0[1]}}
+ fs.writeFileSync('state/check_madrid.json',JSON.stringify(nm));
  fs.writeFileSync('state/id_check.txt',oth.i.join(','));fs.writeFileSync('state/ye_check.txt',oth.y.join(','));
  fs.writeFileSync('state/fc_check.txt',fc.join(','));fs.writeFileSync('state/tp_check.txt',tp.join(','));
  fs.writeFileSync('state/build.json',JSON.stringify({today:TODAY,rows:L.length,fc:fc.length,tp:tp.length,liveDeadToday:LIVE.nDead,livePriceToday:LIVE.nCh}))}

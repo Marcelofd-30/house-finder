@@ -209,7 +209,7 @@ const A=D.L.map((d,i)=>{d.i=i;const C=CITY[d.c];
   d.airAvg=d.afm>0?Math.round(d.afm*d.tf):null;d.offAvg=d.c==="Madrid"&&d.ofm>0?Math.round(d.ofm*1.4):null;
   d.modes=(d.tr>=0&&d.tr<=1200?1:0)+(d.me>=0&&d.me<=1000?1:0)+(d.bu>0?1:0);
   const xo=/Terraza|Jardín|Patio|Azotea|Solárium|Huerto/.test(d.x.join(" "));
-  d.miss=[d.g!=="sí"?"garaje sin confirmar":null,!xo?"sin terraza ni jardín":null,d.p>500000?"más de 500.000 €":null,!(d.airAvg&&d.airAvg<=70)?"aeropuerto a más de 70 min":null,d.b<2||/baños/.test(d.w||"")?"2.º baño sin confirmar":null,/dudosa|sin confirmar|Ubicación/.test(d.w||"")?"ubicación sin confirmar":null].filter(Boolean);
+  d.miss=[d.g!=="sí"?"garaje sin confirmar":null,!xo?"sin terraza ni jardín":null,d.p>600000?"más de 600.000 €":null,!(d.airAvg&&d.airAvg<=70)?"aeropuerto a más de 70 min":null,d.b<2||/baños/.test(d.w||"")?"2.º baño sin confirmar":null,/dudosa|sin confirmar|Ubicación/.test(d.w||"")?"ubicación sin confirmar":null].filter(Boolean);
   d.ok=!d.miss.length&&!d.anom;
   return d});
 const lin=(v,good,bad)=>v==null||v<0?null:Math.max(0,Math.min(100,(bad-v)/(bad-good)*100));
@@ -226,7 +226,7 @@ const CRIT=[
  {k:"inf",n:"Escuela infantil 0–3",h:"para un segundo bebé: 400 m = 100, 1,5 km = 0",w:2,f:d=>lin(d.ki[1],400,1500),v:d=>dm(d.ki[1])},
  {k:"verde",n:"Parques y zonas verdes",h:"parque de 1 ha o más cerca y hectáreas verdes a 1 km",w:3,f:d=>(lin(d.pkd,200,1200)??0)*.6+Math.min((d.pha||0)/20,1)*40,v:d=>`parque a ${dm(d.pkd>=0?d.pkd:null)} · ${d.pha||0} ha de parque a 1 km`},
  {k:"ofi",n:"Trayecto a la oficina",h:"Méndez Álvaro, tiempo medio en hora punta",w:2,city:"Madrid",f:d=>lin(d.offAvg,20,60),v:d=>d.offAvg?`${d.offAvg} min de media en coche`:"sin dato"},
- {k:"precio",n:"Precio",h:"250.000 € = 100, 500.000 € = 0: más barato, mejor",w:3,f:d=>lin(d.p,250000,500000),v:d=>eur(d.p)},
+ {k:"precio",n:"Precio",h:"250.000 € = 100, 500.000 € = 0: más barato, mejor; entre 500.000 y 600.000 € además resta hasta 15 puntos a la nota final",w:3,f:d=>lin(d.p,250000,500000),v:d=>eur(d.p)+(d.p>500000?` · penalizada: −${Math.round(Math.min(1,(d.p-500000)/100000)*15)} puntos por pasar de 500.000 €`:"")},
  {k:"tp",n:"Transporte público",h:"1 opción 40 · 2 opciones 75 · tren, metro y bus 100",w:2,f:d=>[0,40,75,100][d.modes],v:modeTxt},
  {k:"centro",n:"Cercanía al centro de la ciudad",h:"Madrid: Sol; resto: su centro. 5 km = 100, 40 km = 0",w:1,f:d=>lin(d.cen,5,40),v:d=>km(d.cen)+" al centro"},
  {k:"g_ext",g:1,n:"Exterior privado: jardín, porche, terraza",h:"casa: jardín o patio 50 · porche o pérgola 15 · barbacoa 10 · piscina privada 25 · terraza 10. Piso: terraza 40 · grande +30 · ático +15",w:3,f:d=>d.tz?d.tz.ext:null,v:d=>d.tz?d.tz.extTxt:"sin datos del anuncio"},
@@ -245,7 +245,8 @@ let WT={...DEFW};try{const s=JSON.parse(localStorage.getItem("uni_w2")||"null");
 const applies=(c,d)=>!c.city||(c.city==="coast"?d.c!=="Madrid":d.c===c.city);
 function subs(d){return CRIT.map(c=>{if(!applies(c,d))return null;const v=c.f(d);if((v==null||isNaN(v))&&c.k==="g_vis")return null;return v==null||isNaN(v)?50:v})}
 let TOP=new Set();
-function scoreAll(){A.forEach(d=>{d.sub=subs(d);let sw=0,ss=0;CRIT.forEach((c,i)=>{const w=WT[c.k];if(!w||d.sub[i]==null)return;sw+=w;ss+=w*d.sub[i]});d.sc=sw?ss/sw:0});
+function scoreAll(){A.forEach(d=>{d.sub=subs(d);let sw=0,ss=0;CRIT.forEach((c,i)=>{const w=WT[c.k];if(!w||d.sub[i]==null)return;sw+=w;ss+=w*d.sub[i]});d.sc=sw?ss/sw:0;
+  if(d.p>500000)d.sc=Math.max(0,d.sc-Math.min(1,(d.p-500000)/100000)*15)}); // over 500.000 €: penalty up to −15 points at 600.000 €
   const byS=(a,b)=>(a.ok?0:1)-(b.ok?0:1)||b.sc-a.sc;[...A].sort(byS).forEach((d,i)=>d.rkg=d.ok?i+1:null);
   CN.forEach(c=>A.filter(d=>d.c===c).sort(byS).forEach((d,i)=>d.rk=d.ok?i+1:null));
   TOP=new Set(A.filter(d=>d.rk<=12));prefRun()}
@@ -320,7 +321,7 @@ function setup(){drawCities();intro();
   ["only-beach","only-air"].forEach(id=>document.getElementById(id).setAttribute("aria-pressed",id==="only-beach"?st.beach:st.air));
   document.getElementById("lede").innerHTML=lede()}
 function lede(){const n=A.length,nt=A.filter(d=>d.src==="t").length,nn=A.filter(d=>d.nu).length;
-  return `${n.toLocaleString("es-ES")} viviendas en Madrid, Valencia, Málaga y Alicante con 3+ dormitorios, 2+ baños, sin plantas bajas, sin ocupar y hasta ~520.000 €. Precios y disponibilidad comprobados en Fotocasa y Todopisos; última actualización: ${D.today||"—"} (${nt} vienen solo de Todopisos y ${nn} son nuevas de los últimos 7 días). Cada tarjeta muestra lo que costaría de verdad con impuestos y gastos. Por defecto solo se ven las que cumplen todos vuestros requisitos: 100 m² o más, 3+ dormitorios, 2+ baños, garaje, terraza o jardín, hasta 500.000 € y aeropuerto a 70 min de media como mucho (ampliado el 21 de noviembre porque los chalets que os gustan cuestan hasta 480.000 € y están a 55–70 min del aeropuerto; más barato y más cerca sigue puntuando más). La puntuación incluye lo que os gusta según los 9 anuncios que me pasasteis: sobre todo chalets con jardín o patio propio, porche y mucho espacio; también áticos con terraza grande en urbanización con piscina; y lo que se ve en las fotos. Cada una tiene una puntuación de 0 a 100 y su puesto en el ranking junto al precio; abre <b>Sistema de puntuación</b> para ver la escala de cada criterio y cambiar los pesos.`}
+  return `${n.toLocaleString("es-ES")} viviendas en Madrid, Valencia, Málaga y Alicante con 3+ dormitorios, 2+ baños, sin plantas bajas, sin ocupar y hasta ~620.000 €. Precios y disponibilidad comprobados en Fotocasa y Todopisos; última actualización: ${D.today||"—"} (${nt} vienen solo de Todopisos y ${nn} son nuevas de los últimos 7 días). Cada tarjeta muestra lo que costaría de verdad con impuestos y gastos. Por defecto solo se ven las que cumplen todos vuestros requisitos: 100 m² o más, 3+ dormitorios, 2+ baños, garaje, terraza o jardín, hasta 600.000 € (de 500.000 a 600.000 € con menos puntos) y aeropuerto a 70 min de media como mucho (ampliado el 21 de noviembre porque los chalets que os gustan cuestan hasta 480.000 € y están a 55–70 min del aeropuerto; más barato y más cerca sigue puntuando más). La puntuación incluye lo que os gusta según los 9 anuncios que me pasasteis: sobre todo chalets con jardín o patio propio, porche y mucho espacio; también áticos con terraza grande en urbanización con piscina; y lo que se ve en las fotos. Cada una tiene una puntuación de 0 a 100 y su puesto en el ranking junto al precio; abre <b>Sistema de puntuación</b> para ver la escala de cada criterio y cambiar los pesos.`}
 function fillMun(){const ms=[...new Set(pool().filter(d=>st.reg==="all"||d.reg===st.reg).map(d=>d.mun))].sort((a,b)=>a.localeCompare(b,"es"));
   if(!ms.includes(st.mun))st.mun="all";
   munSel.innerHTML='<option value="all">Todos los municipios</option>'+ms.map(m=>`<option${m===st.mun?" selected":""}>${m}</option>`).join("")}
