@@ -18,7 +18,7 @@ for i in 1 2 3; do git fetch -q origin main && break; sleep 30; done
 git reset -q --hard origin/main && git clean -qfd
 git config user.name "House finder (Pi)"; git config user.email "Marcelofd-30@users.noreply.github.com"
 # virtual screen for the visible browser (Idealista blocks headless browsers)
-if ! pgrep -x Xvfb >/dev/null; then setsid Xvfb :99 -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 & sleep 3; fi
+if ! pgrep -x Xvfb >/dev/null; then setsid Xvfb :99 -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 9>&- & sleep 3; fi
 export DISPLAY=:99 NODE_PATH=$R/node/node_modules HF_CHROME=/usr/bin/chromium HF_PROFILE=$R/profile HF_TODAY=$TODAY
 cd datos
 node ../pi/votes-export.js                         # votes from the Wi-Fi dashboard (backup in the repo)
