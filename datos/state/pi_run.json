@@ -1,0 +1,99 @@
+{
+ "today": "2026-12-08",
+ "steps": {
+  "fc_check": {
+   "ok": true,
+   "dead": 3,
+   "changed": 4,
+   "min": 1
+  },
+  "idealista": {
+   "ok": true,
+   "seed": "seeded 326 ids, max 113259363",
+   "listed": 180,
+   "new": 11,
+   "why": {
+    "piso sin garaje o sin exterior": 2,
+    "fuera de las zonas": 8,
+    "ocupada, subasta o alquilada": 1
+   },
+   "min": 0.8
+  },
+  "yaencontre": {
+   "ok": true,
+   "seed": "none (first run only records)",
+   "listed": 1008,
+   "new": 0,
+   "why": {
+    "primera vez: solo se registra": 1008
+   },
+   "min": 0.4
+  },
+  "todopisos": {
+   "ok": true,
+   "seed": "seeded 2251 ids, max 10114047",
+   "listed": 5713,
+   "new": 1,
+   "why": {
+    "fuera de las zonas": 19
+   },
+   "min": 8.5
+  },
+  "fc_new": {
+   "ok": true,
+   "fotocasa": 22,
+   "checked": 223,
+   "imported": {
+    "imported": 8,
+    "dup": 4,
+    "total": 30,
+    "by": {
+     "f": 22,
+     "i": 7,
+     "t": 1
+    }
+   },
+   "metrics": {
+    "valencia": "true/86/648/529/582",
+    "malaga": "false/0/0/0/0",
+    "alicante": "true/30/339/300/329"
+   },
+   "rows": 30,
+   "saved": "new rows 30 (skipped 0 already saved)",
+   "min": 6
+  },
+  "id_check": {
+   "ok": true,
+   "dead": 10,
+   "changed": 9,
+   "fail": 0,
+   "checked": 220,
+   "of": 318,
+   "stopped": "un lote tardó más de 4 min (220/318 comprobados)",
+   "min": 18.8
+  },
+  "ye_check": {
+   "ok": true,
+   "dead": 0,
+   "changed": 0,
+   "fail": 0,
+   "checked": 30,
+   "of": 91,
+   "stopped": "un lote tardó más de 4 min (30/91 comprobados)",
+   "min": 7.5
+  },
+  "tp_check": {
+   "ok": true,
+   "dead": 0,
+   "changed": 17,
+   "fail": 75,
+   "min": 18.6
+  }
+ },
+ "problems": [
+  "idealista: la comprobación de anuncios se paró: un lote tardó más de 4 min (220/318 comprobados). El resto se mantiene como estaba.",
+  "yaencontre: la comprobación de anuncios se paró: un lote tardó más de 4 min (30/91 comprobados). El resto se mantiene como estaba.",
+  "Todopisos: 75 de 471 anuncios no respondieron en la comprobación; se mantienen como estaban."
+ ],
+ "minutes": 61.7
+}

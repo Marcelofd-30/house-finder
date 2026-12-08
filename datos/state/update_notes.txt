@@ -37,3 +37,6 @@
 2026-12-07 | Idealista: la comprobación de disponibilidad se cortó porque Idealista empezó a bloquear las peticiones (error 403); no se han comprobado retiradas ni cambios de precio de Idealista hoy.
 2026-12-07 | Fotocasa: se retiró de golpe un lote de 18 anuncios de Mijas publicados el 5 dic (comprobado: ya no existen). El anuncio 35v5v3 vuelve a dar precio 0 €; se mantiene su precio anterior.
 2026-12-07 | Todopisos: 70 de 460 anuncios no respondieron en la comprobación; se mantienen como estaban.
+2026-12-08 | idealista: la comprobación de anuncios se paró: un lote tardó más de 4 min (220/318 comprobados). El resto se mantiene como estaba.
+2026-12-08 | yaencontre: la comprobación de anuncios se paró: un lote tardó más de 4 min (30/91 comprobados). El resto se mantiene como estaba.
+2026-12-08 | Todopisos: 75 de 471 anuncios no respondieron en la comprobación; se mantienen como estaban.

@@ -1155,3 +1155,33 @@ v|60px9|c||276|79|3|3|8hcx|2ik|0|1|TJ||0|0|Mercadona|g|CEIP San Juan Evangelista
 M|60qu2|p||30c|2z|3|2|7udf|yw4|0|1|TJ||0|0||l|CP El Tomillar|21|5p|2|4|Benalmádena|,,3s,18,e,3t,vq,8|l|||https://www.todopisos.es/inmueble/10112474|2026-12-07|8r28,0,0,,,,|t
 a|60s1r|p||3js|41|3|2|86pl|4d8|0|1|TJP||0|0|Lidl|12|CEIP José Garnero|x|39|2|6|Santa Pola|,,10,1u,4,to,1e9,a|i|||https://www.todopisos.es/inmueble/10114047|2026-12-07|8h70,0,0,,,,|t
 a|60r9z|p||1jk|2v|3|2|878r|5ic|0|1|TJ||0|0|Mercadona|i|CEIP Ramón Llull|7|3m|15|3o|Elche|,,p,2u,4,2j,1nx,i|i|||https://www.todopisos.es/inmueble/10113047|2026-12-07|8fpc,0,0,,,,|t
+v|362mu2|c|Sierra Perenchiza - Cumbres de Cal|2s0|4n|4|4|8ga9|4f7|0|1|TJP||0|0|Supermercado Cafeteria Coaliment|6i|CEIP W.A. Mozart|h8|ne|0|5r|Chiva|,,nf,73,0,mf,o1,1|n|||chiva|2026-12-08|263im,0,0,,119,90,39|f
+v|362msf|c|Montealegre |3a2|67|3|3|8h9x|48r|0|1|TJP||0|0|Supermercado Kiosko Monte Pilar|37|CEIP Montealegre|24|l|3|5q|L'Eliana|,,3t,2f,5,rr,2g,2|f|||l-eliana|2026-12-08|1he6w,0,0,,135,60,42|f
+M|362njq|p|El Higuerón|40g|30|3|2|7u9p|zi6|0|1|TP|N|0|0||||||0||Fuengirola|,,,,0,,,0|k|||fuengirola|2026-12-08|1brj0,25,0,,169,70,78|f
+M|362njn|p|El Higuerón|3q6|30|3|2|7u9q|zi8|0|1|TJP|N|0|0||||||0||Fuengirola|,,,,0,,,0|k|||fuengirola|2026-12-08|1isd8,29,0,,173,70,78|f
+M|362ml5|p|Mijas Golf|2w6|3m|3|2|7u16|102u|0|1|TP||0|0||||||0||Mijas|,,,,0,,,0|x|||mijas|2026-12-08|305k,0,0,,198,30,66|f
+a|362o6w|p|Alicante Golf|3cs|45|3|2|881x|395|0|1|TP||2d|bv|Consum|8|CEIP Costablanca|v|2f|7|b|Alicante / Alacant|,,2r,e,o,e2,h,3|n|||alicante-alacant|2026-12-08|480c,0,0,7,163,0,7|f
+a|362nqm|c|Monte y Mar|2s0|3w|3|2|871l|46m|0|0|JP||0|0|Aldi|9|CEIP Doña Vicenta Ruso|34|1z|0|q|Santa Pola|,,do,l,7,iu,zq,0|e|||santa-pola|2026-12-08|4j4aw,0,0,,149,30,22|f
+a|362mvq|p|Cabo de las Huertas|3ti|3s|3|2|880f|38h|0|1|TJP||0|0|Mercadona|13|CEIP Mediterráneo|y|16|6|a|Alicante / Alacant|,,28,1a,o,e3,c,9|o|||alicante-alacant|2026-12-08|8fst,0,0,6,133,40,73|f
+a|362mqp|p|Garbinet - Parque de las Avenidas|2qv|3j|3|2|880r|3lp|0|1|TJP||0|0|Carrefour|w|Institut d'Educació Secundària Jai|w|2j|11|d|Alicante / Alacant|,,3r,k,n,4c,1u,8|l|||alicante-alacant|2026-12-08|2tss,0,0,6,144,20,37|f
+a|362mod|c|Centro|2us|2z|3|2|87a3|5cu|1|0|TJP|R|0|0|Dialprix|f|CEIP Ferrández Cruz|8|l|16|3g|Elche / Elx|,,2x,z,x,2y,1iy,c|h|||elche-elx|2026-12-08|8s20,0,0,,114,100,41|f
+a|362mo6|c|Centro|2us|2z|3|2|87a3|5cu|1|1|TJP|R|0|0|Dialprix|f|CEIP Ferrández Cruz|8|l|16|3g|Elche / Elx|,,2x,z,x,2y,1iy,c|h|||elche-elx|2026-12-08|8s94,0,0,,114,100,41|f
+a|362mnt|p|Norte|1qi|3o|3|2|88aa|43j|0|1|J||0|0|Amano|1a|CEIP Miguel Hernández|j|y|11|24|San Vicente del Raspeig / Sant Vicent del Raspeig|,,1p,n,b,1e,3z,6|i|||san-vicente-del-raspeig-sant-vicent-del-raspeig|2026-12-08|2niww,0,0,7,155,10,17|f
+a|362mni|p|Poble Nou - Montiboli|3h0|3q|4|2|893s|1u1|0|1|TJ||0|0|Spar|9|CEIP Poble Nou|e|s|5|a|Villajoyosa / La Vila Joiosa|,,kn,z,b,is,g,b|12|||villajoyosa-la-vila-joiosa|2026-12-08|2y35,0,0,11,161,20,34|f
+a|362mmv|p|Garbinet - Parque de las Avenidas|38o|78|3|2|881t|3ot|0|1|TP||0|0|Mercadona|o|CEIP Número 56|e|w|11|k|Alicante / Alacant|,,1m,i,o,4z,1r,a|j|||alicante-alacant|2026-12-08|2krrj,125,0,10,187,20,24|f
+a|362mld|a|Garbinet - Parque de las Avenidas|38o|78|3|2|881p|3ov|0|1|TP||0|0|Mercadona|s|CEIP Número 56|c|10|12|k|Alicante / Alacant|,,1q,m,o,4v,1n,c|j|||alicante-alacant|2026-12-08|2krrj,125,0,32,165,0,0|f
+a|362mio|c||3h0|31|3|2|882w|5an|0|1|TJP|N|0|0|Dicost|52|CEIP Sánchez Albornoz|hm|j5|0|4i|Monforte del Cid|,,hm,bk,1,tt,15j,0|l|||monforte-del-cid|2026-12-08|1smcs,76,0,,163,14,83|f
+a|362mih|c||360|34|3|2|882z|5ao|0|1|TJP|N|0|0|Dicost|54|CEIP Sánchez Albornoz|hl|j3|0|4i|Monforte del Cid|,,hl,bi,1,tv,15j,0|l|||monforte-del-cid|2026-12-08|1659k,77,0,,135,20,88|f
+a|362mig|c||31r|34|3|2|882w|5aq|0|1|TJP|N|0|0|Dicost|53|CEIP Sánchez Albornoz|hk|j2|0|4i|Monforte del Cid|,,hk,bi,1,tt,15l,0|l|||monforte-del-cid|2026-12-08|1659k,77,0,,135,20,88|f
+a|362mif|c||31r|34|3|2|882x|5aq|0|1|TJP|N|0|0|Dicost|54|CEIP Sánchez Albornoz|hj|j2|0|4i|Monforte del Cid|,,hk,bh,1,tu,15l,0|l|||monforte-del-cid|2026-12-08|1659k,77,0,,135,20,88|f
+a|362mie|c||31r|34|3|2|882x|5an|0|1|TJP|N|0|0|Dicost|52|CEIP Sánchez Albornoz|hm|j5|0|4i|Monforte del Cid|,,hm,bk,1,tt,15i,0|l|||monforte-del-cid|2026-12-08|1659k,77,0,,135,20,88|f
+a|362mid|c||31r|34|3|2|882x|5an|0|1|TJP|N|0|0|Dicost|52|CEIP Sánchez Albornoz|hm|j5|0|4i|Monforte del Cid|,,hn,bk,1,tt,15i,0|l|||monforte-del-cid|2026-12-08|1659k,77,0,,135,20,88|f
+a|362mic|c||31r|34|3|2|882y|5ap|0|1|TJP|N|0|0|Dicost|54|CEIP Sánchez Albornoz|hk|j3|0|4i|Monforte del Cid|,,hl,bh,1,tv,15k,0|l|||monforte-del-cid|2026-12-08|1659k,77,0,,135,20,88|f
+v|1vfk9y|c|Camino corral|21m|5u|5|2|8h4f|52j|0|1|TJP||0|0|Supermercado María|6h|CEIP Horta Major|bt|mn|0|83|Vilamarxant|,,ar,ej,0,gr,na,0|q|||https://www.idealista.com/inmueble/113260390/|2026-12-08|165qg,0,1,,144,100,67|i
+v|1vfk5i|c|Calle Gilet, 18|1zy|60|4|2|8i32|2kx|0|1|TJ||0|0|Consum|4d|CEIP Serra Calderona|3y|ee|0|2g|Gilet|,,dm,o,6,4p,ox,0|w|||https://www.idealista.com/inmueble/113260230/|2026-12-08|1heo0,0,0,,215,11,13|i
+v|1vfju1|p|Distrito Benimàmet|1vi|2z|3|2|8gsb|398|0|1|TP|V|0|0|Consum|5|CEIP Camí de l'Horta|1z|3x|6|2c|València|,,9,g,d,ev,s,9|d|||https://www.idealista.com/inmueble/113259817/|2026-12-08|2tqk,0,0,3,156,10,13|i
+v|1vfjkr|c|Calle Beaterio|1cm|2u|3|2|8hqp|4ln|0|1|T||0|0|Lidl|2d|CEIP Sant Vicent Ferrer|1p|ex|5|7d|Llíria|,,34,23,4,14c,1f,0|m|||https://www.idealista.com/inmueble/113259483/|2026-12-08|3pc1,0,1,,155,0,1|i
+M|1vfjyv|p|Diego Lara Valle, 4|3uc|4z|4|2|7v93|y98|0|1|T||0|0||||||0||Málaga|,,,,0,,,0|e|||https://www.idealista.com/inmueble/113259991/|2026-12-08|2tts,0,0,7,147,10,24|i
+a|1vfjrg|p|Distrito Centro|276|2t|3|2|88a1|3bz|0|1|T||0|0||h|CP Cristo de la Paz|1d|16|7|p|San Juan de Alicante|,,26,20,7,hn,64,f|l|||https://www.idealista.com/inmueble/113259724/|2026-12-08|2thg,0,0,2,161,20,26|i
+a|1vfjp3|c||208|4r|3|2|88xi|39t|0|1|TJ||0|0|Leo's Shop|cj|CEIP San Lorenzo Mártir|11|oe|1|1q||,,gy,dv,0,113,go,4|v|||https://www.idealista.com/inmueble/113259639/|2026-12-08|1hfi8,0,0,,180,10,12|i
+a|60t3v|p||1li|3a|3|2|86pl|4b0|0|1|TJ||0|0|Mercadona|b|CEIP José Garnero|13|1i|5|8|Santa Pola|,,y,1f,3,u0,1dl,2|i|||https://www.todopisos.es/inmueble/10115419|2026-12-08|950h,0,0,,,,|t
