@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-07 22:40 (Madrid), by Claude on the Pi (everything on the Pi, dashboard on the home Wi-Fi)
+**Last updated:** 2026-12-08 07:40 (Madrid), by Claude on the Pi (first real Pi run checked)
 
 ## Status
 - Since the night of 7 Dec the whole system runs on the kitchen Pi. The MSI is no longer needed.
@@ -9,6 +9,7 @@
   - **Email 08:42–22:42 every 2 h**: cron → `pi/run-task.sh mail` → `pi/tasks/mail.md` (claude -p, Gmail). Links to the Wi-Fi dashboard.
   - The claude.ai dashboard artifact is frozen (last version 7 Dec); the 07:40 publish task (trig_01XBCRMdiNqMZMpVQsZVPJBZ) is **disabled**. Votes made there are not used.
 - Cloud tasks "Casas: actualización diaria" and "Casas: email diario" are **disabled** (they could not push to GitHub). Do not re-enable both systems at once (double hits on Idealista from the same home IP).
+- **First real Pi run 8 Dec: OK** (06:12–07:25, 62 min): 2.147 homes, 30 new (Fotocasa 22, Idealista 7, Todopisos 1), 13 withdrawn, 30 price changes; pushed; Wi-Fi dashboard shows 8 Dec; 21 votes.
 - Full test on a copy (7 Dec evening): Fotocasa check OK (1 min), new ads OK (Idealista 7 + Fotocasa 18), Todopisos OK, Idealista check 220/318 and yaencontre 30/91 before the portal slows down. Build OK (2.139 rows).
 
 ## Lessons (Pi browser)
@@ -19,10 +20,11 @@
 
 ## Open problems
 - First Pi day (8 Dec): yaencontre only records the current ads (its state lived in the MSI browser); new yaencontre ads from 9 Dec. Idealista and Todopisos were seeded from the repo data.
-- Alicante: Overpass (metrics) failed once in the test; rows still saved without some distances.
+- Overpass (metrics) fails for one city now and then (Alicante in the test, Málaga on 8 Dec): those new rows miss some distances. Idea: retry the city later in the run.
+- Todopisos check reports 16–17 price changes every day: check whether the same ads repeat (price parsing vs stored price).
 - The Wi-Fi dashboard only works at home. Outside home: later, Tailscale on the Pi + phone.
 - Older: Idealista backlog ~945 in MSI browser storage (lost unless the MSI exports it); Fotocasa 35v5v3 price 0 €.
 
 ## Next steps
-1. 8 Dec ~07:30: read `~/hf-runner/logs/2026-12-08-update.log`, `datos/state/pi_run.json`, check http://kitchen.local:8090 shows 8 Dec; 08:42 email log.
+1. 8 Dec 08:42: check the email log (`~/hf-runner/logs/2026-12-08-mail.log`). Today's email still lists 3 notes about partial checks (fixed from 9 Dec).
 2. Watch 2–3 days, then update RUNBOOK.md/MAIL.md to describe the Pi flow as the main one.
