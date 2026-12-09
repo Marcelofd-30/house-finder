@@ -74,6 +74,17 @@ ${d.w?`<tr><td style="color:#5b6773;padding-right:12px">Ojo</td><td>${esc(d.w)}<
   favRows.push({f,ch:ch.length?ch.join(' · '):'<span style="color:#5b6773">Sin cambios</span>',ord:ch.length?1:2})}
  favRows.sort((a,b)=>a.ord-b.ord||(a.f.p-b.f.p));
  const favRow=({f,ch})=>`<tr><td style="padding:8px 0;border-bottom:1px solid #eef1f4;font-size:13px;line-height:1.5;color:#1d2733">👍 <b>${T[f.t]||'Vivienda'}${f.h?' de '+f.h+' dorm.':''}${f.a?' · '+f.a+' m²':''} · ${esc(f.mun)}</b> · ${eur(f.p)}<br>${ch}${f.url?` · <a href="${esc(f.url)}" style="color:#1f6f8b">ver</a>`:''}</td></tr>`;
+ // ---- which sites were checked today (state/pi_run.json = morning, state/pi_run2.json = slow checks during the day) ----
+ const R1=rd('state/pi_run.json',{}),R2=rd('state/pi_run2.json',{});const S1=R1.today===TODAY?R1.steps||{}:null,S2=R2.today===TODAY?R2.steps||{}:{};
+ let sites={ok:[],bad:[]};
+ if(S1){for(const [name,nw,ck,rest] of [['Fotocasa','fc_new','fc_check',null],['Idealista','idealista','id_check','id_rest'],['yaencontre','yaencontre','ye_check','ye_rest'],['Todopisos','todopisos','tp_check','tp_rest']]){
+   const n=S1[nw],c=S1[ck],r2=rest&&S2[rest],why=[];
+   if(!n||!n.ok)why.push('falló la búsqueda de anuncios nuevos');else if(n.listed===0)why.push('la búsqueda de nuevos no devolvió ningún anuncio');
+   if(!c||!c.ok)why.push('falló la comprobación de los anuncios ya guardados');
+   else{const left=r2&&r2.ok?(r2.left||0):(c.rest||0)+(c.fail||0);if(left)why.push(`quedan ${left}${c.of?' de '+c.of:''} anuncios por comprobar${r2?'':', se siguen comprobando durante el día'}`)}
+   (why.length?sites.bad:sites.ok).push(why.length?`${name} (${why.join('; ')})`:name)}}
+ const sitesTxt=!S1?'Hoy la actualización de las webs no llegó a hacerse: los datos son los de ayer.'
+  :`Webs revisadas hoy: ${sites.ok.length?'bien en '+sites.ok.join(', '):'ninguna sin problemas'}.${sites.bad.length?' Con problemas: '+sites.bad.join('; ')+'.':''}`;
  // ---- assemble ----
  const big=R.nw.filter(d=>d.ps>=BIG).slice(0,MAXBIG),bigSet=new Set(big),rest=R.nw.filter(d=>!bigSet.has(d));
  const N=R.nw.length,P=R.PINFO;const enC=CITIES.length?` en ${CITIES.join(', ')}`:'';
@@ -82,6 +93,7 @@ ${d.w?`<tr><td style="color:#5b6773;padding-right:12px">Ojo</td><td>${esc(d.w)}<
  let html=`<div style="max-width:640px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#1d2733">
 <h1 style="font-size:22px;margin:0 0 4px">${subject}</h1>
 <p style="font-size:14px;color:#5b6773;margin:0 0 16px">Anuncios nuevos${enC} ${per} en Fotocasa, Idealista, yaencontre y Todopisos que cumplen todos vuestros requisitos. Arriba, las que probablemente te gustarán (nota «te gustará» de ${BIG} o más); debajo, en pequeño, el resto. La nota aprende de tus 👍/👎 en el dashboard: ahora tienes ${P.likes} 👍 y ${P.dislikes} 👎, que pesan un ${P.weight} %${P.trends&&P.trends.length?` (aprendido: ${P.trends.join(', ')})`:''}.</p>`;
+html+=`<p style="font-size:13px;margin:0 0 16px;padding:8px 10px;border-radius:8px;background:${S1&&!sites.bad.length?'#e7f4ee':'#fdf3e1'}">${esc(sitesTxt)}</p>`;
  if(!N)html+=`<p style="font-size:15px">No hay casas nuevas que cumplan todo ${per}. Se revisaron ${R.newAll} anuncios nuevos.</p>`;
  if(big.length)html+=h2('Para ti')+big.map(card).join('');
  else if(N)html+=`<p style="font-size:15px">Ninguna de las nuevas llega a ${BIG} en «te gustará».</p>`;
@@ -94,7 +106,7 @@ ${d.w?`<tr><td style="color:#5b6773;padding-right:12px">Ojo</td><td>${esc(d.w)}<
  html+=`<p style="font-size:13px;color:#5b6773;margin-top:16px">Hay ${R.ok} viviendas que cumplen todo${enC} en el dashboard${CITIES.length?' (el dashboard sigue teniendo también las demás ciudades)':''}.<br>Dashboard completo, con 👍/👎 para afinar las recomendaciones: <a href="http://kitchen.local:8090">Casas para teletrabajar</a> (en el wifi de casa: http://kitchen.local:8090 o http://192.168.1.67:8090).</p></div>`;
  const strip=s=>String(s).replace(/<[^>]+>/g,'');
  const line=(d,i)=>`${i+1}. [${d.ps}] ${d.c} · ${d.mun}${d.z?' · '+d.z:''} — ${T[d.t]} de ${d.h} dorm. · ${eur(d.p)} (total ${eur(d.tot)}). ${d.a} m², aeropuerto ~${d.air} min.${d.pwhy?' '+d.pwhy+'.':''} ${d.url}`;
- const txt=[subject,'',N?'':`No hay casas nuevas que cumplan todo ${per}. Se revisaron ${R.newAll} anuncios nuevos.`,
+ const txt=[subject,sitesTxt,'',N?'':`No hay casas nuevas que cumplan todo ${per}. Se revisaron ${R.newAll} anuncios nuevos.`,
   big.length?'PARA TI\n'+big.map(line).join('\n'):'',rs.length?'\nTAMBIÉN CUMPLEN TODO\n'+rs.map(line).join('\n'):'',
   pend.length?`\nRECIENTES SIN VOTAR (ÚLTIMOS ${RECENT_DAYS} DÍAS)\n`+pend.map(line).join('\n'):'',
   R.drops.length?'\nHAN BAJADO DE PRECIO\n'+R.drops.slice(0,10).map(line).join('\n'):'',
@@ -105,5 +117,5 @@ ${d.w?`<tr><td style="color:#5b6773;padding-right:12px">Ojo</td><td>${esc(d.w)}<
   if(add.length)fs.writeFileSync('nuevas_log.csv',prev.replace(/\n?$/,'\n')+add.join('\n')+'\n')}
  fs.mkdirSync('state',{recursive:true});fs.writeFileSync('state/mail.html',html);fs.writeFileSync('state/mail.txt',txt);fs.writeFileSync('state/mail_subject.txt',subject);
  fs.writeFileSync('state/fav_snap.next.json',JSON.stringify(NEXT));
- fs.writeFileSync('state/mail.json',JSON.stringify({today:TODAY,since:SINCE,new:N,big:big.length,small:rest.length,newAll:R.newAll,drops:R.drops.length,ok:R.ok,favs:favRows.length,pend:R.pend.length,likes:P.likes,dislikes:P.dislikes}));
+ fs.writeFileSync('state/mail.json',JSON.stringify({today:TODAY,since:SINCE,new:N,big:big.length,small:rest.length,newAll:R.newAll,drops:R.drops.length,ok:R.ok,favs:favRows.length,pend:R.pend.length,sites:sitesTxt,likes:P.likes,dislikes:P.dislikes}));
  console.log(JSON.stringify({subject,pend:R.pend.length,new:N,big:big.length,small:rest.length,drops:R.drops.length,favs:favRows.length,ok:R.ok}))})();

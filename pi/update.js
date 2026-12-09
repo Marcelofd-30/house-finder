@@ -156,14 +156,51 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
     }
     return { dead: dead.length, changed: ch.length, failed, rest: items.slice(i), checked: i, of: items.length, stop };
   };
+  // Todopisos: checked straight from node, one ad at a time (the browser asked 4 at a time and was slowed down; withdrawn ads answer 410)
+  const UA = 'Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+  const tpOne = async id => {
+    // curl, not node's fetch: Cloudflare answers node's fetch with "Just a moment..." but lets curl through
+    const out = await new Promise((ok, ko) => require('child_process').execFile('curl', ['-s', '-L', '--max-time', '30', '-A', UA, '-H', 'Accept-Language: es-ES,es;q=0.9', '-w', '\n@@%{http_code} %{url_effective}', 'https://www.todopisos.es/inmueble/' + id],
+      { maxBuffer: 8 << 20 }, (e, so) => e ? ko(e) : ok(so)));
+    const k = out.lastIndexOf('\n@@'), [st, url] = out.slice(k + 3).split(' '), h = out.slice(0, k);
+    if (st === '410' || st === '404') return { g: 1 };
+    if (st !== '200') throw new Error('status ' + st);
+    if (!url.includes('/inmueble/')) return { g: 1 };
+    if (!/block-caracteristicas/.test(h)) { if (/no est[aá] disponible|ya no existe|ha sido retirado|vendido/i.test(h)) return { g: 1 }; throw new Error('empty page'); }
+    const m = h.match(/<title>[^<]*?por ([\d.]+)\s*€/); return { p: m ? +m[1].replace(/\./g, '') : null };
+  };
+  const tpCheck = async (items, o) => {
+    const dead = [], ch = [], failed = []; let pd = [], pc = [], i = 0, inRow = 0, waits = 0, stop = '';
+    const flush = () => { applyPart('tp_check', pd, pc); pd = []; pc = []; };
+    while (i < items.length) {
+      if (o.slow && madridNow() >= '21:30') { stop = 'hora límite 21:30'; break; }
+      if (o.until && Date.now() > o.until) { stop = `tiempo agotado (${i}/${items.length} comprobados)`; break; }
+      const it = items[i], b = it.slice(0, -2), cc = it.slice(-2); let x = null;
+      for (let t = 0; t < 3 && !x; t++) { try { x = await tpOne(parseInt(b, 36)); } catch (e) { await sleep((t + 1) * 5000); } }
+      i++;
+      if (!x) { failed.push(it); if (++inRow >= 5) {
+          i -= inRow; failed.splice(-inRow); inRow = 0; flush();
+          if (!o.slow) { stop = 'el portal frena'; break; }
+          if (++waits > 10) { stop = 'el portal siguió frenando tras 10 esperas'; break; }
+          const w = jitter(15, 20); log(o.name, `portal frena: espero ${w.toFixed(0)} min (${waits}/10)`); await sleep(w * 6e4); }
+        continue; }
+      inRow = 0;
+      if (x.g) { dead.push(b); pd.push(b); } else if (x.p && (x.p % 1296).toString(36).padStart(2, '0') !== cc) { const c = b + ':' + x.p.toString(36); ch.push(c); pc.push(c); }
+      if (i % 50 === 0) { flush(); log(o.name, `${i}/${items.length}`, 'muertos', dead.length, 'precio', ch.length, 'fallos', failed.length); }
+      await sleep((o.slow ? jitter(4, 8) : jitter(1.5, 3)) * 1000);
+    }
+    flush();
+    return { dead: dead.length, changed: ch.length, failed, rest: items.slice(i), checked: i, of: items.length, stop };
+  };
   const NM = JSON.parse(read('state/check_madrid.json') || '{}');
   const restFile = p => `state/${CK[p].kind.slice(0, 2)}_rest.txt`;
   // phase 1: fast, Madrid first; whatever is left goes to the rest file for phase 2
-  for (const [portal, min, o] of [['idealista', 45, { size: 20, pause: 60, conc: 1, batchMin: 4 }], ['yaencontre', 25, { size: 10, pause: 60, conc: 1, batchMin: 4 }], ['todopisos', 40, { size: 1000, pause: 0, conc: 4, batchMin: 35 }]]) {
+  for (const [portal, min, o] of [['idealista', 45, { size: 20, pause: 60, conc: 1, batchMin: 4 }], ['yaencontre', 25, { size: 10, pause: 60, conc: 1, batchMin: 4 }], ['todopisos', 60, { until: Date.now() + 50 * 6e4 }]]) {
     const name = CK[portal].kind;
     await step(name, min, async () => {
       const items = read(`state/${name}.txt`).split(',').filter(Boolean); if (!items.length) { fs.writeFileSync(restFile(portal), ''); return { skipped: 'empty list' }; }
-      const r = await checkList(portal, items, { ...o, name });
+      if (portal === 'todopisos') o.until = Date.now() + 50 * 6e4;
+      const r = portal === 'todopisos' ? await tpCheck(items, { ...o, name }) : await checkList(portal, items, { ...o, name });
       fs.writeFileSync(restFile(portal), [...r.failed, ...r.rest].join(','));
       const m = name === 'id_check' ? NM.i : name === 'ye_check' ? NM.y : null; const madridDone = m == null || r.checked >= m;
       if (!madridDone) problem(`${portal}: esta mañana no dio tiempo a comprobar todo Madrid (${r.checked}/${m}); se sigue durante el día.`);
@@ -175,7 +212,7 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
     const name = CK[portal].kind.slice(0, 2) + '_rest';
     await step(name, 900, async () => {
       const items = read(restFile(portal)).split(',').filter(Boolean); if (!items.length) return { skipped: 'nothing left' };
-      const r = await checkList(portal, items, { size: 10, conc: 1, batchMin: 6, slow: true, name });
+      const r = portal === 'todopisos' ? await tpCheck(items, { slow: true, name }) : await checkList(portal, items, { size: 10, conc: 1, batchMin: 6, slow: true, name });
       fs.writeFileSync(restFile(portal), r.rest.join(','));
       if (r.rest.length) problem(`${portal}: quedaron ${r.rest.length} de ${r.of} anuncios sin comprobar hoy (${r.stop}).`);
       return { dead: r.dead, changed: r.changed, checked: r.checked, of: r.of, failed: r.failed.length, left: r.rest.length, stop: r.stop || undefined };

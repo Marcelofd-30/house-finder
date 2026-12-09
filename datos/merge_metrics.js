@@ -23,7 +23,9 @@ module.exports=function(L,CITIES,R){
  let nNew=0,nTpCh=0,nTpDead=0;const TPX={dead:new Set(),ch:{}};if(fs.existsSync(D+'tp_nov9.txt')){const [dd,cc]=fs.readFileSync(D+'tp_nov9.txt','utf8').trim().split('\n');(dd||'').split(',').filter(Boolean).forEach(x=>TPX.dead.add(String(parseInt(x,36))));(cc||'').split(',').filter(Boolean).forEach(x=>{const[a,v]=x.split(':');TPX.ch[parseInt(a,36)]=parseInt(v,36)})}
  // todopisos links that are gone: drop link (and the row if nothing remains)
  LV.tdead.forEach(x=>TPX.dead.add(x));Object.entries(LV.tprice).forEach(([k,v])=>TPX.ch[k]=v);
- for(let i=base.length-1;i>=0;i--){const d=base[i];const k=d.s.length;d.s=d.s.filter(s=>{const m=s[0]==='Todopisos'&&s[1].match(/inmueble\/(\d+)/);return !(m&&TPX.dead.has(m[1]))});if(d.s.length<k)nTpDead++}
+ for(let i=base.length-1;i>=0;i--){const d=base[i];const k=d.s.length;d.s=d.s.filter(s=>{const m=s[0]==='Todopisos'&&s[1].match(/inmueble\/(\d+)/);return !(m&&TPX.dead.has(m[1]))});if(d.s.length<k)nTpDead++;
+  // price changes found by the Todopisos check also apply to older rows whose price comes from Todopisos (no Fotocasa link)
+  const tl=!d.s.some(s=>/fotocasa/.test(s[1]))&&d.s.find(s=>s[0]==='Todopisos');const tm=tl&&tl[1].match(/inmueble\/(\d+)/);const np=tm&&TPX.ch[tm[1]];if(np&&np!==d.p){if(np<d.p){d.pd=d.p;if(LV.pdate)d.pdd=LV.pdate['t'+tm[1]]}d.p=np;nTpCh++}}
  for(const line of rows){const f=line.split('|');const city=CM[f[0]];const id=parseInt(f[1],36);const t={c:'casa',a:'atico',p:'piso'}[f[2]];
   const p=b(f[4])*100,a=b(f[5]),beds=+f[6],baths=+f[7],lat=b(f[8])/1e4,lng=-b(f[9])/1e4;
   let best=null,bd=1e9;for(const d of base){if(d.c!==city)continue;const k=kmB(d.lat,d.lng,lat,lng);if(k<bd){bd=k;best=d}}
