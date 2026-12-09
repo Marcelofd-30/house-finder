@@ -1,30 +1,34 @@
 # House finder: current state
 
-**Last updated:** 2026-12-08 07:40 (Madrid), by Claude on the Pi (first real Pi run checked)
+**Last updated:** 2026-12-09 09:30 (Madrid), by Claude on the Pi ("Start with B" changes done)
 
 ## Status
-- Since the night of 7 Dec the whole system runs on the kitchen Pi. The MSI is no longer needed.
-  - **06:12 update**: cron → `pi/run-update.sh` → `pi/update.js` (plain node, no Claude). A visible Chromium on a virtual screen (Xvfb, installed) drives the same libraries as RUNBOOK.md (browser_lib, portals_lib, tp_lib), then apply.js, build_uni.js, commit and push. Log: `~/hf-runner/logs/<date>-update.log`, summary `datos/state/pi_run.json`.
-  - **Dashboard on the home Wi-Fi**: http://kitchen.local:8090 (or http://192.168.1.67:8090). `pi/server.js` (plain node, cron @reboot + every 10 min via `pi/serve.sh`, log `~/hf-runner/logs/server.log`) serves the dashboard from the runner clone and keeps the 👍/👎 votes in `~/hf-runner/votes.json` (master copy). A shim replaces claude.ai's database in the page. `pi/votes-export.js` copies the votes to `datos/state/votes.json` before the update and the email (backup in GitHub).
-  - **Email 08:42–22:42 every 2 h**: cron → `pi/run-task.sh mail` → `pi/tasks/mail.md` (claude -p, Gmail). Links to the Wi-Fi dashboard.
-  - The claude.ai dashboard artifact is frozen (last version 7 Dec); the 07:40 publish task (trig_01XBCRMdiNqMZMpVQsZVPJBZ) is **disabled**. Votes made there are not used.
-- Cloud tasks "Casas: actualización diaria" and "Casas: email diario" are **disabled** (they could not push to GitHub). Do not re-enable both systems at once (double hits on Idealista from the same home IP).
-- **First real Pi run 8 Dec: OK** (06:12–07:25, 62 min): 2.147 homes, 30 new (Fotocasa 22, Idealista 7, Todopisos 1), 13 withdrawn, 30 price changes; pushed; Wi-Fi dashboard shows 8 Dec; 21 votes.
-- Full test on a copy (7 Dec evening): Fotocasa check OK (1 min), new ads OK (Idealista 7 + Fotocasa 18), Todopisos OK, Idealista check 220/318 and yaencontre 30/91 before the portal slows down. Build OK (2.139 rows).
+- Everything runs on the kitchen Pi (cron, user `claude`). The MSI, the PC and the phone are not needed.
+  - **06:12 update**: cron → `pi/cron.sh update` (updates `~/hf-runner/house-finder` to origin/main, then runs its `pi/run-update.sh`).
+    - Phase 1 (~1 h): Fotocasa check, new ads from all portals, quick checks (Madrid first), build, push "(Pi, mañana)". Summary `datos/state/pi_run.json`.
+    - Phase 2 (until done or 21:30): checks the rest "like a user": batches of 10, 1.5–3 min pauses; when a portal slows down it waits 15–20 min (max 10 times). Work lists `datos/state/{id,ye,tp}_rest.txt`. Push "(Pi, comprobación completa)". Summary `pi_run2.json`.
+    - Problems go to `datos/state/update_notes.txt`; the email shows today's notes under «Avisos de la actualización».
+  - **Email** 08:42–22:42 every 2 h: `pi/cron.sh mail` (clone `~/hf-runner/mail/house-finder`, own lock) → `pi/run-task.sh mail` → `claude -p` + Gmail. One email a day. **Madrid only** (`mail_config` cities).
+  - **Wi-Fi dashboard**: http://kitchen.local:8090 (`pi/server.js`, votes in `~/hf-runner/votes.json`).
+- Criteria change (9 Dec): price limit **600.000 €** (searches up to 600k, tolerance 620k). Above 500k the score drops up to 15 points (full penalty at 600k).
+- Check lists put Madrid first (`build_uni.js`, `state/check_madrid.json`).
+- Cloud tasks and the claude.ai publish task are disabled.
 
-## Lessons (Pi browser)
-- Idealista blocks headless Chromium; a visible Chromium on Xvfb passes its automatic check.
-- Chrome treats the Xvfb window as hidden and runs page timers once a minute: the throttling flags in `pi/update.js` are required.
-- Idealista allows ~60 quick requests, then ~200 more in batches (20 + 60 s pause), then slows down. Checks stop gracefully and start at a rotating offset each day.
-- Never `pkill -f <pattern>` from Claude's shell (it kills its own shell); kill by pid.
+## Recent history
+- 9 Dec 06:12: the run mixed new and old code (cron ran the interactive folder's script) and ran twice; data OK: 2.225 homes, 106 new. Email sent 08:44 (11 new). Fixed with `pi/cron.sh`; new crontab installed 9 Dec 09:30.
+- First run with phases 1+2: 10 Dec 06:12. Phase 2 tested on a copy (Idealista, yaencontre OK; Todopisos waits and retries).
+
+## Lessons
+- Idealista: visible Chromium on Xvfb + timer-throttling flags; ~60 quick requests, then slows. yaencontre ~30.
+- Start Xvfb with `9>&-` (lock fd). Kill by pid, never `pkill -f`.
+- `claude -p` has Gmail but not the claude.ai artifacts tools.
 
 ## Open problems
-- First Pi day (8 Dec): yaencontre only records the current ads (its state lived in the MSI browser); new yaencontre ads from 9 Dec. Idealista and Todopisos were seeded from the repo data.
-- Overpass (metrics) fails for one city now and then (Alicante in the test, Málaga on 8 Dec): those new rows miss some distances. Idea: retry the city later in the run.
-- Todopisos check reports 16–17 price changes every day: check whether the same ads repeat (price parsing vs stored price).
-- The Wi-Fi dashboard only works at home. Outside home: later, Tailscale on the Pi + phone.
-- Older: Idealista backlog ~945 in MSI browser storage (lost unless the MSI exports it); Fotocasa 35v5v3 price 0 €.
+- Todopisos: many failures in small tests and 16–17 "price changes" every day: check.
+- Overpass metrics fail for one city now and then.
+- No alert if the email job itself fails. Email still depends on Claude (option: Gmail app password, created by Marcelo).
+- Dashboard only at home (option: Tailscale).
 
 ## Next steps
-1. 8 Dec 08:42: check the email log (`~/hf-runner/logs/2026-12-08-mail.log`). Today's email still lists 3 notes about partial checks (fixed from 9 Dec).
-2. Watch 2–3 days, then update RUNBOOK.md/MAIL.md to describe the Pi flow as the main one.
+1. 10 Dec: check both phases in `~/hf-runner/logs/2026-12-10-update.log` and how far phase 2 got.
+2. Then: alert on email failure, update RUNBOOK.md/MAIL.md for the Pi flow.
