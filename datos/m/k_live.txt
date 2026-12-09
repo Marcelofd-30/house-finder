@@ -1185,3 +1185,109 @@ M|1vfjyv|p|Diego Lara Valle, 4|3uc|4z|4|2|7v93|y98|0|1|T||0|0||||||0||Málaga|,,
 a|1vfjrg|p|Distrito Centro|276|2t|3|2|88a1|3bz|0|1|T||0|0||h|CP Cristo de la Paz|1d|16|7|p|San Juan de Alicante|,,26,20,7,hn,64,f|l|||https://www.idealista.com/inmueble/113259724/|2026-12-08|2thg,0,0,2,161,20,26|i
 a|1vfjp3|c||208|4r|3|2|88xi|39t|0|1|TJ||0|0|Leo's Shop|cj|CEIP San Lorenzo Mártir|11|oe|1|1q||,,gy,dv,0,113,go,4|v|||https://www.idealista.com/inmueble/113259639/|2026-12-08|1hfi8,0,0,,180,10,12|i
 a|60t3v|p||1li|3a|3|2|86pl|4b0|0|1|TJ||0|0|Mercadona|b|CEIP José Garnero|13|1i|5|8|Santa Pola|,,y,1f,3,u0,1dl,2|i|||https://www.todopisos.es/inmueble/10115419|2026-12-08|950h,0,0,,,,|t
+m|362ror|p|Las Castañeras - Bulevar|3gx|4w|3|2|8mux|u7t|0|1|TP||0|0|Mercadona|s|Instittuto de Educación Secundaria|1k|3r|4||Arroyomolinos (Madrid)|,,6e,w,a,mv,db,b|x|q||arroyomolinos-(madrid)|2026-12-09|3toda,0,0,7,137,30,51|f
+m|362qs5|p|El Olivar|3pb|3j|3|2|8ojy|q3n|1|1|TP||0|0|Carrefour|2x|CEIP Espartales|2i|40|2||Alcalá de Henares|,,2z,1l,1b,6r,16c,0|k|t||alcala-de-henares|2026-12-09|1bv8c,16,0,7,139,0,7|f
+m|362ogu|c|Casa Amarilla|3ur|4e|3|3|8p46|uue|0|0|||0|0|Mercadona|17|CEIP Carlos Ruiz|2p|1d|4||Galapagar|,,1b,2e,a,e6,1lh,6|14|11||galapagar|2026-12-09|3k,0,0,,154,40,63|f
+v|362qto|c|Mas Camarena  |3h0|60|3|3|8h7p|3kz|0|1|TJP||0|0|Consum|2d|CEIP 8 de Abril|81|bp|0|3p|Bétera|,,8z,1h,v,t9,9m,3|f|||betera|2026-12-09|1i399,50,0,,152,20,19|f
+v|362qs9|p||1fd|2w|3|2|8hew|2nz|0|1|T|R|0|0|Consum|45|CEIP Bisbe Amigó|f|32|3|1j|Massamagrell|,,s,d,6,8a,3s,5|k|||massamagrell|2026-12-09|2tq8,0,0,7,158,10,18|f
+M|362s3a|c|Playa del Rincón|2p8|46|4|2|7vba|x29|0|0|T||0|0|Supersol|j|CEIP Manuel Laza Palacio|1|24|5|5|Rincón de la Victoria|,,o,26,5,z4,yd,8|u|||rincon-de-la-victoria|2026-12-09|pgjl,0,0,,167,40,84|f
+M|362pui|p|Torreblanca del Sol|2i0|3c|3|2|7u80|zla|0|1|TP||0|0|El Jamón|3r|CEIP Valdelecrín|3r|8k|0|i|Fuengirola|,,82,3t,0,3q,1ex,1|p|||fuengirola|2026-12-09|2tce,0,0,,156,100,67|f
+M|362ogn|c|Cártama pueblo|2w6|43|3|3|7va0|zpd|0|0|||0|0|Covirán|15|CEIP Nuestras Señora de los Remedi|f|o5|2|40|Cártama|,,7y,23,3,80,x0,0|j|||cartama|2026-12-09|0,0,0,,146,30,75|f
+a|362re3|c||2gm|47|3|2|8953|4mc|0|1|TJP||0|0|Dicost|8v|CEIP Luis Gonsálbez|9f|121|0|5q|Tibi|,,nr,if,0,13d,15c,0|r|||tibi|2026-12-09|950d,0,0,,188,60,14|f
+a|362plq|p|Norte|2rq|2t|3|2|86qn|4b8|0|1|T||0|0|ALDI|j|CEIP Ramón Cuesta|9|28|5|c|Santa Pola|,,1h,1t,3,st,1ck,3|i|||santa-pola|2026-12-09|2tfk,0,0,,140,0,7|f
+m|1vfn67|c|Calle Viñagrande, 48|38n|6h|3|3|8m60|tpd|0|1|TJP||0|0|Hiper Usera|u|CEIP Fuentes Claras|40|c|1||Cubas de la Sagra|,,5l,m,8,im,lj,4|14|x||https://www.idealista.com/inmueble/113264143/|2026-12-09|24kkc,0,0,,114,40,49|i
+m|1vfm69|p|Calle de Gandía, 14|37a|4d|4|2|8mqp|u5g|0|1|JP||0|0|Mercadona|24|CEIP Francisco de Orellana|u|2e|4||Arroyomolinos|,,bh,7,6i,jd,f9,5|10|t||https://www.idealista.com/inmueble/113262849/|2026-12-09|5mzg,0,0,1,124,0,3|i
+m|1vflm7|c||22q|3b|4|2|8lnf|ppy|0|1|TJ||0|0|Ahorramás|hc|CEIP Apis Aurelia|es|cd|0|||,,ct,gf,0,1u1,1vg,2|18|16||https://www.idealista.com/inmueble/113262127/|2026-12-09|8fls,0,0,,119,0,5|i
+m|1vfkwh|c||3s3|74|5|2|8m6q|tc4|0|1|TJP|R|0|0||c|CEIP San José|l|17|6|||,,1d,h,1d,es,c3,7|z|s||https://www.idealista.com/inmueble/113261201/|2026-12-09|2goug,15,0,,126,70,45|i
+v|1vfnhd|p|Distrito Zona Avenida al Vedat|2gc|2z|3|2|8g8p|3pf|0|1|T||0|0|Mercadona|11|CEIP Les Terretes|9|25|12|3j|Torrent|,,22,9,x,ag,1x,f|i|||https://www.idealista.com/inmueble/113264545/|2026-12-09|2u80,0,0,3,104,20,25|i
+v|1vfng0|a||2mg|3m|3|3|8g0n|34e|0|1|T||0|0|Mercadona|6|CEIP Esteve Paluzié|v|1c|16|1s||,,27,1f,e,1b,a8,d|j|||https://www.idealista.com/inmueble/113264496/|2026-12-09|48aq,0,0,3,150,0,0|i
+v|1vflia|p|Calle dels Reis Catòlics, 29|21m|3m|3|2|8hht|476|0|1|T||0|0|Mercadona|q|CEIP El Campés|1h|1n|6|5v|La Pobla de Vallbona|,,24,1v,9,zm,56,5|i|||https://www.idealista.com/inmueble/113261986/|2026-12-09|30u9,32,0,1,125,10,5|i
+v|1vflg7|p||276|32|3|2|8g0v|333|0|1|T||0|0|Consum|i|CEIP Joan XXIII|1g|27|10|1o||,,2g,1m,a,h,af,d|k|||https://www.idealista.com/inmueble/113261911/|2026-12-09|2tfk,0,0,3,151,50,48|i
+v|1vflfp|p|Colon|22w|2s|3|2|8h5l|30t|0|1|TJP||0|0|Consum|f|CEIP José María Oltra|o|u|11|1z|Moncada|,,1m,14,9,h1,p,5|l|||https://www.idealista.com/inmueble/113261893/|2026-12-09|8m14,0,0,4,133,0,3|i
+M|1vfmzy|p|Barrio Poniente - Faro|30c|3a|3|2|7vgm|vnv|0|1|TJP||0|0|Aldi|i|CEIP Custodio Puga|21|30|2|9|Vélez-Malaga|,,a3,1b,n,28c,31,0|19|||https://www.idealista.com/inmueble/113263918/|2026-12-09|8hb2,0,0,2,185,60,81|i
+M|1vfmvx|p|Distrito Lo Cea - Los Cortijos|35c|3c|3|2|7vgq|wva|0|1|TJP||0|0|Supermercado Leo|3n|CP Nuestra Señora de Candelaria|3b|89|0|t|Rincón de la Victoria|,,9c,5b,0,15v,151,0|z|||https://www.idealista.com/inmueble/113263773/|2026-12-09|8g3v,0,0,1,137,100,86|i
+M|1vfm0j|c|Calle Severiano Ballesteros s/n|3ny|3w|3|3|7uhx|10av|0|1|TJP|N|0|0|Covirán|9u|CEIP El Chorro|8n|8d|0|2x|Alhaurín el Grande|,,rd,an,0,sc,1pt,1|x|||https://www.idealista.com/inmueble/113262643/|2026-12-09|99qm,0,1,,182,10,31|i
+M|1vfm32|c|Diseminado|2w6|47|3|2|7wlm|vyq|0|1|TJP||0|0|Arkwrights|20|CP Alejandro García Garrido|9k|zc|0|4j|Alcaucín|,,k5,5z,0,2fh,18y,0|1p|||https://www.idealista.com/inmueble/113262734/|2026-12-09|jq8p,0,1,,141,50,67|i
+M|1vflff|a|Esparto|2to|42|3|2|7uhf|z2o|0|1|TJP||0|0|Carrefour Market|28|CEIP Miguel Hernández "El Panal"|3j|1p|7|s|Benalmádena|,,3x,2p,6,41,vn,2|f|||https://www.idealista.com/inmueble/113261883/|2026-12-09|8ljh,0,1,2,179,40,89|i
+M|1vflbf|p|Santa Maria green hills s/n|3e8|4m|3|3|7tpn|10y2|0|1|TJP||0|0|Mercadona|3c|CP Los Llanos|nn|mv|1|o|Marbella|,,qd,4o,0,160,2pg,0|17|||https://www.idealista.com/inmueble/113261739/|2026-12-09|8ivd,30,1,1,167,10,14|i
+M|1vfmgh|c|La Cala Golf - Lagar Martell|3sy|64|3|4|7tx0|10hq|0|1|TJP||0|0|Supermercado Miraflores|dc|CEIP Jardín Botánico|fc|fn|0|1j|La Cala Golf - Lagar Martell|,,em,e8,0,q9,295,0|17|||https://www.yaencontre.com/venta/casa/inmueble-85691-113263217|2026-12-09|8h6w,21,0,,,,|y
+M|1vfllh|c|La Cala Golf - Lagar Martell|40g|6v|3|3|7txv|10hw|0|1|TJP||0|0|Supermercado Miraflores|e9|CEIP Jardín Botánico|g5|gb|0|1n|La Cala Golf - Lagar Martell|,,fb,e5,0,qc,28l,0|18|||https://www.yaencontre.com/venta/casa/inmueble-44368-113262101|2026-12-09|8haw,0,0,,,,|y
+a|1vfn85|c|Tibi|2gm|47|3|2|8943|4ml|0|1|TJP||0|0|Dicost|9w|CEIP Luis Gonsálbez|ag|115|0|5p||,,mp,je,0,12f,14g,0|q|||https://www.yaencontre.com/venta/casa/inmueble-50155-113264213|2026-12-09|950d,0,0,,,,|y
+m|614n9|c||2s0|63|3|3|8nrr|pz0|0|1|JP||0|0|Ahorramás|16|Centro Público de Educación de Per|1v|1c|11||Torres de la Alameda|,,k,b,g,nz,11i,9|s|11||https://www.todopisos.es/inmueble/10130373|2026-12-09|1fafc,0,0,,,,|t
+m|60uix|p||333|53|4|2|8nbx|v2c|0|1|TJP||2y|g4|Mercadona|14|CEIP Duque de Rivas|s|p|7||Sevilla La Nueva|,,p,x,8,1ip,y4,5|17|10||https://www.todopisos.es/inmueble/10117257|2026-12-09|1hklo,0,0,,,,|t
+m|612ke|c||3h0|37|3|3|8oa3|vu4|0|1|TJ|N|0|0|BM|fe|CEIP San Miguel|l|n|1||Navalagamella|,,x,g5,0,m2,1jt,1|1n|1i||https://www.todopisos.es/inmueble/10127678|2026-12-09|8j5s,0,0,,,,|t
+m|614mz|c||3ti|6y|4|4|8nil|qv8|0|1|TJP||0|0|Ahorramás|10|CEIP Francisco Tomás y Valiente|z|15|9||Velilla de San Antonio|,,e,y,e,og,fk,7|k|k||https://www.todopisos.es/inmueble/10130363|2026-12-09|vmh8,0,0,,,,|t
+m|60uj4|p||2wf|4i|3|2|8nbx|v2c|0|1|TJP||2y|g4|Mercadona|14|CEIP Duque de Rivas|s|p|7||Sevilla La Nueva|,,p,x,8,1ip,y4,5|17|10||https://www.todopisos.es/inmueble/10117264|2026-12-09|1hk7g,132,0,,,,|t
+m|614sc|c||3u6|6a|4|3|8mff|t5g|0|1|TJ||0|0|Mercadona|4|CEIP Antonio Machado|17|p|12||Parla|,,34,y,1j,3l,1o,b|w|o||https://www.todopisos.es/inmueble/10130556|2026-12-09|1hds0,0,0,,,,|t
+m|614nd|c||2rv|4a|3|2|8nlx|qb8|0|1|JP||0|0|Dia|w|Instituto de Educación Secundaria |c9|d4|5||Loeches|,,n,17,n,pm,ps,8|r|u||https://www.todopisos.es/inmueble/10130377|2026-12-09|1fafc,0,0,,,,|t
+m|61306|c||34i|7c|3|3|8oxf|pnw|0|1|J|N|0|0|Covirán|r|CEIP San Sebastián|19|i|4||Meco|,,1q,o,3n,94,1q4,4|u|13||https://www.todopisos.es/inmueble/10128246|2026-12-09|1ekn4,0,0,,,,|t
+m|6129m|c||2p8|4c|4|2|8mxr|vk4|0|1|JP||0|0|Covirán|47|CEIP San Dámaso|4f|57|0||Villamanta|,,4e,eh,0,1r1,1f6,0|1j|1c||https://www.todopisos.es/inmueble/10127290|2026-12-09|izfc,0,0,,,,|t
+m|611hz|p||31q|3a|4|2|8o7l|qok|0|1|JP||0|0|Londres|t|Instituto de Educación Secundaria |3|b|14||Torrejón de Ardoz|,,k,h,x,3x,jy,b|f|n||https://www.todopisos.es/inmueble/10126295|2026-12-09|2nj8c,0,0,,,,|t
+m|60ve2|p||31q|43|4|2|8nqx|sac|0|1|TJ||0|0|Ahorramás|d|CEIP José Calvo Sotelo|1t|m|23||Madrid|,,1b,3,1f,3n,1j,7|d|6||https://www.todopisos.es/inmueble/10118378|2026-12-09|8jy8,0,0,,,,|t
+v|613cg|p||3js|3i|3|2|8gd3|30c|0|1|TJ||0|0|Consum|q|CEIP Fausto Martínez|c|2g|13|1l|Valencia|,,r,j,h,4l,3f,i|e|||https://www.todopisos.es/inmueble/10128688|2026-12-09|8idc,0,0,,,,|t
+v|612i0|c||2us|64|4|3|8hdr|2jo|0|1|TJ||0|0|Mercadona|w|CEIP Cervantes|s|s|8|16|la Pobla de Farnals|,,1j,j,7,5g,g,7|o|||https://www.todopisos.es/inmueble/10127592|2026-12-09|1jr8g,0,0,,,,|t
+v|6136u|c||1yu|69|5|2|8hb9|4x8|0|1|TJP||0|0|Charter|2s|Institut d'Educació Secundària les|3u|j7|0|7s|Vilamarxant|,,3i,fa,0,mr,fx,0|k|||https://www.todopisos.es/inmueble/10128486|2026-12-09|96h4,155,0,,,,|t
+v|612um|c||3ny|70|3|2|8hir|4b0|0|1|TJ||0|0|Suma|15|CEIP Lluís Vives|25|28|3|67|La Pobla de Vallbona|,,1j,1d,f,yu,46,6|o|||https://www.todopisos.es/inmueble/10128046|2026-12-09|8mf4,0,0,,,,|t
+v|612b7|c||3h0|7h|4|3|8g79|32k|0|1|TJ||0|0|Supermercat Dicost|t|CEIP Blasco Ibáñez|x|c|13|1k|Benetússer|,,a,1p,4,1g,5b,4|f|||https://www.todopisos.es/inmueble/10127347|2026-12-09|1hkjk,0,0,,,,|t
+v|60vf7|p||1e0|3x|3|2|8fox|4oc|0|1|TJ||0|0|Mercadona|1x|Institut d'Educació Secundària Alc|u|17|2|6r|Montserrat|,,1i,qj,1,16l,vo,1|o|||https://www.todopisos.es/inmueble/10118419|2026-12-09|8fpd,30,0,,,,|t
+v|612dw|c||3l6|9a|7|4|8hwx|3xo|0|1|TJP||0|0|Charter|gy|CEIP Alt Carraixet (Mestre Ferran |ik|hn|0|5x|Serra|,,ij,1d,u,1a8,kl,0|t|||https://www.todopisos.es/inmueble/10127444|2026-12-09|4c44s,0,0,,,,|t
+v|60vey|c||3e8|db|6|3|8h5f|4d8|0|1|TJ||0|0|Consum|1f|CEIP Eres Altes|h|x|4|5z|Riba-roja de Túria|,,10,2d,3,lg,21,4|d|||https://www.todopisos.es/inmueble/10118410|2026-12-09|98jk,0,0,,,,|t
+v|612t0|p||2te|2x|4|2|8glf|398|0|1|TJP|N|0|0|Mercadona|n|CEIP l'Almassil|k|1a|15|2d|Mislata|,,1y,y,h,au,7,5|b|||https://www.todopisos.es/inmueble/10127988|2026-12-09|8fpp,0,0,,,,|t
+v|612cu|c||3uc|5d|4|4|8hzf|4fg|0|1|TJ||0|0|Mercadona|aw|Institut d'Educació Secundària Lau|7p|hn|0|7d|Llíria|,,7z,1k,2k,1ex,ax,0|o|||https://www.todopisos.es/inmueble/10127406|2026-12-09|8hlg,0,0,,,,|t
+v|612af|c||3f2|5q|5|3|8ft3|4gk|0|1|TJP||0|0|Consum|71|CEIP Evaristo Calatayud|5o|6z|0|60|Monserrat|,,7c,mp,0,12f,pp,0|l|||https://www.todopisos.es/inmueble/10127319|2026-12-09|96kt,0,0,,,,|t
+v|613c4|p||334|3s|3|2|8h69|2z8|0|1|TJ||0|0|Consum|1v|CEIP José María Oltra|22|2b|6|1v|Alfara del Patriarca|,,1m,h,5,fs,w,0|m|||https://www.todopisos.es/inmueble/10128676|2026-12-09|8g3l,60,0,,,,|t
+v|612gm|p||276|2v|3|2|8gkl|370|0|1|TJ||0|0|Mercadona|6|CEIP Gregori Mayans|b|12|17|26|Mislata|,,1x,y,19,8q,1s,d|9|||https://www.todopisos.es/inmueble/10127542|2026-12-09|8g40,0,0,,,,|t
+v|612fe|p||2xk|2z|3|2|8gh9|31g|0|1|TJ||0|0|Mercadona|d|CEIP Humanista Mariner|f|1b|17|1r|Valencia|,,11,f,n,32,1i,9|d|||https://www.todopisos.es/inmueble/10127498|2026-12-09|8mbk,0,0,,,,|t
+v|612dv|p||276|32|3|2|8h5f|2hg|0|1|TJ|S|0|0|Charter|37|CEIP Tomàs Albert|1m|2s|1|m|Albuixech|,,19,4w,0,1f,68,0|q|||https://www.todopisos.es/inmueble/10127443|2026-12-09|8nwi,0,0,,,,|t
+v|612v9|c||3h0|4c|3|3|8hl9|424|0|1|TJP||0|0|Charter|4x|Institut d'Educació Secundària La |6k|79|0|5m|La Pobla de Vallbona|,,6o,5s,0,157,ax,2|n|||https://www.todopisos.es/inmueble/10128069|2026-12-09|vmvg,25,0,,,,|t
+v|612up|p||1qi|3h|3|2|8hjl|49w|0|1|TJ||0|0|Suma|1e|CEIP Lluís Vives|2s|2g|3|65|La Pobla de Vallbona|,,10,c,c,103,5c,5|l|||https://www.todopisos.es/inmueble/10128049|2026-12-09|9uo0,0,0,,,,|t
+v|612bp|p||2yy|3a|3|2|8gjr|384|0|1|TJ||0|0|Mercadona|l|CEIP El Cid|w|1t|13|2a|Valencia|,,2o,14,i,99,26,b|8|||https://www.todopisos.es/inmueble/10127365|2026-12-09|9zbk,0,0,,,,|t
+v|6136v|c||2s0|ah|8|4|8fkr|4qk|0|1|TJP||0|0|Mercadona|37|CEIP Sant Pere Apòstol|32|5x|0|71|Montroy|,,5c,qr,0,1b1,xo,2|q|||https://www.todopisos.es/inmueble/10128487|2026-12-09|95e7,0,0,,,,|t
+v|611rg|c||3mk|48|4|3|8hkf|4jw|0|1|JP||0|0|Mercadona|1z|Institut d'Educació Secundària de |f|9w|2|6z|Benaguasil|,,27,6i,2,xt,1l,0|n|||https://www.todopisos.es/inmueble/10126636|2026-12-09|5t70,0,0,,,,|t
+v|612uq|p||1e0|30|3|2|8hhx|46k|0|1|TJ||0|0|Mercadona|17|CEIP El Campés|1w|26|3|5t|La Pobla de Vallbona|,,2i,24,2,zz,5o,0|g|||https://www.todopisos.es/inmueble/10128050|2026-12-09|8fpc,0,0,,,,|t
+v|611rr|p||1w2|2y|3|2|8hir|4b0|0|1|TJ||0|0|Suma|15|CEIP Lluís Vives|25|28|3|67|La Pobla de Vallbona|,,1j,1d,f,yu,46,6|o|||https://www.todopisos.es/inmueble/10126647|2026-12-09|9u68,0,0,,,,|t
+v|612e3|c||3ti|5z|4|2|8g4r|3s4|0|1|TJP||0|0|Udaco|3q|Centre d'Educació Especial La Enca|4l|66|4|3r|Torrent|,,70,2n,5,fe,6i,3|i|||https://www.todopisos.es/inmueble/10127451|2026-12-09|jrt4,0,0,,,,|t
+v|613bf|p||2s0|4v|5|2|8gzl|2z8|0|1|J||0|0|Coaliment|4u|CEIP Manuel González Martí|1k|53|1|1o|Tavernes Blanques|,,5b,5k,0,ev,55,4|j|||https://www.todopisos.es/inmueble/10128651|2026-12-09|5mv4,0,0,,,,|t
+v|611rh|c||2fi|6j|3|2|8hh3|48s|0|1|TJ|R|0|0|Mercat Municipal|s|CEIP El Campés|n|h|5|5y|La Pobla de Vallbona|,,1z,t,c,y6,3k,c|i|||https://www.todopisos.es/inmueble/10126637|2026-12-09|9i0w,0,0,,,,|t
+v|612ed|c||2us|46|3|2|8h3r|2p8|0|1|TJ||0|0|Charter|1q|CEIP El Castell|p|59|4|z|Albalat dels Sorells|,,x,1e,f,72,1a,1|p|||https://www.todopisos.es/inmueble/10127461|2026-12-09|8mf4,0,0,,,,|t
+v|612uv|c||2fi|6j|4|2|8hhx|48s|0|1|TJ||0|0|Mercat Municipal|p|CEIP Lluís Vives|18|j|4|5z|La Pobla de Vallbona|,,13,y,d,yy,47,a|i|||https://www.todopisos.es/inmueble/10128055|2026-12-09|1hdvk,0,0,,,,|t
+v|613b7|c||3h0|69|4|3|8gvf|384|0|1|TJ||0|0|masymas|b|CEIP Fernando de los Ríos|15|14|16|2a|Burjassot|,,s,7,s,gv,10,6|d|||https://www.todopisos.es/inmueble/10128643|2026-12-09|8fpc,0,0,,,,|t
+v|60ymg|c||2s0|4n|4|4|8gal|4fg|0|1|TJP||0|0|Supermercado Cafeteria Coaliment|6r|CEIP W.A. Mozart|gv|nm|0|5s|Chiva|,,nn,6p,0,m0,o9,0|r|||https://www.todopisos.es/inmueble/10122568|2026-12-09|263im,0,0,,,,|t
+v|612v6|c||3bg|4f|5|3|8hh3|49w|0|1|TJ||0|0|Mercat Municipal|o|CEIP Lluís Vives|5|v|4|62|La Pobla de Vallbona|,,21,e,c,xo,2w,7|k|||https://www.todopisos.es/inmueble/10128066|2026-12-09|9u68,0,0,,,,|t
+M|60yox|c||3uc|64|4|2|7uvr|yro|0|1|J||0|0|Maskom Supermercados|9|CEIP Ciudad de Jaén|u|3k|3|w|Málaga|,,29,k,e,6d,dt,8|a|||https://www.todopisos.es/inmueble/10122657|2026-12-09|1ekqo,0,0,,,,|t
+M|60zy2|a||3gq|76|3|2|7u0x|104k|0|1|TJP||0|0|ALDI|97|CEIP Indira Gandhi|8x|ar|1|1g|Mijas|,,cc,26,3,eo,1xb,1|v|||https://www.todopisos.es/inmueble/10124282|2026-12-09|8hcu,131,0,,,,|t
+M|60yow|p||3ie|32|4|2|7vd9|yec|0|1|TJP||0|0|Eroski|1d|CEIP Carmen de Burgos|1n|1k|11|y|Málaga|,,1q,v,j,7c,20,6|e|||https://www.todopisos.es/inmueble/10122656|2026-12-09|8j6l,0,0,,,,|t
+M|613hh|c||37a|50|3|2|7u8f|zsc|0|1|TJP||0|0|Aldi|5o|CEIP San Sebastián|6m|5m|0|y|Mijas|,,96,4w,0,8q,1jj,3|n|||https://www.todopisos.es/inmueble/10128869|2026-12-09|8g08,0,0,,,,|t
+M|61065|a||3ti|4q|3|2|7tq3|zsc|0|1|TJP||0|0|Bazar - Supermarket Marina|2a|CP Santa Amalia|6b|9g|0|3|Mijas|,,75,4k,0,a0,1xo,2|x|||https://www.todopisos.es/inmueble/10124573|2026-12-09|8g0u,53,0,,,,|t
+M|610dp|c||3ie|43|4|2|7uf3|yv0|0|1|TJP||0|0|Lidl|y|CEIP El Pinillo|1x|5p|4|7|Torremolinos|,,1z,1q,6,2o,tn,2|j|||https://www.todopisos.es/inmueble/10124845|2026-12-09|uwp9,0,0,,,,|t
+M|60xmt|a||2s0|2s|4|2|7vfr|ulo|0|1|TJP||0|0|El Jamón|k|CEIP Los Llanos|2b|ke|3|6|Torrox|,,68,46,1,36a,tz,4|1k|||https://www.todopisos.es/inmueble/10121285|2026-12-09|8fm3,70,0,,,,|t
+M|60xmk|c||3cu|4g|3|4|7vo3|uh8|0|1|TJP||0|0|Covirán|b|CEIP Los Llanos|9r|fr|1|z|Torrox|,,cr,1w,1,3az,y4,2|1j|||https://www.todopisos.es/inmueble/10121276|2026-12-09|jq4r,0,0,,,,|t
+M|6104j|c||2yy|76|6|3|7w79|ums|0|1|TJ||0|0||11|CEIP Cándido Lara|1r|n7|1|2y|Cómpeta|,,1k,nh,0,3an,138,0|21|||https://www.todopisos.es/inmueble/10124515|2026-12-09|8nwj,0,0,,,,|t
+M|6104u|c||3um|50|4|3|7u0x|zp0|0|1|TJP||0|0|Lidl|w|CEIP Azahar|k|26|11|a|Fuengirola|,,14,1s,7,2q,1mq,4|n|||https://www.todopisos.es/inmueble/10124526|2026-12-09|8pl4,0,0,,,,|t
+M|61281|a||3gq|3f|3|2|7up3|ypg|0|1|TJP||37|rz|Supermercado La Colina|10|CEIP Benyamina|13|3b|3|b|Torremolinos|,,4m,1f,7,20,hk,0|c|||https://www.todopisos.es/inmueble/10127233|2026-12-09|971b,0,0,,,,|t
+M|60yoi|c||3h0|32|4|2|7vfr|ym4|0|1|TJ||0|0|Mercadona|23|CEIP Salvador Allende|19|2g|4|1n|Málaga|,,1r,f,d,az,4u,3|h|||https://www.todopisos.es/inmueble/10122642|2026-12-09|96v5,0,0,,,,|t
+M|6105q|p||3qq|2u|3|2|7tv3|105o|0|1|TJP||0|0|ALDI|6u|CEIP El Olmo|8b|71|0|v|Mijas|,,6n,6d,0,fv,225,0|z|||https://www.todopisos.es/inmueble/10124558|2026-12-09|8o0t,0,0,,,,|t
+M|61289|c||3cu|6c|5|4|7wor|zp0|0|1|TJP||0|0|La Higuera|dd|CEIP Miguel de Cervantes|t3|1l9|0|76|Almogía|,,rw,1cl,0,o2,1rk,0|1s|||https://www.todopisos.es/inmueble/10127241|2026-12-09|ajko,0,0,,,,|t
+M|61071|c||3b6|3h|3|3|7upx|yoc|0|1|J||0|0|Supermercado La Colina|e|CEIP Atenea|18|27|4|b|Torremolinos|,,5v,y,f,n,g9,0|b|||https://www.todopisos.es/inmueble/10124605|2026-12-09|5q0w,0,0,,,,|t
+M|60yp2|p||2p8|4d|3|2|7vj3|y5g|0|1|TJ||0|0|Cash Fresh|15|CEIP Rosa Gálvez|1b|11|16|10|Málaga|,,1o,1k,1z,9b,8n,g|g|||https://www.todopisos.es/inmueble/10122662|2026-12-09|8g0k,0,0,,,,|t
+M|60vwq|p||2rg|2s|3|2|7u03|zp0|0|1|TJ||0|0|El Jamón|o|CEIP El Tejar|c|1o|10|8|Fuengirola|,,1j,1z,9,1u,1ne,5|n|||https://www.todopisos.es/inmueble/10119050|2026-12-09|8r28,0,0,,,,|t
+M|614h0|p||3s4|3t|3|2|7ve3|y6k|0|1|TJ||0|0|Eroski|i|CEIP José Moreno Villa|17|u|26|n|Málaga|,,k,18,6,3u,3g,g|g|||https://www.todopisos.es/inmueble/10130148|2026-12-09|8g1s,0,0,,,,|t
+M|60xmo|c||3a2|5f|3|2|7vpr|vl8|0|1|TJ||0|0|Dia|1e|CP Juan Herrera Alcausa|1x|30|5|v|Vélez-Málaga|,,9,1h,8,2c2,7j,1|1a|||https://www.todopisos.es/inmueble/10121280|2026-12-09|1he9w,0,0,,,,|t
+M|613os|p||35c|3c|3|2|7vfr|wus|0|1|TJP||0|0|Supermercado Leo|3i|CP Nuestra Señora de Candelaria|30|7m|0|p|Rincón de la Victoria|,,8x,4p,0,165,14w,0|10|||https://www.todopisos.es/inmueble/10129132|2026-12-09|8g3v,0,0,,,,|t
+M|60yof|c||3uw|4g|4|2|7vgl|yjw|0|1|TJ||0|0|Coviran|1b|CEIP Salvador Allende|10|1v|7|1k|Málaga|,,x,1d,d,bq,64,6|h|||https://www.todopisos.es/inmueble/10122639|2026-12-09|1ji0x,0,0,,,,|t
+M|613id|p||3oi|4m|3|2|7u99|z50|0|1|TJP||0|0|Mercadona|1a|CEIP La Paloma|6x|8w|1|0|Benalmádena|,,48,4j,0,3b,13z,5|q|||https://www.todopisos.es/inmueble/10128901|2026-12-09|8kvs,0,0,,,,|t
+M|60zlz|a||3a2|2z|3|2|7u53|zq4|0|1|TJP||0|0|Aldi|27|CEIP Valdelecrín|3b|47|1|m|Mijas|,,4y,2l,2,53,1kb,6|k|||https://www.todopisos.es/inmueble/10123847|2026-12-09|2qnj3,66,0,,,,|t
+M|60zln|p||32u|35|3|2|7u7l|zkk|0|1|TJP||0|0|Maxi Market|3e|CEIP Valdelecrín|3k|9c|0|f|Fuengirola|,,7u,3j,1,32,1er,4|p|||https://www.todopisos.es/inmueble/10123835|2026-12-09|8frg,0,0,,,,|t
+M|60yor|c||302|3n|3|2|7vgl|yl0|0|1|TJ||0|0|Coviran|z|CEIP Salvador Allende|6|1f|5|1m|Málaga|,,f,i,d,bs,5y,7|i|||https://www.todopisos.es/inmueble/10122651|2026-12-09|8g3l,0,0,,,,|t
+a|610ly|c||2l2|6h|3|2|8863|4pg|0|1|JP|R|0|0|Dicost|gw|CEIP Verdegás|97|km|0|30|Alicante|,,hv,ji,0,js,mp,2|n|||https://www.todopisos.es/inmueble/10125142|2026-12-09|i3rc,0,0,,,,|t
+a|6134o|c||3l6|3k|4|2|87c3|564|0|1|TJP||0|0|Mercadona|p|CEIP Princesa de Asturias|19|4j|2|3a|Elche|,,2w,z,5,3n,1cp,d|g|||https://www.todopisos.es/inmueble/10128408|2026-12-09|8g4d,70,0,,,,|t
+a|610w0|p||3ti|6l|5|2|87yl|3no|0|1|J||0|0|Lidl|t|Centre de Formació de Persones Adu|e|28|17|8|Alicante|,,s,19,g,1f,16,l|j|||https://www.todopisos.es/inmueble/10125504|2026-12-09|71j4,0,0,,,,|t
+a|6135g|p||2bc|3r|4|2|883l|3uc|0|1|TJP||0|0|Cash Quality|21|CP Emilio Valera|14|x|9|11|Alicante|,,t,1x,k,7y,e,e|h|||https://www.todopisos.es/inmueble/10128436|2026-12-09|8g2k,0,0,,,,|t
+a|61363|c||3ji|5b|4|2|87cx|58c|0|1|TJP||0|0|Hiperber|9|CEIP Clara Campoamor|15|4i|3|3g|Elche|,,1y,1f,5,5g,1e1,7|f|||https://www.todopisos.es/inmueble/10128459|2026-12-09|1iz8d,0,0,,,,|t
+a|613yg|p||24e|41|3|2|87zf|3s4|0|1|TJ||0|0|Supermercado Mingot|8|CEIP Gastón Castelló|1e|25|27|j|Alicante|,,18,z,h,3q,24,d|j|||https://www.todopisos.es/inmueble/10129480|2026-12-09|8g3k,0,0,,,,|t
+a|61367|c||2yy|74|4|3|878r|5g4|0|1|TJ||0|0|Hiperber|g|CEIP Virgen de l'Assumpció|m|2y|17|3j|Elche|,,1g,1m,j,1q,1m6,g|j|||https://www.todopisos.es/inmueble/10128463|2026-12-09|2qc1s,0,0,,,,|t
+a|6135j|p||1uo|36|3|2|87af|5ic|0|1|TJ||0|0|Mercadona|u|CEIP León Felipe|r|26|13|3t|Elche|,,s,3v,5,1w,1n6,f|i|||https://www.todopisos.es/inmueble/10128439|2026-12-09|9uo0,0,0,,,,|t
+a|610ks|c||37u|dw|7|4|86xx|4l0|0|1|JP|RS|0|0|Dicost|2l|CEIP la Vallverda|2n|bg|1|13|Valverde|,,c7,3s,0,kb,196,0|i|||https://www.todopisos.es/inmueble/10125100|2026-12-09|sg7s,0,0,,,,|t
+a|611kz|p||2e9|2z|3|2|88of|3bg|0|1|TJP||0|0|Leo's Shop|2n|CP El Vincle|8m|em|0|19|Mutxamel|,,9p,9a,0,tc,ar,0|v|||https://www.todopisos.es/inmueble/10126403|2026-12-09|8g48,0,0,,,,|t
+a|61353|a||37a|ci|5|4|87c3|5g4|0|1|TJ||0|0|Dia Market|6|CEIP Casablanca|q|23|17|3t|Elche|,,1f,26,g,20,1kn,e|i|||https://www.todopisos.es/inmueble/10128423|2026-12-09|95dv,136,0,,,,|t
+a|6131h|p||2wg|39|3|2|87uf|3s4|0|1|TJ||0|0|Wen Zhou Shang Chang|7|CEIP Benalúa|26|3s|7|e|Alicante|,,15,q,c,1f,1e,l|g|||https://www.todopisos.es/inmueble/10128293|2026-12-09|8p34,0,0,,,,|t
