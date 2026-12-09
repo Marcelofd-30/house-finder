@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-09 09:30 (Madrid), by Claude on the Pi ("Start with B" changes done)
+**Last updated:** 2026-12-09 11:45 (Madrid), by Claude on the Pi (Todopisos fix + sites sentence in the email)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`). The MSI, the PC and the phone are not needed.
@@ -11,6 +11,7 @@
   - **Email** 08:42–22:42 every 2 h: `pi/cron.sh mail` (clone `~/hf-runner/mail/house-finder`, own lock) → `pi/run-task.sh mail` → `claude -p` + Gmail. One email a day. **Madrid only** (`mail_config` cities).
   - **Wi-Fi dashboard**: http://kitchen.local:8090 (`pi/server.js`, votes in `~/hf-runner/votes.json`).
 - Criteria change (9 Dec): price limit **600.000 €** (searches up to 600k, tolerance 620k). Above 500k the score drops up to 15 points (full penalty at 600k).
+- 9 Dec 11:45: Todopisos is checked from node with curl, one ad at a time (no browser; node fetch is blocked by Cloudflare). 410 = withdrawn. Its price changes now reach older rows (`merge_metrics.js`). The email starts with one sentence: which sites went well, which had problems.
 - Check lists put Madrid first (`build_uni.js`, `state/check_madrid.json`).
 - Cloud tasks and the claude.ai publish task are disabled.
 
@@ -24,7 +25,7 @@
 - `claude -p` has Gmail but not the claude.ai artifacts tools.
 
 ## Open problems
-- Todopisos: many failures in small tests and 16–17 "price changes" every day: check.
+- Old `dups.txt` matches some Fotocasa homes to the wrong Todopisos ad (e.g. 9946355: Parla 160 m² vs El Molar 219 m²); those keep showing as a price change. Low priority.
 - Overpass metrics fail for one city now and then.
 - No alert if the email job itself fails. Email still depends on Claude (option: Gmail app password, created by Marcelo).
 - Dashboard only at home (option: Tailscale).
