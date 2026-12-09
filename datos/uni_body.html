@@ -122,6 +122,52 @@ details.det>summary::before{content:"▸ "}details.det[open]>summary::before{con
 details.det[open]>.dbody{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .fitwhy{font-size:13px;background:var(--accent-soft);border-radius:8px;padding:8px 10px;line-height:1.45}
 .fitwhy b{font-family:var(--f-mono)}
+/* C (9 Dec): steps, notes, compare · D: filter bar + panel, map list */
+.mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px}
+.mine>span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mine button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.mine button b{font-family:var(--f-mono);margin-left:4px}.mine button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.mine .cmpgo{margin-left:auto;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps{display:flex;flex-wrap:wrap;gap:5px}
+.steps button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px}
+.steps button[aria-pressed="true"]{background:#0f6e7a;border-color:#0f6e7a;color:#fff}.steps button.x[aria-pressed="true"]{background:#9b2c2c;border-color:#9b2c2c}
+.ph .pb .sp{background:#7c3aed;color:#fff}
+details.notes>summary{cursor:pointer;font-size:13px;color:var(--ink);list-style:none}details.notes>summary::-webkit-details-marker{display:none}
+details.notes>summary i{color:var(--muted)}
+.nl{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.nl li{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;line-height:1.4}
+.nl li small{color:var(--muted);display:block;font-size:11.5px}.nl li button{float:right;border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px}
+.nadd{display:flex;flex-direction:column;gap:6px}.nadd textarea{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface);color:var(--ink);min-height:54px;resize:vertical}
+.nadd div{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.nadd button{font:inherit;font-size:13px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);border-radius:8px;padding:5px 12px;cursor:pointer}
+.cmpb{font:inherit;font-size:13px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:36px}
+.cmpb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:14px;max-width:calc(100% - 20px)}
+.tray button{font:inherit;font-size:13.5px;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}.tray .go{background:var(--accent);color:#fff;font-weight:600}.tray .cl{background:transparent;color:var(--bg);text-decoration:underline}
+.ovl{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto}
+.ovl .box{background:var(--surface);border-radius:14px;max-width:1100px;width:100%;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.ovl .box h2{margin:0 0 4px;font-size:20px}.ovl .box p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.ovl .x{float:right;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.ctab{overflow-x:auto}.ctab table{border-collapse:collapse;width:100%;font-size:13.5px}
+.ctab th,.ctab td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:150px}
+.ctab th{position:sticky;left:0;background:var(--surface);color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;min-width:110px;z-index:1}
+.ctab td.best{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.ctab img{width:100%;max-width:220px;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block}
+.ctab .rm{font:inherit;font-size:12px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
+.bar{gap:8px 14px}
+.bar .fbtn{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:34px}
+.bar .fbtn[aria-expanded="true"]{background:var(--accent);color:var(--bg)}
+.fpanel{flex-basis:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:12px;max-height:65vh;overflow:auto}
+.fpanel[hidden]{display:none}
+.fpanel .grp{gap:6px 8px}
+.fpanel .done{align-self:flex-start;font:inherit;font-size:14px;font-weight:600;border:0;background:var(--accent);color:var(--bg);border-radius:999px;padding:8px 18px;cursor:pointer}
+.mlist{display:flex;flex-direction:column;gap:6px;max-height:min(72vh,640px);overflow:auto}
+.mrow{display:grid;grid-template-columns:72px 1fr auto;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.mrow:hover{border-color:var(--accent)}.mrow img,.mrow .ni{width:72px;height:48px;object-fit:cover;border-radius:6px;background:var(--line);display:block}
+.mrow b{font-family:var(--f-mono);font-size:14px}.mrow small{display:block;color:var(--muted);font-size:12px}
+.mrow .e{font-family:var(--f-display);font-weight:700;font-size:18px;padding:0 4px}.mrow .e.hi{color:#17694a}.mrow .e.mid{color:#0f6e7a}.mrow .e.lo{color:#9b2c2c}
+.mback{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;align-self:flex-start}
+@media (max-width:640px){.bar{position:sticky;gap:6px 8px;padding-block:8px}.bar>.grp>span{display:none}.bar #g-tipo{flex-wrap:nowrap;overflow-x:auto;max-width:100%;order:5;flex-basis:100%}.bar #sort{max-width:150px}.bar .count{width:auto;margin-left:auto;font-size:12px}.bar .fbtn{padding:5px 12px}.fpanel{order:9}}
 @media (max-width:480px){.prow .tt{margin-left:0;flex-basis:100%}}
 @media (max-width:640px){.cities{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.cbtn{min-width:128px;flex:none;scroll-snap-align:start}}
 .htab{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.htab th,.htab td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);white-space:nowrap}</style>
@@ -135,6 +181,8 @@ details.det[open]>.dbody{display:flex;flex-direction:column;gap:10px;margin-top:
   <section aria-label="Ciudad">
     <div class="cities" id="cities"></div>
   </section>
+
+  <section class="mine" id="mine" aria-label="Vuestra lista"></section>
 
   <details class="about" id="about"><summary id="about-s">Cómo funciona y claves de la zona</summary>
     <p class="lede" id="lede"></p>
@@ -158,22 +206,22 @@ details.det[open]>.dbody{display:flex;flex-direction:column;gap:10px;margin-top:
       <button class="f" data-v="atico" aria-pressed="false">Áticos y dúplex</button>
       <button class="f" data-v="piso" aria-pressed="false">Pisos</button>
     </div>
+    <div class="grp"><span>Orden</span>
+      <select id="sort" aria-label="Ordenar"></select>
+    </div>
+    <button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fpanel">Filtros <b id="mf-n"></b></button>
+    <div class="count" id="count"></div>
+    <div class="fpanel" id="fpanel" hidden>
     <div class="grp"><span>Zona</span>
       <select id="reg" aria-label="Zona"></select>
       <select id="mun" aria-label="Municipio"></select>
     </div>
-    <div class="grp"><span>Orden</span>
-      <select id="sort" aria-label="Ordenar"></select>
+    <div class="grp"><span>Precio</span>
+      <select id="min" aria-label="Precio mínimo"><option value="0">Desde 0</option><option value="200000">Desde 200.000 €</option><option value="250000">Desde 250.000 €</option><option value="300000">Desde 300.000 €</option><option value="350000">Desde 350.000 €</option><option value="400000">Desde 400.000 €</option></select>
+      <select id="max" aria-label="Precio máximo"><option value="0">Cualquier precio</option><option value="300000">Hasta 300.000 €</option><option value="350000">Hasta 350.000 €</option><option value="400000">Hasta 400.000 €</option><option value="450000">Hasta 450.000 €</option><option value="500000">Hasta 500.000 €</option></select>
     </div>
     <div class="grp"><span>Publicadas</span>
       <select id="days" aria-label="Publicadas en"><option value="0">Cualquier fecha</option><option value="1">Hoy</option><option value="3">Últimos 3 días</option><option value="7">Última semana</option><option value="14">Últimas 2 semanas</option><option value="30">Último mes</option></select>
-    </div>
-    <div class="grp" id="g-views"><span>Vistas</span>
-      <select id="views" aria-label="Vistas guardadas"></select>
-      <button class="f" id="v-save" type="button">Guardar vista</button>
-      <button class="f" id="v-del" type="button" hidden>Borrar</button>
-      <span id="v-form" hidden style="display:inline-flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;margin:0"><input id="v-name" type="text" placeholder="Nombre de la vista" maxlength="40" style="font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:170px"><button class="f" id="v-ok" type="button">Guardar</button><button class="f" id="v-cancel" type="button">Cancelar</button></span>
-      <button class="f" id="f-clear" type="button">Quitar filtros</button>
     </div>
     <div class="grp" id="g-chk">
       <button class="f" id="only-4" aria-pressed="false">4+ dormitorios</button>
@@ -185,11 +233,7 @@ details.det[open]>.dbody{display:flex;flex-direction:column;gap:10px;margin-top:
       <button class="f" id="hide-dis" aria-pressed="false">Ocultar 👎</button>
       <button class="f" id="only-req" aria-pressed="true">Solo las que cumplen todo</button>
     </div>
-    <div class="grp"><span>Precio</span>
-      <select id="min" aria-label="Precio mínimo"><option value="0">Desde 0</option><option value="200000">Desde 200.000 €</option><option value="250000">Desde 250.000 €</option><option value="300000">Desde 300.000 €</option><option value="350000">Desde 350.000 €</option><option value="400000">Desde 400.000 €</option></select>
-      <select id="max" aria-label="Precio máximo"><option value="0">Cualquier precio</option><option value="300000">Hasta 300.000 €</option><option value="350000">Hasta 350.000 €</option><option value="400000">Hasta 400.000 €</option><option value="450000">Hasta 450.000 €</option><option value="500000">Hasta 500.000 €</option></select>
-    </div>
-    <details class="moref" id="moref"><summary>Más filtros <b id="mf-n"></b></summary>
+    <div class="moref" id="moref">
       <div class="mfgrid">
         <label>Dormitorios<select data-k="bedMin"><option value="0">Cualquiera</option><option value="3">3 o más</option><option value="4">4 o más</option><option value="5">5 o más</option></select></label>
         <label>Baños<select data-k="bathMin"><option value="0">Cualquiera</option><option value="2">2 o más</option><option value="3">3 o más</option></select></label>
@@ -210,16 +254,24 @@ details.det[open]>.dbody{display:flex;flex-direction:column;gap:10px;margin-top:
         <button class="f" data-t="noRef" aria-pressed="false">Sin «para reformar»</button>
         <button class="f" data-t="noRus" aria-pressed="false">Sin suelo rústico</button>
       </div>
-    </details>
-    <div class="count" id="count"></div>
-    <div class="vstat" id="vstat"></div>
+    </div>
+    <div class="grp" id="g-views"><span>Vistas</span>
+      <select id="views" aria-label="Vistas guardadas"></select>
+      <button class="f" id="v-save" type="button">Guardar vista</button>
+      <button class="f" id="v-del" type="button" hidden>Borrar</button>
+      <span id="v-form" hidden style="display:inline-flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;margin:0"><input id="v-name" type="text" placeholder="Nombre de la vista" maxlength="40" style="font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:170px"><button class="f" id="v-ok" type="button">Guardar</button><button class="f" id="v-cancel" type="button">Cancelar</button></span>
+      <button class="f" id="f-clear" type="button">Quitar filtros</button>
+    </div>
+    <button class="done" id="fdone" type="button">Ver resultados</button>
+    </div>
   </nav>
+  <div class="vstat" id="vstat"></div>
 
   <section class="mapwrap" id="mapview" hidden>
     <div class="mapbox">
       <div id="lmap" role="region" aria-label="Mapa de las viviendas"></div>
       <div class="legend">
-        <span><i style="background:#c2410c"></i>Casa</span><span><i style="background:#7c3aed"></i>Ático / dúplex</span><span><i style="background:#0f6e7a"></i>Piso</span><span><i class="cur" style="background:var(--muted)"></i>Top 12 de su ciudad por puntuación</span>
+        <span><i style="background:#17694a"></i>Encaje 70 o más</span><span><i style="background:#0f6e7a"></i>Encaje 45–69</span><span><i style="background:#b0b8c0"></i>Menos de 45</span><span><i style="background:#fff;box-shadow:0 0 0 2px #f2b705"></i>👍 Me gusta</span><span>Puntos grandes: casas y Top 12</span>
         <span><i class="l" style="background:var(--road)"></i>Autovía</span><span><i class="l" style="background:var(--water)"></i>Río y costa</span>
       </div>
       <p class="mapnote" id="mapnote"></p>
@@ -355,8 +407,8 @@ function drawVstat(){const el=document.getElementById("vstat");if(!el)return;con
          for(const v of loc){try{await db.collection("votes").doc(vid(v.k)).set(v);nv[v.k]=v}catch(e){break}}
          if(OLDFAV.length){try{localStorage.removeItem("uni_favs")}catch(e){}OLDFAV=[]}}}
      VOTES=nv;saveLocal();prefRun();render()},e=>{clearTimeout(to);vnote("Los votos guardados no se pueden leer ahora")})}catch(e){clearTimeout(to)}})();
-const st={city:"Madrid",tipo:"all",reg:"all",mun:"all",sort:"pref",hd:false,fav:false,gar:false,kids:false,four:false,beach:false,air:false,req:true,max:0,view:"list",lim:48,days:0,min:0,bedMin:0,bathMin:0,m2Min:0,eurMax:0,airMax:0,offMax:0,psMin:0,portal:"",jar:false,pool:false,ter:false,drop:false,nov:false,noNew:false,noRef:false,noRus:false};
-const FKEYS=["city","tipo","reg","mun","sort","hd","fav","gar","kids","four","beach","air","req","max","view","days","min","bedMin","bathMin","m2Min","eurMax","airMax","offMax","psMin","portal","jar","pool","ter","drop","nov","noNew","noRef","noRus"];
+const st={step:"",city:"Madrid",tipo:"all",reg:"all",mun:"all",sort:"pref",hd:false,fav:false,gar:false,kids:false,four:false,beach:false,air:false,req:true,max:0,view:"list",lim:48,days:0,min:0,bedMin:0,bathMin:0,m2Min:0,eurMax:0,airMax:0,offMax:0,psMin:0,portal:"",jar:false,pool:false,ter:false,drop:false,nov:false,noNew:false,noRef:false,noRus:false};
+const FKEYS=["step","city","tipo","reg","mun","sort","hd","fav","gar","kids","four","beach","air","req","max","view","days","min","bedMin","bathMin","m2Min","eurMax","airMax","offMax","psMin","portal","jar","pool","ter","drop","nov","noNew","noRef","noRus"];
 const DEF=Object.fromEntries(FKEYS.map(k=>[k,st[k]]));
 const ago=n=>new Date(Date.parse(D.today||new Date().toISOString().slice(0,10))-(n-1)*864e5).toISOString().slice(0,10);
 try{const c=localStorage.getItem("uni_city");if(c&&(c==="all"||CITY[c]))st.city=c}catch(e){}
@@ -418,6 +470,7 @@ function extra(d){const xs=(d.x||[]).join(" "),w=d.w||"";
   if(st.drop&&!(d.pd&&d.pd>d.p))return false;if(st.nov&&d.vote)return false;
   if(st.noNew&&/Obra nueva/.test(w))return false;if(st.noRef&&/reformar/i.test(w))return false;if(st.noRus&&/rústico/i.test(w))return false;return true}
 function filtered(){
+  if(st.step){const m=d=>st.step==="like"?d.vote>0:d.stp===st.step;const f=(a,b)=>(b.ps??0)-(a.ps??0);return A.filter(m).sort(f)}
   const r=pool().filter(d=>(st.tipo==="all"||d.t===st.tipo)&&(st.reg==="all"||d.reg===st.reg)&&(st.mun==="all"||d.mun===st.mun)&&(!st.fav||d.vote>0)&&(!st.hd||d.vote>=0)&&(!st.gar||d.g==="sí")&&(!st.kids||d.kid<=500)&&(!st.four||d.h>=4)&&(!st.beach||d.beach<=3)&&(!st.air||(d.airAvg&&d.airAvg<=30))&&(!st.max||d.p<=st.max)&&(!st.req||d.ok)&&extra(d));
   const S={rec:(a,b)=>(a.ok?0:1)-(b.ok?0:1)||b.sc-a.sc,price:(a,b)=>a.p-b.p,tot:(a,b)=>a.tot-b.tot,eurm2:(a,b)=>a.p/a.a-b.p/b.a,m2:(a,b)=>b.a-a.a,taste:(a,b)=>(b.tz?b.tz.idx:-1)-(a.tz?a.tz.idx:-1),kids:(a,b)=>a.kid-b.kid,beach:(a,b)=>(a.beach??99)-(b.beach??99),ctr:(a,b)=>a.ctr-b.ctr,km:(a,b)=>a.km-b.km,air:(a,b)=>(a.airAvg??999)-(b.airAvg??999),
     ps:(a,b)=>(b.ps??-1)-(a.ps??-1)||b.sc-a.sc,priceD:(a,b)=>b.p-a.p,eurm2D:(a,b)=>b.p/b.a-a.p/a.a,m2A:(a,b)=>a.a-b.a,
@@ -442,7 +495,7 @@ function cardHTML(d){const f=d.vote>0;const C=CITY[d.c];
   const fo=d.fo||[],np=fo.length-1;
   const ph=np>0?`<img src="${fotoUrl(fo[0],fo[1])}" alt="Foto de la vivienda en ${d.mun}" loading="lazy" referrerpolicy="no-referrer" data-i="${d.i}" data-p="0" onerror="this.style.visibility='hidden'">${np>1?`<button class="pv pr" data-i="${d.i}" data-d="-1" aria-label="Foto anterior">‹</button><button class="pv nx" data-i="${d.i}" data-d="1" aria-label="Foto siguiente">›</button><span class="pn">1/${np}</span>`:""}`
    :`<div class="noph"><b>${TL[d.t]}</b><span>Sin fotos todavía: se añaden cada día.<br>Mira las fotos en el anuncio.</span></div>`;
-  const pb=[d.vote>0?'<span class="lk">👍 Te gusta</span>':d.vote<0?'<span class="dl">👎 Descartada</span>':"",d.nu?'<span class="nu">Nueva</span>':"",d.pd&&d.pd>d.p?`<span class="dn">Ha bajado ${keur(d.pd-d.p)}</span>`:""].join("");
+  const pb=[d.stp?`<span class="sp">${STL[d.stp]}</span>`:"",d.vote>0&&!d.stp?'<span class="lk">👍 Te gusta</span>':d.vote<0?'<span class="dl">👎 Descartada</span>':"",d.nu?'<span class="nu">Nueva</span>':"",d.pd&&d.pd>d.p?`<span class="dn">Ha bajado ${keur(d.pd-d.p)}</span>`:""].join("");
   const fc=d.ps>=70?"hi":d.ps<45?"lo":"mid";
   // key facts at a glance
   const k=[];const cls=(v,g,b)=>v==null?"":v<=g?"g":v>=b?"f":"";
@@ -471,6 +524,7 @@ function cardHTML(d){const f=d.vote>0;const C=CITY[d.c];
    <div class="keys">${k.join("")}</div>
    ${mk.length?`<div class="mkt">${mk.join("")}</div>`:""}
    <div class="xt">${d.x.map(x=>`<span class="tag">${x}</span>`).join("")}${warn}</div>
+   ${cardC(d)}
    <details class="det" data-i="${d.i}"><summary>Ver detalles: encaje, trayectos, servicios y costes</summary><div class="dbody">
    <div class="fitwhy"><b>${d.ps??"—"}/100 de encaje</b>${d.pwhy?" · "+d.pwhy:""}<br>Sale de: puntuación por criterios <b>${Math.round(d.sc)}</b>/100 (${d.ok?"#"+d.rk+" en "+d.c:"fuera del ranking"})${d.tz?` · parecido a vuestros favoritos <b>${d.tz.idx}</b>/100`:""}${P.likes+P.dislikes?` · tus ${P.likes+P.dislikes} votos (pesan un ${P.weight} %)`:""}.${d.vn?`<br><i>Mis notas de las fotos (${d.vv}/5):</i> ${d.vn}`:""}</div>
    <details class="sco"><summary><span>Puntuación por criterios: ${Math.round(d.sc)}/100</span><b>ver cada criterio</b></summary>${CRIT.map((c,i)=>{const v=d.sub[i];if(v==null)return"";const w=WT[c.k];return `<div class="crow${w?"":" off"}"><div class="cn">${c.n} <span class="run">· ${LV[w]}</span><small>${c.v(d)}</small></div><div class="sbar"><i style="width:${Math.round(v)}%"></i></div><div class="sv">${Math.round(v)}</div></div>`}).join("")}</details>
@@ -492,7 +546,7 @@ function cardHTML(d){const f=d.vote>0;const C=CITY[d.c];
    ${d.note?`<p class="note">${d.note}</p>`:""}
    <div class="links">${d.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join("")}<a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${d.lat},${d.lng}" target="_blank" rel="noopener">Street View ↗</a></div>
    </div></details>
-   <div class="acts"><a class="lnk" href="${d.s[0][1]}" target="_blank" rel="noopener">Ver anuncio en ${String(d.s[0][0]).replace(/ \(\d+\)$/,"")} ↗</a>${canVote?`<div class="vote"><button class="vb up" data-i="${d.i}" data-v="1" aria-pressed="${d.vote>0}" title="Me gusta">👍</button><button class="vb dn" data-i="${d.i}" data-v="-1" aria-pressed="${d.vote<0}" title="No me gusta">👎</button></div>`:""}</div>
+   <div class="acts"><a class="lnk" href="${d.s[0][1]}" target="_blank" rel="noopener">Ver anuncio en ${String(d.s[0][0]).replace(/ \(\d+\)$/,"")} ↗</a><button class="cmpb" data-i="${d.i}" aria-pressed="${CMP.includes(d.hk)}" title="Añadir a la comparación">⇄ Comparar</button>${canVote?`<div class="vote"><button class="vb up" data-i="${d.i}" data-v="1" aria-pressed="${d.vote>0}" title="Me gusta">👍</button><button class="vb dn" data-i="${d.i}" data-v="-1" aria-pressed="${d.vote<0}" title="No me gusta">👎</button></div>`:""}</div>
    </div>
   </article>`}
 /* ---- map ---- */
@@ -515,7 +569,7 @@ function initMap(){
     (b.pl||[]).forEach(([n,r,x,y])=>L.marker([y,x],{pane:"labs",interactive:false,keyboard:false,icon:L.divIcon({className:"pl r"+r,html:n,iconSize:null})}).addTo(map));
   });
   CN.forEach(c=>CITY[c].refs.forEach(([n,la,lo])=>L.marker([la,lo],{pane:"labs",interactive:false,keyboard:false,icon:L.divIcon({className:"ref-ic",html:n,iconSize:null})}).addTo(map)));
-  tiles=L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark()?"dark_all":"rastertiles/voyager"}/{z}/{x}/{y}{r}.png`,{subdomains:"abcd",maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'});
+  tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}); // CARTO tiles now need an API key (Dec 2026)
   tiles.on("tileload",()=>{if(!tileOK){tileOK=true;document.getElementById("lmap").classList.add("tiles-on");note()}});
   tiles.on("tileerror",()=>{tileErr++;if(!tileOK&&tileErr>=4){map.removeLayer(tiles);note()}});
   tiles.addTo(map);
@@ -532,15 +586,74 @@ function drawMap(r,refit){if(!map)initMap();setTimeout(()=>map.invalidateSize(),
   if(refit||lastCity!==st.city){fitCity();lastCity=st.city;zcls()}
   dotLayer.clearLayers();
   [...r].sort((a,b)=>(b.vote<0)-(a.vote<0)||TOP.has(a)-TOP.has(b)||a.vote-b.vote).forEach(d=>{const t=TOP.has(d);const f=d.vote>0;const x=d.vote<0;
-    const m=L.circleMarker([d.lat,d.lng],{radius:(t?7:5)*(f?1.3:1),color:d===sel?getComputedStyle(document.documentElement).getPropertyValue("--ink"):f?"#17694a":t?"#18222d":"#ffffff",weight:d===sel?3:f?3:t?2:1,fillColor:COL[d.t],fillOpacity:x?.25:.95,opacity:x?.4:1});
+    const ec=d.ps>=70?"#17694a":d.ps>=45?"#0f6e7a":"#b0b8c0";
+    const m=L.circleMarker([d.lat,d.lng],{radius:(t?7:5)*(f?1.3:1)*(d.t==="casa"?1.15:1),color:d===sel?getComputedStyle(document.documentElement).getPropertyValue("--ink"):f?"#f2b705":"#ffffff",weight:d===sel?3:f?3:1,fillColor:ec,fillOpacity:x?.25:.95,opacity:x?.4:1});
     m.bindTooltip(`${d.vote>0?"👍 ":d.vote<0?"👎 ":""}${d.mun} · ${d.n} · ${eur(d.p)}${" · encaje "+d.ps}`,{direction:"top",offset:[0,-4]});
     m.on("click",()=>{sel=d;render()});m.addTo(dotLayer)});
   const side=document.getElementById("side");
-  side.innerHTML=sel&&r.includes(sel)?cardHTML(sel):'<p class="hint">Toca un punto para ver la vivienda. Usa la rueda o los dedos para hacer zoom. Los puntos con borde oscuro son el Top 12 de cada ciudad.</p>'}
+  if(sel&&r.includes(sel)){side.innerHTML='<button class="mback" data-back="1">← Volver a la lista</button>'+cardHTML(sel);return}
+  const fc=d=>d.ps>=70?"hi":d.ps>=45?"mid":"lo";
+  side.innerHTML=`<p class="mapnote">${r.length} viviendas en el mapa${r.length>80?" · aquí las 80 primeras del orden elegido":""}. Toca una fila o un punto.</p><div class="mlist">${r.slice(0,80).map(d=>`<button class="mrow" data-sel="${d.i}">${d.fo&&d.fo.length>1?`<img src="${fotoUrl(d.fo[0],d.fo[1])}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span class="ni"></span>'}<span><b>${eur(d.p)}</b><small>${TL[d.t]} · ${d.a} m² · ${d.h} dorm. · ${d.mun}</small></span><span class="e ${fc(d)}">${d.ps}</span></button>`).join("")}</div>`}
+/* ---- C: steps and notes shared on the Pi (/api/plan; localStorage when opened elsewhere), compare ---- */
+const STEPS=[["visitar","📅 Visitar"],["visitada","🏠 Visitada"],["oferta","✍️ Oferta"],["descartada","✕ Descartada tras visita"]];const STL=Object.fromEntries(STEPS);
+let PLAN={},planApi=false,planLast="";const NOPEN=new Set();
+function applyPlan(){A.forEach(d=>{const p=PLAN[d.hk];d.stp=p&&p.st||"";d.notes=p&&p.notes||[]})}
+async function planPull(force){try{const r=await fetch("/api/plan",{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text();planApi=true;if(!force&&t===planLast)return;planLast=t;PLAN=JSON.parse(t)}
+  catch(e){if(planApi)return;try{PLAN=JSON.parse(localStorage.getItem("uni_plan")||"{}")}catch(x){PLAN={}}}
+  applyPlan();const a=document.activeElement;if(!(a&&a.tagName==="TEXTAREA"))render()}
+async function planSave(d,doc){const k=d.hk;if(doc.st||doc.notes.length)PLAN[k]={...doc,at:new Date().toISOString()};else delete PLAN[k];applyPlan();render();
+  try{localStorage.setItem("uni_plan",JSON.stringify(PLAN))}catch(e){}
+  if(planApi){try{const r=await fetch("/api/plan/"+encodeURIComponent(k),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(PLAN[k]||{})});if(!r.ok)throw 0;planLast=""}catch(e){vnote("No se pudo guardar en la Pi. Inténtalo de nuevo.")}}}
+const WHO=()=>{try{return localStorage.getItem("uni_who")||"Marcelo"}catch(e){return "Marcelo"}};
+let CMP=[];try{CMP=JSON.parse(localStorage.getItem("uni_cmp")||"[]")}catch(e){}
+const saveCmp=()=>{try{localStorage.setItem("uni_cmp",JSON.stringify(CMP))}catch(e){}};
+function toggleCmp(d){const i=CMP.indexOf(d.hk);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4){vnote("Puedes comparar hasta 4: quita una antes.");return}CMP.push(d.hk)}saveCmp();render()}
+function drawTray(){let t=document.getElementById("tray");const n=CMP.filter(k=>A.some(d=>d.hk===k)).length;
+  if(!n){if(t)t.remove();return}if(!t){t=document.createElement("div");t.id="tray";t.className="tray";document.body.appendChild(t)}
+  t.innerHTML=`<span>⇄ ${n} para comparar${n<2?" (elige al menos 2)":""}</span>${n>=2?'<button class="go" data-a="go">Comparar</button>':""}<button class="cl" data-a="clear">Vaciar</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("#tray button");if(!b)return;if(b.dataset.a==="clear"){CMP=[];saveCmp();render()}else openCmp()});
+function openCmp(){const ds=CMP.map(k=>A.find(d=>d.hk===k)).filter(Boolean);if(ds.length<2)return;
+  const R=[["Foto",d=>d.fo&&d.fo.length>1?`<img src="${fotoUrl(d.fo[0],d.fo[1])}" alt="" referrerpolicy="no-referrer">`:"—"],
+   ["Vivienda",d=>`<b>${d.n}</b><br>${d.mun}${d.z&&d.z!==d.mun?" · "+d.z:""}`],
+   ["Precio",d=>eur(d.p),d=>d.p,"min"],["Total con gastos",d=>eur(d.tot),d=>d.tot,"min"],["Encaje",d=>d.ps+"/100",d=>d.ps,"max"],
+   ["Superficie",d=>d.a+" m²",d=>d.a,"max"],["Dormitorios",d=>d.h,d=>d.h,"max"],["Baños",d=>d.b,d=>d.b,"max"],["€/m²",d=>Math.round(d.p/d.a).toLocaleString("es-ES"),d=>d.p/d.a,"min"],
+   ["Frente a la zona",d=>d.area?(d.area.pct>0?"+":"")+d.area.pct+" %":"—",d=>d.area?d.area.pct:null,"min"],
+   ["En venta",d=>d.dom==null?"—":(d.domPlus?"más de ":"")+d.dom+" días"],["Historial de precio",d=>d.ph&&d.ph.length>1?d.ph.map(x=>keur(x[1])).join(" → "):"sin cambios"],
+   ["Aeropuerto",d=>d.airAvg?d.airAvg+" min":"—",d=>d.airAvg,"min"],["Oficina (hora punta)",d=>d.offAvg?d.offAvg+" min":"—",d=>d.offAvg,"min"],
+   ["Colegio público",d=>dm(d.cp[1]),d=>d.cp[1],"min"],["Escuela infantil",d=>dm(d.ki[1]),d=>d.ki[1],"min"],["Supermercado",d=>dm(d.su[1]),d=>d.su[1],"min"],
+   ["Parque",d=>dm(d.pkd>=0?d.pkd:null)+` · ${d.pha||0} ha a 1 km`,d=>d.pkd>=0?d.pkd:null,"min"],["Hospital público",d=>d.hd>=0?km(d.hd):"—",d=>d.hd>=0?d.hd:null,"min"],
+   ["Centro de salud",d=>dm(d.csd>=0?d.csd:null),d=>d.csd>=0?d.csd:null,"min"],["Exterior",d=>d.x.join(", ")||"—"],["Garaje",d=>d.g==="sí"?"incluido":"confirmar"],
+   ["Ojo",d=>[d.w,...d.miss].filter(Boolean).join(" · ")||"—"],["Vuestro paso",d=>(d.vote>0?"👍 ":d.vote<0?"👎 ":"")+(STL[d.stp]||"—")],
+   ["Notas",d=>d.notes.length?d.notes.map(n=>`<b>${n.who}:</b> ${esc(n.t)}`).join("<br>"):"—"],
+   ["",d=>`<a href="${d.s[0][1]}" target="_blank" rel="noopener">Ver anuncio ↗</a><br><button class="rm" data-rm="${d.hk}">Quitar de la comparación</button>`]];
+  const rows=R.map(([l,show,num,best])=>{let bi=new Set();if(num){const v=ds.map(num);const ok=v.filter(x=>x!=null&&!isNaN(x));if(ok.length>=2&&new Set(ok).size>1){const t=best==="min"?Math.min(...ok):Math.max(...ok);v.forEach((x,i)=>{if(x===t)bi.add(i)})}}
+    return `<tr><th>${l}</th>${ds.map((d,i)=>`<td class="${bi.has(i)?"best":""}">${show(d)}</td>`).join("")}</tr>`}).join("");
+  let o=document.getElementById("ovl");if(!o){o=document.createElement("div");o.id="ovl";o.className="ovl";document.body.appendChild(o)}
+  o.innerHTML=`<div class="box" role="dialog" aria-label="Comparación"><button class="x" data-a="close">Cerrar</button><h2>Comparar ${ds.length} viviendas</h2><p>En verde, la mejor de cada fila.</p><div class="ctab"><table>${rows}</table></div></div>`;document.body.style.overflow="hidden"}
+document.addEventListener("click",e=>{const o=document.getElementById("ovl");if(!o)return;const rm=e.target.closest("[data-rm]");
+  if(rm){CMP=CMP.filter(k=>k!==rm.dataset.rm);saveCmp();render();if(CMP.length>=2)openCmp();else{o.remove();document.body.style.overflow=""}return}
+  if(e.target===o||e.target.closest('[data-a="close"]')){o.remove();document.body.style.overflow=""}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.getElementById("ovl");if(o){o.remove();document.body.style.overflow=""}}});
+function drawMine(){const el=document.getElementById("mine");const c=k=>k==="like"?A.filter(d=>d.vote>0).length:A.filter(d=>d.stp===k).length;
+  const items=[["like","👍 Me gustan"],...STEPS];
+  el.innerHTML=`<span>Vuestra lista</span>${items.map(([k,l])=>`<button data-s="${k}" aria-pressed="${st.step===k}">${l}<b>${c(k)}</b></button>`).join("")}${st.step?'<button data-s="">Ver todas</button>':""}`}
+document.getElementById("mine").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.step=st.step===b.dataset.s?"":b.dataset.s;reset();render();document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"})});
+function cardC(d){const show=d.vote>0||d.stp||d.notes.length;if(!show)return"";const last=d.notes[d.notes.length-1];
+  return `<div class="steps" role="group" aria-label="Paso">${STEPS.map(([k,l])=>`<button data-st="${k}" data-i="${d.i}" aria-pressed="${d.stp===k}" class="${k==="descartada"?"x":""}">${l}</button>`).join("")}</div>
+   <details class="notes" data-hk="${d.hk}"${NOPEN.has(d.hk)?" open":""}><summary>💬 ${d.notes.length?`${d.notes.length} ${d.notes.length>1?"notas":"nota"} · <i>${last.who}: ${esc(last.t.slice(0,60))}${last.t.length>60?"…":""}</i>`:"Añadir una nota"}</summary>
+   <ul class="nl">${d.notes.map((n,j)=>`<li><button data-nd="${j}" data-i="${d.i}" title="Borrar nota">×</button>${esc(n.t)}<small>${n.who} · ${new Date(n.at).toLocaleDateString("es-ES",{day:"numeric",month:"short"})}</small></li>`).join("")}</ul>
+   <div class="nadd"><textarea placeholder="Qué os ha parecido: luz, ruido, cocina, barrio…" aria-label="Nota"></textarea><div>Escribe como <select data-who aria-label="Quién escribe"><option${WHO()==="Marcelo"?" selected":""}>Marcelo</option><option${WHO()==="Bruna"?" selected":""}>Bruna</option></select><button data-na="${d.i}">Guardar nota</button></div></div></details>`}
+function onPlan(e){const sb=e.target.closest("[data-st]");if(sb){const d=A[+sb.dataset.i];const k=sb.dataset.st;planSave(d,{st:d.stp===k?"":k,notes:d.notes});return true}
+  const na=e.target.closest("[data-na]");if(na){const d=A[+na.dataset.na];const box=na.closest(".nadd");const t=box.querySelector("textarea").value.trim();if(!t)return true;
+    const who=box.querySelector("[data-who]").value;try{localStorage.setItem("uni_who",who)}catch(x){}NOPEN.add(d.hk);planSave(d,{st:d.stp,notes:[...d.notes,{who,t,at:new Date().toISOString()}]});return true}
+  const nd=e.target.closest("[data-nd]");if(nd){const d=A[+nd.dataset.i];if(!confirm("¿Borrar esta nota?"))return true;NOPEN.add(d.hk);planSave(d,{st:d.stp,notes:d.notes.filter((_,j)=>j!==+nd.dataset.nd)});return true}
+  const cb=e.target.closest(".cmpb");if(cb){toggleCmp(A[+cb.dataset.i]);return true}}
+document.addEventListener("toggle",e=>{const t=e.target;if(t.matches&&t.matches("details.notes")){t.open?NOPEN.add(t.dataset.hk):NOPEN.delete(t.dataset.hk)}},true);
+applyPlan();
 /* ---- render ---- */
 function render(refit){
   const r=filtered();
-  document.getElementById("count").textContent=r.length+" de "+pool().length+" viviendas";drawVstat();
+  document.getElementById("count").textContent=st.step?r.length+" en vuestra lista":r.length+" de "+pool().length+" viviendas";drawVstat();drawMine();drawTray();mfCount();
   const isMap=st.view==="map";
   document.getElementById("mapview").hidden=!isMap;
   const Lst=document.getElementById("list");Lst.hidden=isMap;
@@ -550,13 +663,14 @@ function render(refit){
 }
 function flip(card,dir){const img=card.querySelector(".ph img");if(!img)return;const d=A[+img.dataset.i],fo=d.fo||[],n=fo.length-1;if(n<2)return;
   const p=((+img.dataset.p+dir)%n+n)%n;img.dataset.p=p;img.style.visibility="";img.src=fotoUrl(fo[0],fo[p+1]);const c=card.querySelector(".ph .pn");if(c)c.textContent=(p+1)+"/"+n}
-function onStar(e){const b=e.target.closest(".vb");if(b){if(!canVote)return true;setVote(A[+b.dataset.i],+b.dataset.v);return true}
+function onStar(e){if(onPlan(e))return true;const b=e.target.closest(".vb");if(b){if(!canVote)return true;setVote(A[+b.dataset.i],+b.dataset.v);return true}
   const pv=e.target.closest(".pv");if(pv){flip(pv.closest(".card"),+pv.dataset.d);return true}
   if(e.target.matches(".ph img")){flip(e.target.closest(".card"),1);return true}
   const ft=e.target.closest(".fit");if(ft){const det=ft.closest(".card").querySelector("details.det");if(det){det.open=true;det.scrollIntoView({behavior:"smooth",block:"nearest"})}return true}}
 {let x0=null;const ts=e=>{if(e.target.closest(".ph"))x0=e.touches[0].clientX};const te=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){const c=e.target.closest(".card");if(c)flip(c,dx<0?1:-1)}};
  ["list","side"].forEach(id=>{const el=document.getElementById(id);el.addEventListener("touchstart",ts,{passive:true});el.addEventListener("touchend",te,{passive:true})})}
-document.getElementById("side").addEventListener("click",onStar);
+document.getElementById("side").addEventListener("click",e=>{const r=e.target.closest("[data-sel]");if(r){sel=A[+r.dataset.sel];if(map)map.panTo([sel.lat,sel.lng]);render();return}
+  if(e.target.closest("[data-back]")){sel=null;render();return}onStar(e)});
 document.getElementById("list").addEventListener("click",e=>{if(onStar(e))return;if(e.target.id==="more"){st.lim+=48;render()}});
 const reset=()=>{st.lim=48};
 document.querySelectorAll("#g-view .f").forEach(b=>b.addEventListener("click",()=>{st.view=b.dataset.v;document.querySelectorAll("#g-view .f").forEach(x=>x.setAttribute("aria-pressed",x===b));try{localStorage.setItem("uni_view",st.view)}catch(e){}render()}));
@@ -578,7 +692,9 @@ document.getElementById("days").addEventListener("change",e=>{st.days=+e.target.
 document.getElementById("min").addEventListener("change",e=>{st.min=+e.target.value;reset();render()});
 document.querySelectorAll("#moref select").forEach(x=>x.addEventListener("change",e=>{const k=x.dataset.k;st[k]=k==="portal"?x.value:+x.value;reset();mfCount();render()}));
 document.querySelectorAll("#moref [data-t]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.t;st[k]=!st[k];b.setAttribute("aria-pressed",st[k]);reset();mfCount();render()}));
-function mfCount(){const n=["bedMin","bathMin","m2Min","eurMax","airMax","offMax","psMin","portal","jar","pool","ter","drop","nov","noNew","noRef","noRus"].filter(k=>st[k]).length;document.getElementById("mf-n").textContent=n?`(${n})`:""}
+function mfCount(){const n=["reg","mun","min","max","days","four","kids","beach","air","gar","fav","hd","req","bedMin","bathMin","m2Min","eurMax","airMax","offMax","psMin","portal","jar","pool","ter","drop","nov","noNew","noRef","noRus"].filter(k=>st[k]!==DEF[k]).length;document.getElementById("mf-n").textContent=n?`(${n})`:""}
+{const fb=document.getElementById("fbtn"),fp=document.getElementById("fpanel");const tog=o=>{fp.hidden=!o;fb.setAttribute("aria-expanded",o)};
+ fb.addEventListener("click",()=>tog(fp.hidden));document.getElementById("fdone").addEventListener("click",()=>{tog(false);document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"})})}
 function syncUI(){document.querySelectorAll("#g-tipo .f").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===st.tipo));document.querySelectorAll("#g-view .f").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===st.view));
   TOG.forEach(([id,k])=>document.getElementById(id).setAttribute("aria-pressed",st[k]));document.getElementById("days").value=String(st.days);document.getElementById("min").value=String(st.min);document.getElementById("max").value=String(st.max);
   document.querySelectorAll("#moref select").forEach(x=>x.value=String(st[x.dataset.k]));document.querySelectorAll("#moref [data-t]").forEach(b=>b.setAttribute("aria-pressed",st[b.dataset.t]));
@@ -604,4 +720,5 @@ document.getElementById("f-clear").addEventListener("click",()=>{applyState({cit
 drawViews("");
 try{const v=localStorage.getItem("uni_view");if(v==="map"){st.view="map";document.querySelectorAll("#g-view .f").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="map"))}}catch(e){}
 setup();syncUI();render(true);
+planPull(true);setInterval(planPull,30000);
 </script>

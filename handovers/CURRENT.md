@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-09 14:30 (Madrid), by Claude on the Pi (dashboard redesign: photos, encaje, market signals, «Hoy»)
+**Last updated:** 2026-12-09 20:00 (Madrid), by Claude on the Pi (dashboard C + D)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`). The MSI, the PC and the phone are not needed.
@@ -14,6 +14,7 @@
 - 9 Dec 11:45: Todopisos is checked from node with curl, one ad at a time (no browser; node fetch is blocked by Cloudflare). 410 = withdrawn. Its price changes now reach older rows (`merge_metrics.js`). The email starts with one sentence: which sites went well, which had problems.
 - Dashboard v3 (9 Dec 14:30): photo on every card (gallery with arrows/swipe), one score «encaje» (= d.ps; tap for why), compact card (details folded), market signals (€/m² vs area median, days on the market, price sparkline, «Margen para negociar»), «Hoy» strip (new / price drops / withdrawn + site status) replacing the long intro. Email: «encaje» name + photo on the main cards.
   - Photos: `update/photos.js` (curl, Fotocasa + Todopisos) → `m/photos.json`: 12 min after phase 1 (new homes, then Madrid) and all day in parallel with phase 2 (~16 homes/min, ~2 h for all). Idealista/yaencontre photos come from the checks/new-ad import → `m/photos_iy.json`. Site status shared in `update/site_status.js`.
+- Dashboard C + D (9 Dec 20:00): «Vuestra lista» bar (👍, Visitar, Visitada, Oferta, Descartada tras visita) with steps and notes on each card, shared by Marcelo and Bruna via the Pi server (`/api/plan` → `~/hf-runner/plan.json`, backup `datos/state/plan.json` by votes-export.js); compare 2–4 homes (tray + table, best value in green; selection per device). D: compact sticky bar (Vista, Tipo, Orden, «Filtros» panel with everything else), map pins coloured by encaje + list of homes beside the map. Map tiles now from OpenStreetMap (CARTO asks for an API key).
 - Check lists put Madrid first (`build_uni.js`, `state/check_madrid.json`).
 - Cloud tasks and the claude.ai publish task are disabled.
 

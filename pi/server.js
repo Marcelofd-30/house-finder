@@ -4,6 +4,8 @@
 // Marcelo's 👍/👎 votes in ~/hf-runner/votes.json. The page is the same one published on claude.ai: a small shim
 // (window.claude.use("db")) makes its vote code save here instead of in the claude.ai database.
 // API: GET /api/votes → {id: vote} · PUT /api/votes/<id> (JSON vote) · DELETE /api/votes/<id>
+// v2 (9 Dec 2026): steps and notes shared by Marcelo and Bruna in ~/hf-runner/plan.json = {hk: {st, notes:[{who,t,at}], at}}
+//   GET /api/plan → all · PUT /api/plan/<hk> (JSON doc; empty doc = delete)
 const http = require('http'), fs = require('fs'), path = require('path');
 const HOME = process.env.HOME, R = path.join(HOME, 'hf-runner');
 const PORT = +process.env.HF_PORT || 8090;
@@ -11,6 +13,14 @@ const DATOS = process.env.HF_DATOS || path.join(R, 'house-finder/datos');
 const VOTES = path.join(R, 'votes.json');
 const readVotes = () => { try { return JSON.parse(fs.readFileSync(VOTES, 'utf8')); } catch (e) { return {}; } };
 const writeVotes = v => { const tmp = VOTES + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(v, null, 1)); fs.renameSync(tmp, VOTES); };
+const PLAN = path.join(R, 'plan.json');
+const readPlan = () => { try { return JSON.parse(fs.readFileSync(PLAN, 'utf8')); } catch (e) { return {}; } };
+const writePlan = v => { const tmp = PLAN + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(v, null, 1)); fs.renameSync(tmp, PLAN); };
+const STEPS = ['', 'visitar', 'visitada', 'oferta', 'descartada'];
+const cleanPlan = d => { if (!d || typeof d !== 'object') return null; const st = STEPS.includes(d.st) ? d.st : '';
+  const notes = (Array.isArray(d.notes) ? d.notes : []).filter(n => n && typeof n.t === 'string' && n.t.trim()).slice(-50)
+    .map(n => ({ who: String(n.who || '').slice(0, 20), t: n.t.slice(0, 1000), at: String(n.at || new Date().toISOString()).slice(0, 30) }));
+  return st || notes.length ? { st, notes, at: new Date().toISOString() } : null; };
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 
 // shim injected into the page: implements the small part of the claude.ai database API the dashboard uses
@@ -51,6 +61,17 @@ http.createServer((req, res) => {
       req.on('end', () => {
         try { const d = JSON.parse(body); if (!d || typeof d.k !== 'string' || ![1, -1].includes(d.v)) return send(res, 400, 'bad vote');
           const v = readVotes(); v[m[1]] = d; writeVotes(v); log('vote', m[1], d.k, d.v); send(res, 200, '{}', 'application/json');
+        } catch (e) { send(res, 400, 'bad json'); }
+      });
+      return;
+    }
+    if (p === '/api/plan' && req.method === 'GET') return send(res, 200, JSON.stringify(readPlan()), 'application/json');
+    const mp = p.match(/^\/api\/plan\/([A-Za-z0-9_.:-]{1,60})$/);
+    if (mp && req.method === 'PUT') {
+      let body = ''; req.on('data', c => { body += c; if (body.length > 100000) req.destroy(); });
+      req.on('end', () => {
+        try { const d = cleanPlan(JSON.parse(body || '{}')); const v = readPlan(); if (d) v[mp[1]] = d; else delete v[mp[1]]; writePlan(v);
+          log('plan', mp[1], d ? d.st + ' ' + d.notes.length + ' notes' : 'deleted'); send(res, 200, JSON.stringify(d || {}), 'application/json');
         } catch (e) { send(res, 400, 'bad json'); }
       });
       return;

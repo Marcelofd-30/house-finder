@@ -18,7 +18,7 @@ const rd=(f,def)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){ret
  const b=await chromium.launch(exe);const p=await b.newPage();
  await p.addInitScript(v=>{window.__HF_VOTES=v},VOTES);
  await p.route('https://cdnjs.cloudflare.com/**',r=>{const f=['lf/package/dist/leaflet.js','lf/leaflet.js'].find(x=>fs.existsSync(x));return f?r.fulfill({path:f,contentType:'application/javascript'}):r.fulfill({body:'window.L={map(){return{setView(){return this},on(){},addLayer(){},removeLayer(){},fitBounds(){},invalidateSize(){}}},tileLayer(){return{addTo(){}}}}',contentType:'application/javascript'})});
- await p.route('https://*.basemaps.cartocdn.com/**',r=>r.abort());
+ await p.route('https://*.basemaps.cartocdn.com/**',r=>r.abort());await p.route('https://tile.openstreetmap.org/**',r=>r.abort());
  await p.goto('file://'+process.cwd()+'/casas-unificado.html');await p.waitForTimeout(800);
  const R=await p.evaluate(([T,SINCE,CITIES,RECENT_DAYS])=>{const inC=d=>!CITIES.length||CITIES.includes(d.c);const pick=d=>{const f=d.s[0];return {hk:d.hk,c:d.c,mun:d.mun,z:d.z,t:d.t,p:d.p,pd:d.pd,tot:d.tot,a:d.a,h:d.h,b:d.b,air:d.airAvg,ofi:d.c==='Madrid'&&d.ofm?Math.round(d.ofm*1.4):null,x:d.x,tr:d.tz&&d.tz.tr,idx:d.tz?d.tz.idx:null,vv:d.vv,vn:d.vn,cp:d.cp,su:d.su,pkd:d.pkd,pha:d.pha,w:d.w,fo:d.fo,url:f[1],src:f[0],rk:d.rkg,sc:Math.round(d.sc),ps:d.ps,pwhy:d.pwhy,vote:d.vote,ok:d.ok,miss:d.miss,ph:d.ph,first:d.first,nd:d.nd}};
   const isNew=d=>{const dt=d.nd||d.first;return SINCE?dt>SINCE&&dt<=T:dt===T};
