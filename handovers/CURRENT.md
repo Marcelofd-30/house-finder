@@ -25,7 +25,7 @@
 - `claude -p` has Gmail but not the claude.ai artifacts tools.
 
 ## Open problems
-- Old `dups.txt` matches some Fotocasa homes to the wrong Todopisos ad (e.g. 9946355: Parla 160 m² vs El Molar 219 m²); those keep showing as a price change. Low priority.
+- Fixed 9 Dec: old `m/dups.txt` Fotocasa–Todopisos matches were wrong (2 of 122 right); merge disabled in `merge_metrics.js`. 22 homes kept alive only by a wrong link leave the dashboard (no votes).
 - Overpass metrics fail for one city now and then.
 - No alert if the email job itself fails. Email still depends on Claude (option: Gmail app password, created by Marcelo).
 - Dashboard only at home (option: Tailscale).
