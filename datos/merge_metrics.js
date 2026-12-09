@@ -13,8 +13,9 @@ module.exports=function(L,CITIES,R){
  if(EM.length!==L.length)throw 'EM len '+EM.length+' vs '+L.length;
  L.forEach((d,i)=>put(d,EM[i]));
  let nDrop9=0;for(let i=L.length-1;i>=0;i--)if(L[i]._drop){L.splice(i,1);nDrop9++}
- // merge Todopisos links into Fotocasa rows that are the same home
- let nMerge=0;fs.readFileSync(D+'dups.txt','utf8').trim().split(',').forEach(p=>{const[i,id]=p.split(':');const d=L[+i];if(d&&!d.s.some(s=>s[0]==='Todopisos')){d.s.push(['Todopisos','https://www.todopisos.es/inmueble/'+id]);nMerge++}});
+ // merge Todopisos links into Fotocasa rows that are the same home: DISABLED 9 Dec 2026. An audit of the 122 pairs still online found only 2 right;
+ // the rest pointed to another home (often another city) because the dups.txt indexes no longer match L. Kept for reference only.
+ let nMerge=0;if(process.env.HF_USE_DUPS)fs.readFileSync(D+'dups.txt','utf8').trim().split(',').forEach(p=>{const[i,id]=p.split(':');const d=L[+i];if(d&&!d.s.some(s=>s[0]==='Todopisos')){d.s.push(['Todopisos','https://www.todopisos.es/inmueble/'+id]);nMerge++}});
  // homes whose ads were withdrawn after 21 Nov: removed only now so that the dups.txt indexes above stay aligned
  for(let i=L.length-1;i>=0;i--)if(L[i]._drop2){const d=L[i];delete d._drop2;d.s=d.s.filter(x=>{const m=x[1].match(/fotocasa.*\/(\d{8,9})\/d/);return !(m&&(global.__LIVE||{fdead:new Set()}).fdead.has(m[1]))});if(!d.s.length){L.splice(i,1);nDrop9++}}
  const base=L.slice();const CM={a:'Alicante',v:'Valencia',M:'Málaga',m:'Madrid'};let nAdd=0;
