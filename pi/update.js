@@ -132,7 +132,7 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
     todopisos: { kind: 'tp_check', url: 'https://www.todopisos.es/', wait: 4000, lib: 'tp_lib.js', run: (l, c) => __TP.check(l, c), fails: () => (__TP.out && __TP.out.fail) || [] },
   };
   const checkList = async (portal, items, o) => {
-    const P = CK[portal]; const dead = [], ch = [], failed = []; let i = 0, troubles = 0, stop = '';
+    const P = CK[portal]; const dead = [], ch = [], failed = []; let i = 0, troubles = 0, batchWaits = 0, stop = '';
     const prep = async () => { for (let t = 0; ; t++) { try { await open(P.url, P.wait); await page.evaluate(LIB(P.lib)); return; }
       catch (e) { if (!o.slow || t >= 6) throw e; const w = jitter(15, 20); log(o.name, `no se pudo abrir ${P.url}: espero ${w.toFixed(0)} min`); await sleep(w * 6e4); } } };
     await prep();
@@ -141,8 +141,9 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
       const part = items.slice(i, i + o.size); let r = null, fl = [];
       try { r = await withTimeout(page.evaluate(([l, c, src]) => (0, eval)(src)(l, c), [part.join(','), o.conc, P.run.toString()]), o.batchMin, 'lote');
         fl = await page.evaluate(src => (0, eval)(src)(), P.fails.toString()); } catch (e) { r = null; }
-      const bad = !r || r.fail > part.length / 2;
-      if (bad) {
+      // the same batch failing again after 2 waits = broken ads, not the portal slowing down: keep the result and go on
+      const bad = (!r || r.fail > part.length / 2) && !(r && o.slow && batchWaits >= 2);
+      if (bad) { batchWaits++;
         if (!o.slow) { stop = r ? `${r.fail} de ${part.length} fallaron en un lote` : `un lote tardó más de ${o.batchMin} min`; break; }
         if (++troubles > 10) { stop = 'el portal siguió frenando tras 10 esperas'; break; }
         const w = jitter(15, 20); log(o.name, `portal frena (${r ? r.fail + ' fallos' : 'lento'}): espero ${w.toFixed(0)} min (${troubles}/10)`);
@@ -150,7 +151,7 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
       }
       const d = r.dead.split(',').filter(Boolean), c = r.ch.split(',').filter(Boolean); dead.push(...d); ch.push(...c); applyPart(P.kind, d, c);
       const fset = new Set(fl.map(String)); part.forEach(it => { if (fset.has(it.slice(0, -2))) failed.push(it); });
-      i += part.length; log(o.name, `${i}/${items.length}`, 'muertos', dead.length, 'precio', ch.length, 'fallos', failed.length);
+      i += part.length; batchWaits = 0; log(o.name, `${i}/${items.length}`, 'muertos', dead.length, 'precio', ch.length, 'fallos', failed.length);
       if (i < items.length) await sleep(o.slow ? jitter(90, 180) * 1000 : o.pause * 1000);
     }
     return { dead: dead.length, changed: ch.length, failed, rest: items.slice(i), checked: i, of: items.length, stop };
@@ -164,7 +165,7 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
       const items = read(`state/${name}.txt`).split(',').filter(Boolean); if (!items.length) { fs.writeFileSync(restFile(portal), ''); return { skipped: 'empty list' }; }
       const r = await checkList(portal, items, { ...o, name });
       fs.writeFileSync(restFile(portal), [...r.failed, ...r.rest].join(','));
-      const m = NM[name === 'id_check' ? 'i' : 'y']; const madridDone = m == null || r.checked >= m;
+      const m = name === 'id_check' ? NM.i : name === 'ye_check' ? NM.y : null; const madridDone = m == null || r.checked >= m;
       if (!madridDone) problem(`${portal}: esta mañana no dio tiempo a comprobar todo Madrid (${r.checked}/${m}); se sigue durante el día.`);
       return { dead: r.dead, changed: r.changed, checked: r.checked, of: r.of, failed: r.failed.length, rest: r.rest.length + r.failed.length, madridDone, stop: r.stop || undefined };
     });
@@ -185,4 +186,5 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
   SUM.minutes = +((Date.now() - t0) / 6e4).toFixed(1);
   fs.writeFileSync(PHASE === 2 ? 'state/pi_run2.json' : 'state/pi_run.json', JSON.stringify(SUM, null, 1));
   log('SUMMARY', JSON.stringify(SUM));
+  process.exit(0); // pending step/batch timers would otherwise keep node alive for hours
 })().catch(e => { console.error('FATAL', e); process.exit(1); });
