@@ -3,105 +3,79 @@
  "steps": {
   "fc_check": {
    "ok": true,
-   "dead": 4,
-   "changed": 8,
-   "min": 1
+   "dead": 0,
+   "changed": 11,
+   "min": 1.1
   },
   "idealista": {
    "ok": true,
    "seed": "kept",
-   "listed": 210,
-   "new": 18,
+   "listed": 120,
+   "new": 0,
    "why": {
-    "piso sin garaje o sin exterior": 3,
-    "fuera de las zonas": 21,
-    "ocupada, subasta o alquilada": 3,
-    "planta baja": 1
+    "fuera de las zonas": 1
    },
-   "min": 1.4
+   "min": 0.2
   },
   "yaencontre": {
    "ok": true,
    "seed": "kept",
-   "listed": 630,
-   "new": 13,
-   "why": {
-    "precio": 30,
-    "fuera de las zonas": 159,
-    "menos de 100 m²": 20,
-    "dormitorios o baños": 8,
-    "ocupada, subasta o alquilada": 2,
-    "piso sin garaje o sin exterior": 1,
-    "planta baja": 1
-   },
-   "min": 0.8
+   "listed": 0,
+   "new": 0,
+   "why": {},
+   "min": 3.4
   },
   "todopisos": {
    "ok": true,
    "seed": "kept",
    "listed": 5859,
-   "new": 80,
-   "why": {
-    "fuera de las zonas": 111,
-    "ocupada, subasta o alquilada": 4,
-    "planta baja": 4,
-    "precio anómalo": 1
-   },
-   "min": 14.7
+   "new": 0,
+   "why": {},
+   "min": 7.9
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 10,
-   "checked": 80,
+   "fotocasa": 0,
+   "checked": 2,
    "imported": {
-    "imported": 96,
-    "dup": 15,
-    "total": 106,
-    "by": {
-     "f": 10,
-     "i": 15,
-     "y": 3,
-     "t": 78
-    }
+    "imported": 0,
+    "dup": 0,
+    "total": 0,
+    "by": {}
    },
-   "metrics": {
-    "madrid": "true/309/3516/1735/2679",
-    "valencia": "true/90/687/552/607",
-    "malaga": "true/57/471/457/445",
-    "alicante": "true/30/346/298/332"
-   },
-   "rows": 106,
-   "saved": "new rows 106 (skipped 0 already saved)",
-   "min": 4.1
+   "metrics": {},
+   "rows": 0,
+   "saved": "",
+   "min": 0.4
   },
   "id_check": {
    "ok": true,
-   "dead": 11,
-   "changed": 6,
+   "dead": 9,
+   "changed": 10,
    "fail": 0,
-   "checked": 140,
-   "of": 323,
-   "stopped": "un lote tardó más de 4 min (140/323 comprobados)",
-   "min": 13.5
+   "checked": 280,
+   "of": 335,
+   "stopped": "un lote tardó más de 4 min (280/335 comprobados)",
+   "min": 22.8
   },
   "ye_check": {
    "ok": true,
-   "dead": 1,
-   "changed": 1,
+   "dead": 0,
+   "changed": 0,
    "fail": 0,
    "checked": 30,
-   "of": 91,
-   "stopped": "un lote tardó más de 4 min (30/91 comprobados)",
+   "of": 93,
+   "stopped": "un lote tardó más de 4 min (30/93 comprobados)",
    "min": 7.5
   },
   "tp_check": {
    "ok": true,
    "dead": 0,
-   "changed": 17,
-   "fail": 76,
-   "min": 19.1
+   "changed": 23,
+   "fail": 80,
+   "min": 20.4
   }
  },
  "problems": [],
- "minutes": 62.1
+ "minutes": 63.7
 }
