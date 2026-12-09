@@ -22,6 +22,10 @@ const read = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : '';
 const apply = (kind, file) => { const out = execFileSync('node', ['update/apply.js', kind, file, TODAY], { encoding: 'utf8' }).trim(); log('apply', out); return out; };
 const withTimeout = (p, min, what) => Promise.race([p, sleep(min * 6e4).then(() => { throw new Error(`${what}: more than ${min} min`); })]);
 const LIB = f => fs.readFileSync('update/' + f, 'utf8');
+// photo links for the dashboard (Idealista and yaencontre block curl, so photos come from the browser): m/photos_iy.json = {key: [url, ...]}
+const keyOf = u => { let m = String(u || '').match(/idealista\.com\/inmueble\/(\d+)/); if (m) return 'i' + m[1]; m = String(u || '').match(/yaencontre\.com.*inmueble-\d+-(\d+)/); return m ? 'y' + m[1] : null; };
+const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JSON.parse(read(f) || '{}'); } catch (e) {} let k = 0;
+  for (const [key, m] of pairs) if (key && m && m.length) { P[key] = m.slice(0, 8); k++; } if (k) fs.writeFileSync(f, JSON.stringify(P)); return k; };
 
 (async () => {
   const ctx = await chromium.launchPersistentContext(PROFILE, {
@@ -91,6 +95,7 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
       const out = await page.evaluate(p => __PT.run(p), portal);
       const nw = await page.evaluate(() => __PT.NEW || []);
       NEWP.push(...nw); fs.writeFileSync(`state/pi_new_${portal}.json`, JSON.stringify(nw));
+      savePh(nw.map(n => [keyOf(n.url), (n.media || []).filter(u => /^https?:/.test(u))]));
       return { seed, listed: out.listed, new: out.new, why: out.why };
     });
   }
@@ -150,6 +155,7 @@ const LIB = f => fs.readFileSync('update/' + f, 'utf8');
         await sleep(w * 6e4); await prep(); continue;
       }
       const d = r.dead.split(',').filter(Boolean), c = r.ch.split(',').filter(Boolean); dead.push(...d); ch.push(...c); applyPart(P.kind, d, c);
+      if (portal !== 'todopisos') { const ph = await page.evaluate(() => { const p = (window.__PT && __PT.ph) || {}; if (window.__PT) __PT.ph = {}; return p; }).catch(() => ({})); savePh(Object.entries(ph)); }
       const fset = new Set(fl.map(String)); part.forEach(it => { if (fset.has(it.slice(0, -2))) failed.push(it); });
       i += part.length; batchWaits = 0; log(o.name, `${i}/${items.length}`, 'muertos', dead.length, 'precio', ch.length, 'fallos', failed.length);
       if (i < items.length) await sleep(o.slow ? jitter(90, 180) * 1000 : o.pause * 1000);

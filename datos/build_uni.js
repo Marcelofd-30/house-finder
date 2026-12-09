@@ -109,7 +109,12 @@ fs.mkdirSync('state',{recursive:true});
  fs.writeFileSync('state/fc_check.txt',fc.join(','));fs.writeFileSync('state/tp_check.txt',tp.join(','));
  fs.writeFileSync('state/build.json',JSON.stringify({today:TODAY,rows:L.length,fc:fc.length,tp:tp.length,liveDeadToday:LIVE.nDead,livePriceToday:LIVE.nCh}))}
 drop.unshift(`Última actualización: ${TODAY}.`);
-const DATA={cities:CITIES,L,drop,today:TODAY,hist:HIST,ex:TS.EX.map(e=>({n:e.n,idx:TS.idx(e.p)}))};fs.writeFileSync("L.json",JSON.stringify(L));
+// photo links (m/photos.json from update/photos.js, m/photos_iy.json from the Idealista/yaencontre checks): d.fo=[key, ref, ...]
+{const P=fs.existsSync('m/photos.json')?R('m/photos.json'):{},IY=fs.existsSync('m/photos_iy.json')?R('m/photos_iy.json'):{};let nf=0;
+ for(const d of L){for(const x of d.s){const k=hk({s:[x]});const r=(P[k]&&P[k].length?P[k]:IY[k]&&IY[k].length?IY[k]:null);if(r){d.fo=[k,...r.slice(0,6)];nf++;break}}}
+ console.log('photos',nf,'of',L.length)}
+const RUN=require('./update/site_status.js')(TODAY);
+const DATA={cities:CITIES,L,drop,today:TODAY,hist:HIST,run:RUN,ex:TS.EX.map(e=>({n:e.n,idx:TS.idx(e.p)}))};fs.writeFileSync("L.json",JSON.stringify(L));
 const body=fs.readFileSync('uni_body.html','utf8').replace('/*LEAFLETCSS*/',fs.readFileSync(fs.existsSync('lf/leaflet.css')?'lf/leaflet.css':'lf/package/dist/leaflet.css','utf8').replace(/url\([^)]*\)/g,'none'))
  .replace('/*PREF*/',()=>fs.readFileSync('pref.js','utf8')).replace('/*DATA*/',()=>JSON.stringify(DATA)).replace('/*BASE*/',()=>JSON.stringify(B));
 const head=fs.readFileSync('tpl.html','utf8').split('<style>')[0].replace('<title>Casas Sur Madrid</title>','<title>Casas para teletrabajar</title>');

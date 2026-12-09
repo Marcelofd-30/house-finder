@@ -20,7 +20,7 @@ const rd=(f,def)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){ret
  await p.route('https://cdnjs.cloudflare.com/**',r=>{const f=['lf/package/dist/leaflet.js','lf/leaflet.js'].find(x=>fs.existsSync(x));return f?r.fulfill({path:f,contentType:'application/javascript'}):r.fulfill({body:'window.L={map(){return{setView(){return this},on(){},addLayer(){},removeLayer(){},fitBounds(){},invalidateSize(){}}},tileLayer(){return{addTo(){}}}}',contentType:'application/javascript'})});
  await p.route('https://*.basemaps.cartocdn.com/**',r=>r.abort());
  await p.goto('file://'+process.cwd()+'/casas-unificado.html');await p.waitForTimeout(800);
- const R=await p.evaluate(([T,SINCE,CITIES,RECENT_DAYS])=>{const inC=d=>!CITIES.length||CITIES.includes(d.c);const pick=d=>{const f=d.s[0];return {hk:d.hk,c:d.c,mun:d.mun,z:d.z,t:d.t,p:d.p,pd:d.pd,tot:d.tot,a:d.a,h:d.h,b:d.b,air:d.airAvg,ofi:d.c==='Madrid'&&d.ofm?Math.round(d.ofm*1.4):null,x:d.x,tr:d.tz&&d.tz.tr,idx:d.tz?d.tz.idx:null,vv:d.vv,vn:d.vn,cp:d.cp,su:d.su,pkd:d.pkd,pha:d.pha,w:d.w,url:f[1],src:f[0],rk:d.rkg,sc:Math.round(d.sc),ps:d.ps,pwhy:d.pwhy,vote:d.vote,ok:d.ok,miss:d.miss,ph:d.ph,first:d.first,nd:d.nd}};
+ const R=await p.evaluate(([T,SINCE,CITIES,RECENT_DAYS])=>{const inC=d=>!CITIES.length||CITIES.includes(d.c);const pick=d=>{const f=d.s[0];return {hk:d.hk,c:d.c,mun:d.mun,z:d.z,t:d.t,p:d.p,pd:d.pd,tot:d.tot,a:d.a,h:d.h,b:d.b,air:d.airAvg,ofi:d.c==='Madrid'&&d.ofm?Math.round(d.ofm*1.4):null,x:d.x,tr:d.tz&&d.tz.tr,idx:d.tz?d.tz.idx:null,vv:d.vv,vn:d.vn,cp:d.cp,su:d.su,pkd:d.pkd,pha:d.pha,w:d.w,fo:d.fo,url:f[1],src:f[0],rk:d.rkg,sc:Math.round(d.sc),ps:d.ps,pwhy:d.pwhy,vote:d.vote,ok:d.ok,miss:d.miss,ph:d.ph,first:d.first,nd:d.nd}};
   const isNew=d=>{const dt=d.nd||d.first;return SINCE?dt>SINCE&&dt<=T:dt===T};
   const nw=A.filter(d=>inC(d)&&d.ok&&isNew(d)&&d.vote===0).sort((a,b)=>b.ps-a.ps||a.p-b.p);
   const drops=A.filter(d=>inC(d)&&d.ok&&d.pdd&&(SINCE?d.pdd>SINCE&&d.pdd<=T:d.pdd===T)&&!isNew(d)&&d.vote===0).sort((a,b)=>b.ps-a.ps);
@@ -36,10 +36,12 @@ const rd=(f,def)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){ret
  const eur=v=>Math.round(v).toLocaleString('es-ES')+' €';const keur=v=>Math.round(v/1000).toLocaleString('es-ES')+'k';
  const m=v=>v==null||v<0?'—':v>=1000?(v/1000).toLocaleString('es-ES',{maximumFractionDigits:1})+' km':v+' m';const T={atico:'Ático',casa:'Casa',piso:'Piso'};
  const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const fd=s=>{const[y,mo,d]=s.split('-');return `${+d} ${MES[+mo-1]}`};const [Y,M,D]=TODAY.split('-');const fecha=`${+D} ${MES[+M-1]} ${Y}`;
+ const foto=fo=>{const k=fo[0],r=fo[1];return k[0]==='f'?`https://static.fotocasa.es/images/ads/${r}?rule=web_948x542_ar`:k[0]==='t'?`https://media.todopisos.es/${k.slice(1)}/${r}`:r}; // same as the dashboard's fotoUrl
  const BIG=60,MAXBIG=8,MAXSMALL=30;
- const prefBox=d=>`<div style="margin:10px 0 0;padding:8px 10px;background:#e8f1f5;border-radius:8px;font-size:14px"><b style="color:#1f6f8b;font-size:17px">${d.ps}</b>/100 te gustará${d.pwhy?` · <span style="color:#2c3a46">${esc(d.pwhy)}</span>`:''}</div>`;
+ const prefBox=d=>`<div style="margin:10px 0 0;padding:8px 10px;background:#e8f1f5;border-radius:8px;font-size:14px"><b style="color:#1f6f8b;font-size:17px">${d.ps}</b>/100 de encaje${d.pwhy?` · <span style="color:#2c3a46">${esc(d.pwhy)}</span>`:''}</div>`;
  const card=(d,i)=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #dfe3e8;border-radius:10px;margin:0 0 14px;border-collapse:separate">
 <tr><td style="padding:14px 16px;font-family:Arial,Helvetica,sans-serif;color:#1d2733">
+${d.fo&&d.fo.length>1?`<a href="${esc(d.url)}"><img src="${esc(foto(d.fo))}" width="100%" alt="Foto de la vivienda" style="display:block;width:100%;max-width:600px;height:auto;border-radius:8px;margin:0 0 10px;border:0"></a>`:''}
 <div style="font-size:12px;color:#5b6773;text-transform:uppercase;letter-spacing:.04em">${i+1} · ${esc(d.c)} · ${esc(d.mun)}${d.z?' · '+esc(d.z):''}</div>
 <div style="font-size:18px;font-weight:bold;margin:4px 0 2px">${T[d.t]} de ${d.h} dormitorios · ${eur(d.p)}${d.pd?` <span style="font-size:13px;color:#17694a">(antes ${eur(d.pd)})</span>`:''}</div>
 <div style="font-size:13px;color:#5b6773">Total con impuestos y gastos: <b style="color:#1d2733">${eur(d.tot)}</b> · puesto ${d.rk} del ranking (${d.sc}/100)</div>
@@ -74,17 +76,8 @@ ${d.w?`<tr><td style="color:#5b6773;padding-right:12px">Ojo</td><td>${esc(d.w)}<
   favRows.push({f,ch:ch.length?ch.join(' · '):'<span style="color:#5b6773">Sin cambios</span>',ord:ch.length?1:2})}
  favRows.sort((a,b)=>a.ord-b.ord||(a.f.p-b.f.p));
  const favRow=({f,ch})=>`<tr><td style="padding:8px 0;border-bottom:1px solid #eef1f4;font-size:13px;line-height:1.5;color:#1d2733">👍 <b>${T[f.t]||'Vivienda'}${f.h?' de '+f.h+' dorm.':''}${f.a?' · '+f.a+' m²':''} · ${esc(f.mun)}</b> · ${eur(f.p)}<br>${ch}${f.url?` · <a href="${esc(f.url)}" style="color:#1f6f8b">ver</a>`:''}</td></tr>`;
- // ---- which sites were checked today (state/pi_run.json = morning, state/pi_run2.json = slow checks during the day) ----
- const R1=rd('state/pi_run.json',{}),R2=rd('state/pi_run2.json',{});const S1=R1.today===TODAY?R1.steps||{}:null,S2=R2.today===TODAY?R2.steps||{}:{};
- let sites={ok:[],bad:[]};
- if(S1){for(const [name,nw,ck,rest] of [['Fotocasa','fc_new','fc_check',null],['Idealista','idealista','id_check','id_rest'],['yaencontre','yaencontre','ye_check','ye_rest'],['Todopisos','todopisos','tp_check','tp_rest']]){
-   const n=S1[nw],c=S1[ck],r2=rest&&S2[rest],why=[];
-   if(!n||!n.ok)why.push('falló la búsqueda de anuncios nuevos');else if(n.listed===0)why.push('la búsqueda de nuevos no devolvió ningún anuncio');
-   if(!c||!c.ok)why.push('falló la comprobación de los anuncios ya guardados');
-   else{const left=r2&&r2.ok?(r2.left||0):(c.rest||0)+(c.fail||0);if(left)why.push(`quedan ${left}${c.of?' de '+c.of:''} anuncios por comprobar${r2?'':', se siguen comprobando durante el día'}`)}
-   (why.length?sites.bad:sites.ok).push(why.length?`${name} (${why.join('; ')})`:name)}}
- const sitesTxt=!S1?'Hoy la actualización de las webs no llegó a hacerse: los datos son los de ayer.'
-  :`Webs revisadas hoy: ${sites.ok.length?'bien en '+sites.ok.join(', '):'ninguna sin problemas'}.${sites.bad.length?' Con problemas: '+sites.bad.join('; ')+'.':''}`;
+ // ---- which sites were checked today (update/site_status.js) ----
+ const SS=require('./site_status.js')(TODAY),S1=SS.ran,sites={ok:SS.ok,bad:SS.bad},sitesTxt=SS.text;
  // ---- assemble ----
  const big=R.nw.filter(d=>d.ps>=BIG).slice(0,MAXBIG),bigSet=new Set(big),rest=R.nw.filter(d=>!bigSet.has(d));
  const N=R.nw.length,P=R.PINFO;const enC=CITIES.length?` en ${CITIES.join(', ')}`:'';
@@ -92,13 +85,13 @@ ${d.w?`<tr><td style="color:#5b6773;padding-right:12px">Ojo</td><td>${esc(d.w)}<
  const per=SINCE&&SINCE<TODAY?`desde el ${fd(SINCE)}`:'hoy';
  let html=`<div style="max-width:640px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#1d2733">
 <h1 style="font-size:22px;margin:0 0 4px">${subject}</h1>
-<p style="font-size:14px;color:#5b6773;margin:0 0 16px">Anuncios nuevos${enC} ${per} en Fotocasa, Idealista, yaencontre y Todopisos que cumplen todos vuestros requisitos. Arriba, las que probablemente te gustarán (nota «te gustará» de ${BIG} o más); debajo, en pequeño, el resto. La nota aprende de tus 👍/👎 en el dashboard: ahora tienes ${P.likes} 👍 y ${P.dislikes} 👎, que pesan un ${P.weight} %${P.trends&&P.trends.length?` (aprendido: ${P.trends.join(', ')})`:''}.</p>`;
+<p style="font-size:14px;color:#5b6773;margin:0 0 16px">Anuncios nuevos${enC} ${per} en Fotocasa, Idealista, yaencontre y Todopisos que cumplen todos vuestros requisitos. Arriba, las que probablemente te gustarán (encaje de ${BIG} o más); debajo, en pequeño, el resto. La nota aprende de tus 👍/👎 en el dashboard: ahora tienes ${P.likes} 👍 y ${P.dislikes} 👎, que pesan un ${P.weight} %${P.trends&&P.trends.length?` (aprendido: ${P.trends.join(', ')})`:''}.</p>`;
 html+=`<p style="font-size:13px;margin:0 0 16px;padding:8px 10px;border-radius:8px;background:${S1&&!sites.bad.length?'#e7f4ee':'#fdf3e1'}">${esc(sitesTxt)}</p>`;
  if(!N)html+=`<p style="font-size:15px">No hay casas nuevas que cumplan todo ${per}. Se revisaron ${R.newAll} anuncios nuevos.</p>`;
  if(big.length)html+=h2('Para ti')+big.map(card).join('');
- else if(N)html+=`<p style="font-size:15px">Ninguna de las nuevas llega a ${BIG} en «te gustará».</p>`;
+ else if(N)html+=`<p style="font-size:15px">Ninguna de las nuevas llega a ${BIG} de encaje.</p>`;
  const rs=rest.slice(0,MAXSMALL);
- if(rs.length)html+=h2(big.length?'También cumplen todo':'Nuevas que cumplen todo',big.length?'El resto, de más a menos parecidas a lo que te gusta (número = nota «te gustará»).':'Número = nota «te gustará».')+small(rs)+(rest.length>MAXSMALL?`<p style="font-size:13px;color:#5b6773">Y ${rest.length-MAXSMALL} más en el dashboard (filtro «Solo nuevas»).</p>`:'');
+ if(rs.length)html+=h2(big.length?'También cumplen todo':'Nuevas que cumplen todo',big.length?'El resto, de más a menos parecidas a lo que te gusta (número = encaje).':'Número = encaje.')+small(rs)+(rest.length>MAXSMALL?`<p style="font-size:13px;color:#5b6773">Y ${rest.length-MAXSMALL} más en el dashboard (filtro «Solo nuevas»).</p>`:'');
  const pend=R.pend.slice(0,MAXSMALL);
  if(pend.length)html+=h2(`Recientes sin votar (últimos ${RECENT_DAYS} días)`,'Salieron en emails anteriores y aún no tienen 👍 ni 👎. Siguen aquí hasta que las votes en el dashboard o pasen 7 días.')+small(pend)+(R.pend.length>MAXSMALL?`<p style="font-size:13px;color:#5b6773">Y ${R.pend.length-MAXSMALL} más en el dashboard.</p>`:'');
  if(R.drops.length)html+=h2('Han bajado de precio')+small(R.drops.slice(0,10));

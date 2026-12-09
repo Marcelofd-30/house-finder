@@ -54,12 +54,17 @@ if [[ "${HF_PHASES:-1,2}" == *1* ]]; then
   nice -n 10 timeout 180m node ../pi/update.js --phase=1; RC=$?
   [ $RC -ne 0 ] && echo "$TODAY | Pi: la actualización de la mañana terminó con error ($RC); ver el log de la Pi." >> state/update_notes.txt
   node build_uni.js | tail -1                         # rebuild the dashboard + history with this morning's results
+  timeout 20m node update/photos.js --minutes 12 | tail -1   # photos: today's new homes first, then Madrid (the rest in phase 2)
+  node build_uni.js | tail -1
   S1=$(summary pi_run.json); echo "summary phase 1: $S1"
   save "Actualización diaria $TODAY (Pi, mañana)" "daily update (morning): $S1"
 fi
 # ---- phase 2 (rest of the day, slow, until everything is checked or 21:30) ----
 if [[ "${HF_PHASES:-1,2}" == *2* ]]; then
+  # photos for the homes that still have none, in parallel (Fotocasa/Todopisos only: different sites from the slow checks)
+  ( nice -n 15 timeout 15h node update/photos.js --minutes 900 2>&1 | grep -v '^photos [0-9]' | sed -u 's/^/[photos] /' ) & PH=$!
   nice -n 15 timeout 16h node ../pi/update.js --phase=2; RC=$?
+  wait $PH
   [ $RC -ne 0 ] && echo "$TODAY | Pi: la comprobación lenta del día terminó con error ($RC)." >> state/update_notes.txt
   node ../pi/votes-export.js
   node build_uni.js | tail -1

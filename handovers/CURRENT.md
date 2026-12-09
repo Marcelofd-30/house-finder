@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-09 11:45 (Madrid), by Claude on the Pi (Todopisos fix + sites sentence in the email)
+**Last updated:** 2026-12-09 14:30 (Madrid), by Claude on the Pi (dashboard redesign: photos, encaje, market signals, «Hoy»)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`). The MSI, the PC and the phone are not needed.
@@ -12,6 +12,8 @@
   - **Wi-Fi dashboard**: http://kitchen.local:8090 (`pi/server.js`, votes in `~/hf-runner/votes.json`).
 - Criteria change (9 Dec): price limit **600.000 €** (searches up to 600k, tolerance 620k). Above 500k the score drops up to 15 points (full penalty at 600k).
 - 9 Dec 11:45: Todopisos is checked from node with curl, one ad at a time (no browser; node fetch is blocked by Cloudflare). 410 = withdrawn. Its price changes now reach older rows (`merge_metrics.js`). The email starts with one sentence: which sites went well, which had problems.
+- Dashboard v3 (9 Dec 14:30): photo on every card (gallery with arrows/swipe), one score «encaje» (= d.ps; tap for why), compact card (details folded), market signals (€/m² vs area median, days on the market, price sparkline, «Margen para negociar»), «Hoy» strip (new / price drops / withdrawn + site status) replacing the long intro. Email: «encaje» name + photo on the main cards.
+  - Photos: `update/photos.js` (curl, Fotocasa + Todopisos) → `m/photos.json`: 12 min after phase 1 (new homes, then Madrid) and all day in parallel with phase 2 (~16 homes/min, ~2 h for all). Idealista/yaencontre photos come from the checks/new-ad import → `m/photos_iy.json`. Site status shared in `update/site_status.js`.
 - Check lists put Madrid first (`build_uni.js`, `state/check_madrid.json`).
 - Cloud tasks and the claude.ai publish task are disabled.
 
@@ -31,5 +33,5 @@
 - Dashboard only at home (option: Tailscale).
 
 ## Next steps
-1. 10 Dec: check both phases in `~/hf-runner/logs/2026-12-10-update.log` and how far phase 2 got.
+1. 10 Dec: check both phases, the photo step (how many homes got photos) and the new dashboard on the Wi-Fi; in `~/hf-runner/logs/2026-12-10-update.log` and how far phase 2 got.
 2. Then: alert on email failure, update RUNBOOK.md/MAIL.md for the Pi flow.

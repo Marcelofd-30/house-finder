@@ -71,18 +71,75 @@
 .mfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px 12px;margin-top:8px}
 .mfgrid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .mfgrid select{text-transform:none;letter-spacing:0}
+/* v3 (9 Dec 2026): photo cards, one «encaje» score, market signals, «Hoy» strip */
+.hoy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+.hoy .upd{color:var(--muted);margin-right:4px}.hoy .upd b{color:var(--ink)}
+.hoy button.hc{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.hoy button.hc b{font-family:var(--f-mono);font-weight:600;margin-right:3px}.hoy button.hc:hover{border-color:var(--accent)}
+.hoy .sites{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;font-size:12.5px}
+.hoy .site{padding:3px 8px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}.hoy .site.bad{background:var(--warn-soft);color:var(--warn)}
+.hoy .why{flex-basis:100%;font-size:12.5px;color:var(--muted);margin:0}
+.about{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.about>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent)}
+.about .lede{margin:8px 0 2px;font-size:14px;max-width:none}
+.about #intro{margin-top:10px}
+.card{padding:0;gap:0;overflow:hidden}
+.card .bd{padding:12px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.ph{position:relative;aspect-ratio:16/10;background:var(--line);overflow:hidden;user-select:none;-webkit-user-select:none}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.ph .noph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:13px;text-align:center;padding:10px}
+.ph .noph b{font-size:15px;color:var(--ink)}
+.ph .pv{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ph .pv.pr{left:8px}.ph .pv.nx{right:8px}
+.ph .pn{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;padding:2px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.ph .pb{position:absolute;top:8px;left:8px;display:flex;gap:5px;flex-wrap:wrap;max-width:70%}
+.ph .pb span{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:#fff;color:#18222d;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ph .pb .nu{background:#0f6e7a;color:#fff}.ph .pb .dn{background:#17694a;color:#fff}.ph .pb .lk{background:#17694a;color:#fff}.ph .pb .dl{background:#9b2c2c;color:#fff}
+.fit{position:absolute;top:8px;right:8px;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:58px;padding:5px 8px 4px;border-radius:10px;background:#fff;color:#18222d;box-shadow:0 1px 4px rgba(0,0,0,.3);font:inherit}
+.fit b{font-family:var(--f-display);font-size:24px;line-height:1;font-weight:700}.fit small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#5d6b78}
+.fit.hi b{color:#17694a}.fit.mid b{color:#0f6e7a}.fit.lo b{color:#9b2c2c}
+.prow{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.prow .price{font-size:23px;font-weight:600}.prow s{color:var(--muted);font-size:13px}.prow .tt{color:var(--muted);font-size:12.5px;margin-left:auto}
+.card .where{font-size:12px}
+.card h3.title{font-size:15.5px;margin:0}
+.f4{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--ink)}.f4 b{font-family:var(--f-mono);font-weight:600}.f4 span{white-space:nowrap}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.keys span{font-size:12.5px;padding:3px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.keys span.g{border-color:var(--ok);color:var(--ok)}.keys span.f{border-color:var(--warn);color:var(--warn)}
+.mkt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mkt span{font-size:12.5px;padding:3px 8px;border-radius:8px;background:var(--accent-soft);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.mkt .cheap{background:var(--ok-soft);color:var(--ok);font-weight:600}.mkt .dear{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.mkt .neg{background:#17694a;color:#fff;font-weight:600}
+.mkt svg{display:block}
+.xt{display:flex;flex-wrap:wrap;gap:5px}.xt .tag{font-size:11.5px}
+.acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.acts .lnk{color:var(--accent);font-weight:600;text-decoration:none;font-size:13.5px}
+.acts .vote{margin-left:auto}
+details.det{border-top:1px dashed var(--line);padding-top:8px}
+details.det>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13.5px;list-style:none}
+details.det>summary::-webkit-details-marker{display:none}
+details.det>summary::before{content:"▸ "}details.det[open]>summary::before{content:"▾ "}
+details.det[open]>.dbody{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.fitwhy{font-size:13px;background:var(--accent-soft);border-radius:8px;padding:8px 10px;line-height:1.45}
+.fitwhy b{font-family:var(--f-mono)}
+@media (max-width:480px){.prow .tt{margin-left:0;flex-basis:100%}}
+@media (max-width:640px){.cities{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.cbtn{min-width:128px;flex:none;scroll-snap-align:start}}
 .htab{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.htab th,.htab td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);white-space:nowrap}</style>
 <div class="wrap">
   <header>
     <h1>Casas para teletrabajar: Madrid y la costa</h1>
-    <p class="lede" id="lede"></p>
   </header>
+
+  <section class="hoy" id="hoy" aria-label="Hoy"></section>
 
   <section aria-label="Ciudad">
     <div class="cities" id="cities"></div>
   </section>
 
-  <section id="intro" aria-live="polite"></section>
+  <details class="about" id="about"><summary id="about-s">Cómo funciona y claves de la zona</summary>
+    <p class="lede" id="lede"></p>
+    <section id="intro" aria-live="polite"></section>
+  </details>
 
   <details class="wp" id="wp"><summary>Sistema de puntuación (0–100)</summary>
     <p>Cada criterio da de 0 a 100 puntos con una escala fija, igual para todas las ciudades. La nota final es la media ponderada: Alto pesa 3, Medio 2, Bajo 1. Cambia los pesos y el ranking se recalcula al momento; se guardan en este navegador. Los criterios que no aplican a una ciudad (oficina fuera de Madrid, playa en Madrid) no cuentan para ella.</p>
@@ -140,7 +197,7 @@
         <label>€/m²<select data-k="eurMax"><option value="0">Cualquiera</option><option value="1500">Hasta 1.500</option><option value="2000">Hasta 2.000</option><option value="2500">Hasta 2.500</option><option value="3000">Hasta 3.000</option><option value="3500">Hasta 3.500</option></select></label>
         <label>Aeropuerto (media)<select data-k="airMax"><option value="0">Cualquiera</option><option value="20">Hasta 20 min</option><option value="30">Hasta 30 min</option><option value="45">Hasta 45 min</option><option value="60">Hasta 60 min</option></select></label>
         <label id="mf-off">Oficina (hora punta)<select data-k="offMax"><option value="0">Cualquiera</option><option value="30">Hasta 30 min</option><option value="45">Hasta 45 min</option><option value="60">Hasta 60 min</option></select></label>
-        <label>Te gustará<select data-k="psMin"><option value="0">Cualquiera</option><option value="40">40 o más</option><option value="50">50 o más</option><option value="60">60 o más</option><option value="70">70 o más</option></select></label>
+        <label>Encaje<select data-k="psMin"><option value="0">Cualquiera</option><option value="40">40 o más</option><option value="50">50 o más</option><option value="60">60 o más</option><option value="70">70 o más</option></select></label>
         <label>Portal<select data-k="portal"><option value="">Todos</option><option>Fotocasa</option><option>Idealista</option><option>yaencontre</option><option>Todopisos</option><option>habitaclia</option></select></label>
       </div>
       <div class="grp" style="margin-top:8px">
@@ -212,6 +269,21 @@ const A=D.L.map((d,i)=>{d.i=i;const C=CITY[d.c];
   d.miss=[d.g!=="sí"?"garaje sin confirmar":null,!xo?"sin terraza ni jardín":null,d.p>600000?"más de 600.000 €":null,!(d.airAvg&&d.airAvg<=70)?"aeropuerto a más de 70 min":null,d.b<2||/baños/.test(d.w||"")?"2.º baño sin confirmar":null,/dudosa|sin confirmar|Ubicación/.test(d.w||"")?"ubicación sin confirmar":null].filter(Boolean);
   d.ok=!d.miss.length&&!d.anom;
   return d});
+/* ---- market signals: €/m² vs the area, days on the market, price history ---- */
+{const grp=d=>d.t==="casa"?"casa":"piso",md={};const add=(k,v)=>(md[k]=md[k]||[]).push(v);
+ A.forEach(d=>{const e=d.p/d.a;add(d.c+"|"+d.mun+"|"+grp(d),e);add(d.c+"|r"+d.reg+"|"+grp(d),e);add(d.c+"||"+grp(d),e)});
+ const m={};for(const[k,v]of Object.entries(md))if(v.length>=6){const x=[...v].sort((a,b)=>a-b);m[k]=x[Math.floor(x.length/2)]}
+ const T0=A.reduce((a,d)=>d.first&&d.first<a?d.first:a,"9999");
+ A.forEach(d=>{const g=grp(d),gn=g==="casa"?"casas":"pisos";
+  const ref=m[d.c+"|"+d.mun+"|"+g]?[m[d.c+"|"+d.mun+"|"+g],`${gn} de ${d.mun}`]:m[d.c+"|r"+d.reg+"|"+g]?[m[d.c+"|r"+d.reg+"|"+g],`${gn} de la zona ${d.reg}`]:[m[d.c+"||"+g],`${gn} de ${d.c}`];
+  d.area=ref[0]?{pct:Math.round((d.p/d.a/ref[0]-1)*100),name:ref[1],med:Math.round(ref[0])}:null;
+  d.dom=d.first?Math.max(0,Math.round((Date.parse(D.today)-Date.parse(d.first))/864e5)):null;d.domPlus=d.first===T0;
+  const ph=(d.ph||[]).map(x=>x[1]);d.drops=ph.slice(1).filter((p,i)=>p<ph[i]).length;d.pchg=ph.length>1?ph[ph.length-1]-ph[0]:0;
+  d.neg=d.drops>=2||(d.dom!=null&&d.dom>=60)||(d.drops>=1&&d.dom>=30)})}
+const fotoUrl=(k,r)=>k[0]==="f"?`https://static.fotocasa.es/images/ads/${r}?rule=web_948x542_ar`:k[0]==="t"?`https://media.todopisos.es/${k.slice(1)}/${r}`:r;
+const spark=ph=>{const v=ph.map(x=>x[1]);if(v.length<2)return"";const lo=Math.min(...v),hi=Math.max(...v),w=54,h=16,n=v.length-1;
+  const pts=v.map((p,i)=>`${(i/n*w).toFixed(1)},${(hi===lo?h/2:(hi-p)/(hi-lo)*(h-2)+1).toFixed(1)}`).join(" ");
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`};
 const lin=(v,good,bad)=>v==null||v<0?null:Math.max(0,Math.min(100,(bad-v)/(bad-good)*100));
 const LV={3:"Alto",2:"Medio",1:"Bajo",0:"No cuenta"};
 const modeTxt=d=>[d.tr>=0&&d.tr<=1200?"tren a "+dm(d.tr):null,d.me>=0&&d.me<=1000?"metro/tranvía a "+dm(d.me):null,d.bu>0?d.bu+" paradas de bus a 400 m":null].filter(Boolean).join(" · ")||"nada a pie";
@@ -272,7 +344,7 @@ async function setVote(d,v){const old=VOTES[d.hk];const nv=old&&old.v===v?0:v;
   if(DBV&&canVote){try{const ref=DBV.collection("votes").doc(vid(d.hk));if(nv)await ref.set(VOTES[d.hk]);else await ref.delete()}catch(e){if(e&&e.code==="invalid_argument"){canVote=false;render()}vnote("No se pudo guardar el voto ("+(e&&e.code||"error")+"). Inténtalo de nuevo.")}}}
 let vmsg="";function vnote(t){vmsg=t;drawVstat()}
 function drawVstat(){const el=document.getElementById("vstat");if(!el)return;const P=PINFO;
-  el.innerHTML=(P.likes+P.dislikes?"":"Pulsa 👍 o 👎 en cada vivienda: el orden «Para ti» y el email diario aprenden de tus votos. ")+`<b>${P.likes} 👍 · ${P.dislikes} 👎</b> · tus votos pesan un ${P.weight} % en «Te gustará»${P.weight<50?" (sube con cada voto; con ~15 votos ya pesan la mitad)":""}${P.trends.length?" · aprendido: "+P.trends.join(", "):""}${dbState==="local"?" · <i>votos guardados solo en este navegador</i>":dbState==="ro"?" · <i>solo lectura: solo Marcelo vota</i>":""}${vmsg?" · <b style=\"color:#9b2c2c\">"+vmsg+"</b>":""}`}
+  el.innerHTML=(P.likes+P.dislikes?"":"Pulsa 👍 o 👎 en cada vivienda: el orden «Para ti» y el email diario aprenden de tus votos. ")+`<b>${P.likes} 👍 · ${P.dislikes} 👎</b> · tus votos pesan un ${P.weight} % en el encaje${P.weight<50?" (sube con cada voto; con ~15 votos ya pesan la mitad)":""}${P.trends.length?" · aprendido: "+P.trends.join(", "):""}${dbState==="local"?" · <i>votos guardados solo en este navegador</i>":dbState==="ro"?" · <i>solo lectura: solo Marcelo vota</i>":""}${vmsg?" · <b style=\"color:#9b2c2c\">"+vmsg+"</b>":""}`}
 (async()=>{if(window.__HF_VOTES||!window.claude||!claude.use)return;let to=setTimeout(()=>vnote("No se pueden cargar los votos guardados todavía"),10000);
   try{const db=await claude.use("db");const us=await claude.use("user");if(!db){clearTimeout(to);return}DBV=db;
    const own=us?await us.isOwner():null;if(own===false){canVote=false;dbState="ro"}else dbState="db";
@@ -310,7 +382,7 @@ function setup(){drawCities();intro();
   if(st.city==="all"){regSel.innerHTML='<option value="all">Todas las zonas</option>';regSel.disabled=true}
   else{regSel.disabled=false;regSel.innerHTML='<option value="all">Todas las zonas</option>'+Object.keys(CITY[st.city].reg).map(r=>{const n=P.filter(d=>d.reg===r).length;return n?`<option value="${r}"${r===st.reg?" selected":""}>${r} (${n})</option>`:""}).join("")}
   fillMun();
-  const S=[["pref","Para ti: aprende de tus 👍/👎"],["ps","Nota «te gustará» (sin contar votos)"],["rec","Puntuación (mayor primero)"],["new","Fecha de publicación (más recientes)"],["old","Fecha de publicación (más antiguas)"],["drop","Mayor bajada de precio"],["dropnew","Bajadas de precio más recientes"],["price","Precio (más barato)"],["priceD","Precio (más caro)"],["tot","Total con gastos (más barato)"],["eurm2","€/m² (más barato)"],["eurm2D","€/m² (más caro)"],["m2","Tamaño (más grande)"],["m2A","Tamaño (más pequeño)"],["beds","Dormitorios (más primero)"],["baths","Baños (más primero)"],["taste","Parecido a vuestros favoritos"],["kids","Súper y cole más cerca"],["park","Parque más cerca"]];
+  const S=[["pref","Para ti: aprende de tus 👍/👎"],["ps","Encaje (sin contar tus votos)"],["rec","Puntuación (mayor primero)"],["new","Fecha de publicación (más recientes)"],["old","Fecha de publicación (más antiguas)"],["drop","Mayor bajada de precio"],["dropnew","Bajadas de precio más recientes"],["price","Precio (más barato)"],["priceD","Precio (más caro)"],["tot","Total con gastos (más barato)"],["eurm2","€/m² (más barato)"],["eurm2D","€/m² (más caro)"],["m2","Tamaño (más grande)"],["m2A","Tamaño (más pequeño)"],["beds","Dormitorios (más primero)"],["baths","Baños (más primero)"],["taste","Parecido a vuestros favoritos"],["kids","Súper y cole más cerca"],["park","Parque más cerca"]];
   S.push(["air","Más cerca del aeropuerto"]);
   if(st.city==="Madrid")S.push(["km","Más cerca de la oficina"]);
   else if(st.city!=="all")S.push(["beach","Más cerca de la playa"],["ctr","Más cerca del centro"]);
@@ -319,7 +391,18 @@ function setup(){drawCities();intro();
   document.getElementById("only-beach").hidden=st.city==="Madrid";if(st.city==="Madrid")st.beach=false;
   
   ["only-beach","only-air"].forEach(id=>document.getElementById(id).setAttribute("aria-pressed",id==="only-beach"?st.beach:st.air));
-  document.getElementById("lede").innerHTML=lede()}
+  document.getElementById("lede").innerHTML=lede();hoy()}
+function hoy(){const el=document.getElementById("hoy");const T=D.today;const P=pool();const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const nNew=P.filter(d=>d.ok&&(d.nd||d.first)===T).length,nDrop=P.filter(d=>d.ok&&d.pdd===T).length,nGone=(D.hist||[]).filter(h=>h.gone===T&&(st.city==="all"||h.c===st.city)).length;
+  const R=D.run||{};
+  el.innerHTML=`<span class="upd">Hoy, <b>${+T.slice(8)} ${MES[+T.slice(5,7)-1]}</b>${st.city!=="all"?" · "+st.city:""}:</span>
+   <button class="hc" data-h="new" title="Nuevas de hoy que cumplen todo"><b>${nNew}</b>${nNew===1?"nueva":"nuevas"}</button><button class="hc" data-h="drop" title="Han bajado de precio hoy"><b>${nDrop}</b>${nDrop===1?"bajada":"bajadas"} de precio</button><button class="hc" data-h="gone" title="Anuncios retirados o vendidos hoy"><b>${nGone}</b>${nGone===1?"retirada":"retiradas"}</button>
+   <span class="sites" title="Webs revisadas hoy">${R.ran?[...R.ok.map(x=>`<span class="site">✓ ${x}</span>`),...R.bad.map(b=>`<span class="site bad" title="${b.why}">⚠ ${b.site}</span>`)].join(""):`<span class="site bad">⚠ Hoy no se revisaron las webs</span>`}</span>
+   ${R.bad&&R.bad.length?`<p class="why">${R.bad.map(b=>b.site+": "+b.why).join(" · ")}</p>`:""}`;
+  document.getElementById("about-s").textContent=st.city==="all"?"Cómo funciona y comparativa de las cuatro ciudades":"Cómo funciona y claves de "+st.city}
+document.getElementById("hoy").addEventListener("click",e=>{const b=e.target.closest(".hc");if(!b)return;const h=b.dataset.h;
+  if(h==="gone"){const hb=document.getElementById("histbox");hb.open=true;document.getElementById("hist-h").scrollIntoView({behavior:"smooth"});return}
+  applyState(h==="new"?{city:st.city,days:1,sort:"new"}:{city:st.city,drop:true,sort:"dropnew"});drawViews("");document.getElementById("list").scrollIntoView({behavior:"smooth"})});
 function lede(){const n=A.length,nt=A.filter(d=>d.src==="t").length,nn=A.filter(d=>d.nu).length;
   return `${n.toLocaleString("es-ES")} viviendas en Madrid, Valencia, Málaga y Alicante con 3+ dormitorios, 2+ baños, sin plantas bajas, sin ocupar y hasta ~620.000 €. Precios y disponibilidad comprobados en Fotocasa y Todopisos; última actualización: ${D.today||"—"} (${nt} vienen solo de Todopisos y ${nn} son nuevas de los últimos 7 días). Cada tarjeta muestra lo que costaría de verdad con impuestos y gastos. Por defecto solo se ven las que cumplen todos vuestros requisitos: 100 m² o más, 3+ dormitorios, 2+ baños, garaje, terraza o jardín, hasta 600.000 € (de 500.000 a 600.000 € con menos puntos) y aeropuerto a 70 min de media como mucho (ampliado el 21 de noviembre porque los chalets que os gustan cuestan hasta 480.000 € y están a 55–70 min del aeropuerto; más barato y más cerca sigue puntuando más). La puntuación incluye lo que os gusta según los 9 anuncios que me pasasteis: sobre todo chalets con jardín o patio propio, porche y mucho espacio; también áticos con terraza grande en urbanización con piscina; y lo que se ve en las fotos. Cada una tiene una puntuación de 0 a 100 y su puesto en el ranking junto al precio; abre <b>Sistema de puntuación</b> para ver la escala de cada criterio y cambiar los pesos.`}
 function fillMun(){const ms=[...new Set(pool().filter(d=>st.reg==="all"||d.reg===st.reg).map(d=>d.mun))].sort((a,b)=>a.localeCompare(b,"es"));
@@ -353,15 +436,45 @@ function cardHTML(d){const f=d.vote>0;const C=CITY[d.c];
     mv=`<div class="commute"><span class="chip ${ln[0]}">${ln[1]}</span><span>${ln[2]}</span><span class="km">· ${Math.round(d.km)} km a la oficina</span></div>`+
      (d.airAvg?`<div class="commute"><span class="chip bus">✈ Barajas</span><span>~${d.airAvg} min de media (${d.afm} sin tráfico)</span>${d.trf?`<span class="tag ${TRF[d.trf[0]][0]}" title="${d.trf[1]}">${TRF[d.trf[0]][1]}</span>`:""}</div>`:"")}
   else mv=`<div class="commute"><span class="chip bus">✈ Aeropuerto</span><span>~${d.airAvg??"?"} min de media</span><span class="km">· ${km(d.cen)} al centro de ${d.c}</span></div>`;
-  mv+=`<div class="commute"><span class="modes"><span class="chip ${d.tr>=0&&d.tr<=1200?"c2":"off"}">Tren</span><span class="chip ${d.me>=0&&d.me<=1000?"metro":"off"}">Metro/tranvía</span><span class="chip ${d.bu>0?"bus":"off"}">Bus</span></span><span class="km">${modeTxt(d)}</span></div>`;
+  mv+=`<div class="commute"><span class="km">Transporte público: ${modeTxt(d)}</span></div>`;
   const run=[];if(d.cm)run.push(`Comunidad ${d.cm} €/mes`);if(d.ibi)run.push(`IBI ${d.ibi.toLocaleString("es-ES")} €/año`);
+  // photo
+  const fo=d.fo||[],np=fo.length-1;
+  const ph=np>0?`<img src="${fotoUrl(fo[0],fo[1])}" alt="Foto de la vivienda en ${d.mun}" loading="lazy" referrerpolicy="no-referrer" data-i="${d.i}" data-p="0" onerror="this.style.visibility='hidden'">${np>1?`<button class="pv pr" data-i="${d.i}" data-d="-1" aria-label="Foto anterior">‹</button><button class="pv nx" data-i="${d.i}" data-d="1" aria-label="Foto siguiente">›</button><span class="pn">1/${np}</span>`:""}`
+   :`<div class="noph"><b>${TL[d.t]}</b><span>Sin fotos todavía: se añaden cada día.<br>Mira las fotos en el anuncio.</span></div>`;
+  const pb=[d.vote>0?'<span class="lk">👍 Te gusta</span>':d.vote<0?'<span class="dl">👎 Descartada</span>':"",d.nu?'<span class="nu">Nueva</span>':"",d.pd&&d.pd>d.p?`<span class="dn">Ha bajado ${keur(d.pd-d.p)}</span>`:""].join("");
+  const fc=d.ps>=70?"hi":d.ps<45?"lo":"mid";
+  // key facts at a glance
+  const k=[];const cls=(v,g,b)=>v==null?"":v<=g?"g":v>=b?"f":"";
+  if(d.airAvg)k.push(`<span class="${cls(d.airAvg,30,60)}" title="Aeropuerto: tiempo medio en coche con tráfico">✈ ${d.airAvg} min</span>`);
+  if(d.offAvg)k.push(`<span class="${cls(d.offAvg,30,50)}" title="Oficina (Méndez Álvaro) en coche, hora punta">🏢 ${d.offAvg} min</span>`);
+  if(d.c!=="Madrid"&&d.beach!=null)k.push(`<span class="${cls(d.beach,1,8)}" title="Playa">🏖 ${km(d.beach)}</span>`);
+  k.push(`<span class="${cls(d.cp[1],400,900)}" title="Colegio público más cercano${d.cp[0]?": "+d.cp[0]:""}">🏫 ${dm(d.cp[1])}</span>`);
+  k.push(`<span class="${cls(d.su[1],400,900)}" title="Supermercado${d.su[0]?": "+d.su[0]:""}">🛒 ${dm(d.su[1])}</span>`);
+  k.push(`<span class="${cls(d.pkd>=0?d.pkd:null,400,900)}" title="Parque más cercano · ${d.pha||0} ha de parques a 1 km">🌳 ${dm(d.pkd>=0?d.pkd:null)}</span>`);
+  // market signals
+  const mk=[];
+  if(d.area){const p=d.area.pct,t=`€/m² ${Math.round(d.p/d.a).toLocaleString("es-ES")} frente a ${d.area.med.toLocaleString("es-ES")} de mediana en ${d.area.name}`;
+    mk.push(p<=-5?`<span class="cheap" title="${t}">${-p} % más barata que la zona</span>`:p>=5?`<span class="dear" title="${t}">${p} % más cara que la zona</span>`:`<span title="${t}">Precio normal para la zona</span>`)}
+  if(d.dom!=null)mk.push(`<span title="${d.domPlus?"Ya estaba anunciada cuando empezó el seguimiento ("+d.first.slice(8)+"/"+d.first.slice(5,7)+"), así que lleva más tiempo":"Desde que apareció el anuncio"}">${d.dom===0?"Anunciada hoy":(d.domPlus?"Más de ":"")+d.dom+(d.dom===1?" día":" días")+" en venta"}</span>`);
+  if(d.ph&&d.ph.length>1)mk.push(`<span title="Historial de precio: ${d.ph.map(x=>keur(x[1])+(x[0]?" ("+x[0].slice(8)+"/"+x[0].slice(5,7)+")":"")).join(" → ")}">${spark(d.ph)}${d.drops?d.drops+(d.drops>1?" bajadas":" bajada"):"subió"} · ${d.pchg<0?"−":"+"}${keur(Math.abs(d.pchg))}</span>`);
+  if(d.neg)mk.push(`<span class="neg" title="Lleva tiempo anunciada o ya ha bajado de precio: buena señal para negociar">Margen para negociar</span>`);
+  const warn=[d.w?`<span class="tag warn">${d.w}</span>`:"",d.miss.length?`<span class="tag warn">No cumple: ${d.miss.join(", ")}</span>`:"",d.g!=="sí"?gt:""].join("");
+  const P=PINFO;
   return `<article class="card${f?" liked":d.vote<0?" disl":""}">
-   <div class="top"><div style="min-width:0"><div class="where">${st.city==="all"?d.c+" · ":""}${d.mun}${d.z&&d.z!==d.mun?" · "+d.z:""}</div><h3 class="title">${d.n}</h3></div>
-   <div style="text-align:right;flex:none"><div class="rk">${d.ok?`<i>#${st.city==="all"?d.rkg:d.rk}</i>`:'<span>sin ranking</span>'}<b>${Math.round(d.sc)}</b><span>/100</span></div><div class="price">${eur(d.p)}</div>${d.pd?`<div class="total">antes ${eur(d.pd)}</div>`:""}</div></div>
-   <div class="facts"><div><b>${d.a}</b><small>m²</small></div><div><b>${Math.round(d.p/d.a).toLocaleString("es-ES")}</b><small>€/m²</small></div><div><b>${d.h}</b><small>dorm.</small></div><div><b>${d.b}</b><small>baños</small></div></div>
-   <div class="pref ${d.ps>=70?"hi":d.ps<45?"lo":""}">${d.vote>0?"<b>👍</b><span>Te gusta</span>":d.vote<0?"<b>👎</b><span>Descartada: va al final de la lista</span>":`<b>${d.ps}</b><span>/100 te gustará</span>${d.pwhy?`<i>· ${d.pwhy}</i>`:""}`}</div>
+   <div class="ph">${ph}<div class="pb">${pb}</div><button class="fit ${fc}" data-i="${d.i}" title="Encaje: cuánto encaja con lo que buscáis. Pulsa para ver por qué."><b>${d.ps??Math.round(d.sc)}</b><small>encaje</small></button></div>
+   <div class="bd">
+   <div class="where">${st.city==="all"?d.c+" · ":""}${d.mun}${d.z&&d.z!==d.mun?" · "+d.z:""}</div>
+   <div class="prow"><span class="price">${eur(d.p)}</span>${d.pd&&d.pd>d.p?`<s>${eur(d.pd)}</s>`:""}<span class="tt">${eur(d.tot)} con impuestos y gastos</span></div>
+   <h3 class="title">${d.n}</h3>
+   <div class="f4"><span><b>${d.a}</b> m²</span><span><b>${d.h}</b> dorm.</span><span><b>${d.b}</b> baños</span><span><b>${Math.round(d.p/d.a).toLocaleString("es-ES")}</b> €/m²</span></div>
+   <div class="keys">${k.join("")}</div>
+   ${mk.length?`<div class="mkt">${mk.join("")}</div>`:""}
+   <div class="xt">${d.x.map(x=>`<span class="tag">${x}</span>`).join("")}${warn}</div>
+   <details class="det" data-i="${d.i}"><summary>Ver detalles: encaje, trayectos, servicios y costes</summary><div class="dbody">
+   <div class="fitwhy"><b>${d.ps??"—"}/100 de encaje</b>${d.pwhy?" · "+d.pwhy:""}<br>Sale de: puntuación por criterios <b>${Math.round(d.sc)}</b>/100 (${d.ok?"#"+d.rk+" en "+d.c:"fuera del ranking"})${d.tz?` · parecido a vuestros favoritos <b>${d.tz.idx}</b>/100`:""}${P.likes+P.dislikes?` · tus ${P.likes+P.dislikes} votos (pesan un ${P.weight} %)`:""}.${d.vn?`<br><i>Mis notas de las fotos (${d.vv}/5):</i> ${d.vn}`:""}</div>
+   <details class="sco"><summary><span>Puntuación por criterios: ${Math.round(d.sc)}/100</span><b>ver cada criterio</b></summary>${CRIT.map((c,i)=>{const v=d.sub[i];if(v==null)return"";const w=WT[c.k];return `<div class="crow${w?"":" off"}"><div class="cn">${c.n} <span class="run">· ${LV[w]}</span><small>${c.v(d)}</small></div><div class="sbar"><i style="width:${Math.round(v)}%"></i></div><div class="sv">${Math.round(v)}</div></div>`}).join("")}</details>
    ${mv}
-   ${d.tz?`<div class="taste"><div><b>${d.tz.idx}</b><span>/100 parecido a vuestros favoritos</span></div>${d.vn?`<p><i>Mis notas de las fotos (${d.vv}/5):</i> ${d.vn}</p>`:""}</div>`:""}
    <dl class="near">
     ${d.c!=="Madrid"?`<dt>Playa</dt><dd></dd><dd class="m ${d.beach<=1?"good":d.beach>8?"far":""}">${km(d.beach)}</dd>`:""}
     <dt>Supermercado</dt><dd>${d.su[0]||""}</dd><dd class="m ${dc(d.su[1])}">${dm(d.su[1])}</dd>
@@ -372,13 +485,15 @@ function cardHTML(d){const f=d.vote>0;const C=CITY[d.c];
     <dt>Centro de salud</dt><dd></dd><dd class="m ${dc(d.csd>=0?d.csd:null)}">${dm(d.csd>=0?d.csd:null)}</dd>
     <dt>Parque</dt><dd>${d.pha||0} ha de parques a 1 km</dd><dd class="m ${dc(d.pkd>=0?d.pkd:null)}">${dm(d.pkd>=0?d.pkd:null)}</dd>
    </dl>
-   <details class="sco"><summary><span>Por qué tiene ${Math.round(d.sc)} puntos</span><b>${d.ok?"#"+d.rk+" en "+d.c:"fuera del ranking"}</b></summary>${CRIT.map((c,i)=>{const v=d.sub[i];if(v==null)return"";const w=WT[c.k];return `<div class="crow${w?"":" off"}"><div class="cn">${c.n} <span class="run">· ${LV[w]}</span><small>${c.v(d)}</small></div><div class="sbar"><i style="width:${Math.round(v)}%"></i></div><div class="sv">${Math.round(v)}</div></div>`}).join("")}</details>
    <details class="cost"><summary><span>Total con impuestos y gastos</span><b>${eur(d.tot)}</b></summary>
     <dl><dt>Precio</dt><dd>${eur(d.p)}</dd><dt>${d.taxL}</dt><dd>${eur(d.tax)}</dd><dt>Notaría, registro, gestoría, tasación</dt><dd>≈ ${eur(FEES)}</dd><dt class="tot">Total</dt><dd class="tot">${eur(d.tot)}</dd></dl></details>
    ${run.length?`<div class="run">${run.join(" · ")} (según el anuncio)</div>`:""}
-   <div class="tags">${d.nu?'<span class="tag pick">Nueva</span>':""}${d.cur?'<span class="tag pick">Revisada</span>':""}${d.lu?'<span class="tag">Luminosa (según anuncio)</span>':""}${d.pd?`<span class="tag down">Ha bajado ${keur(d.pd-d.p)}</span>`:""}${d.ph&&d.ph.length>1?`<span class="tag" title="Historial de precio">Precio: ${d.ph.map(x=>keur(x[1])+(x[0]?' ('+x[0].slice(8)+'/'+x[0].slice(5,7)+')':'')).join(' → ')}</span>`:""}${d.first&&d.first<D.today?`<span class="tag">En la base desde ${d.first.slice(8)}/${d.first.slice(5,7)}</span>`:""}<span class="tag">${TL[d.t]}</span>${d.x.map(x=>`<span class="tag">${x}</span>`).join("")}${gt}${d.w?`<span class="tag warn">${d.w}</span>`:""}${d.miss.length?`<span class="tag warn">No cumple: ${d.miss.join(", ")}</span>`:""}</div>
+   <div class="tags">${d.cur?'<span class="tag pick">Revisada</span>':""}${d.lu?'<span class="tag">Luminosa (según anuncio)</span>':""}<span class="tag">${TL[d.t]}</span>${d.g==="sí"?gt:""}${d.first?`<span class="tag">En la base desde ${d.first.slice(8)}/${d.first.slice(5,7)}</span>`:""}</div>
    ${d.note?`<p class="note">${d.note}</p>`:""}
-   <div class="actions"><div class="links">${d.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join("")}<a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${d.lat},${d.lng}" target="_blank" rel="noopener">Street View ↗</a></div>${canVote?`<div class="vote"><button class="vb up" data-i="${d.i}" data-v="1" aria-pressed="${d.vote>0}" title="Me gusta">👍</button><button class="vb dn" data-i="${d.i}" data-v="-1" aria-pressed="${d.vote<0}" title="No me gusta">👎</button></div>`:""}</div>
+   <div class="links">${d.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join("")}<a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${d.lat},${d.lng}" target="_blank" rel="noopener">Street View ↗</a></div>
+   </div></details>
+   <div class="acts"><a class="lnk" href="${d.s[0][1]}" target="_blank" rel="noopener">Ver anuncio en ${String(d.s[0][0]).replace(/ \(\d+\)$/,"")} ↗</a>${canVote?`<div class="vote"><button class="vb up" data-i="${d.i}" data-v="1" aria-pressed="${d.vote>0}" title="Me gusta">👍</button><button class="vb dn" data-i="${d.i}" data-v="-1" aria-pressed="${d.vote<0}" title="No me gusta">👎</button></div>`:""}</div>
+   </div>
   </article>`}
 /* ---- map ---- */
 let map=null,dotLayer=null,tiles=null,tileOK=false,tileErr=0,sel=null,lastCity=null;
@@ -418,7 +533,7 @@ function drawMap(r,refit){if(!map)initMap();setTimeout(()=>map.invalidateSize(),
   dotLayer.clearLayers();
   [...r].sort((a,b)=>(b.vote<0)-(a.vote<0)||TOP.has(a)-TOP.has(b)||a.vote-b.vote).forEach(d=>{const t=TOP.has(d);const f=d.vote>0;const x=d.vote<0;
     const m=L.circleMarker([d.lat,d.lng],{radius:(t?7:5)*(f?1.3:1),color:d===sel?getComputedStyle(document.documentElement).getPropertyValue("--ink"):f?"#17694a":t?"#18222d":"#ffffff",weight:d===sel?3:f?3:t?2:1,fillColor:COL[d.t],fillOpacity:x?.25:.95,opacity:x?.4:1});
-    m.bindTooltip(`${d.vote>0?"👍 ":d.vote<0?"👎 ":""}${d.mun} · ${d.n} · ${eur(d.p)}${d.vote?"":" · te gustará "+d.ps}`,{direction:"top",offset:[0,-4]});
+    m.bindTooltip(`${d.vote>0?"👍 ":d.vote<0?"👎 ":""}${d.mun} · ${d.n} · ${eur(d.p)}${" · encaje "+d.ps}`,{direction:"top",offset:[0,-4]});
     m.on("click",()=>{sel=d;render()});m.addTo(dotLayer)});
   const side=document.getElementById("side");
   side.innerHTML=sel&&r.includes(sel)?cardHTML(sel):'<p class="hint">Toca un punto para ver la vivienda. Usa la rueda o los dedos para hacer zoom. Los puntos con borde oscuro son el Top 12 de cada ciudad.</p>'}
@@ -433,7 +548,14 @@ function render(refit){
   if(!r.length){Lst.innerHTML='<p class="empty">Ninguna vivienda con estos filtros. Prueba a quitar alguno.</p>';return}
   Lst.innerHTML=r.slice(0,st.lim).map(cardHTML).join("")+(r.length>st.lim?`<button class="more" id="more">Ver ${Math.min(48,r.length-st.lim)} más (quedan ${r.length-st.lim})</button>`:"");
 }
-function onStar(e){const b=e.target.closest(".vb");if(b){if(!canVote)return true;setVote(A[+b.dataset.i],+b.dataset.v);return true}}
+function flip(card,dir){const img=card.querySelector(".ph img");if(!img)return;const d=A[+img.dataset.i],fo=d.fo||[],n=fo.length-1;if(n<2)return;
+  const p=((+img.dataset.p+dir)%n+n)%n;img.dataset.p=p;img.style.visibility="";img.src=fotoUrl(fo[0],fo[p+1]);const c=card.querySelector(".ph .pn");if(c)c.textContent=(p+1)+"/"+n}
+function onStar(e){const b=e.target.closest(".vb");if(b){if(!canVote)return true;setVote(A[+b.dataset.i],+b.dataset.v);return true}
+  const pv=e.target.closest(".pv");if(pv){flip(pv.closest(".card"),+pv.dataset.d);return true}
+  if(e.target.matches(".ph img")){flip(e.target.closest(".card"),1);return true}
+  const ft=e.target.closest(".fit");if(ft){const det=ft.closest(".card").querySelector("details.det");if(det){det.open=true;det.scrollIntoView({behavior:"smooth",block:"nearest"})}return true}}
+{let x0=null;const ts=e=>{if(e.target.closest(".ph"))x0=e.touches[0].clientX};const te=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){const c=e.target.closest(".card");if(c)flip(c,dx<0?1:-1)}};
+ ["list","side"].forEach(id=>{const el=document.getElementById(id);el.addEventListener("touchstart",ts,{passive:true});el.addEventListener("touchend",te,{passive:true})})}
 document.getElementById("side").addEventListener("click",onStar);
 document.getElementById("list").addEventListener("click",e=>{if(onStar(e))return;if(e.target.id==="more"){st.lim+=48;render()}});
 const reset=()=>{st.lim=48};
@@ -462,7 +584,7 @@ function syncUI(){document.querySelectorAll("#g-tipo .f").forEach(x=>x.setAttrib
   document.querySelectorAll("#moref select").forEach(x=>x.value=String(st[x.dataset.k]));document.querySelectorAll("#moref [data-t]").forEach(b=>b.setAttribute("aria-pressed",st[b.dataset.t]));
   document.getElementById("mf-off").hidden=st.city!=="Madrid";mfCount()}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const PRESETS={"Nuevas de la semana, por «te gustará»":{days:7,sort:"ps"},"Casas con jardín sin votar":{tipo:"casa",jar:true,nov:true,sort:"ps"},"Bajadas de precio recientes":{drop:true,sort:"dropnew"}};
+const PRESETS={"Nuevas de la semana, por encaje":{days:7,sort:"ps"},"Casas con jardín sin votar":{tipo:"casa",jar:true,nov:true,sort:"ps"},"Bajadas de precio recientes":{drop:true,sort:"dropnew"}};
 let VIEWS={};try{VIEWS=JSON.parse(localStorage.getItem("uni_views")||"{}")||{}}catch(e){VIEWS={}}
 const vSel=document.getElementById("views"),vForm=document.getElementById("v-form"),vName=document.getElementById("v-name");
 function drawViews(cur){const mine=Object.keys(VIEWS).sort((a,b)=>a.localeCompare(b,"es"));
