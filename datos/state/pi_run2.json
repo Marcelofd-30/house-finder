@@ -1,0 +1,30 @@
+{
+ "today": "2026-12-10",
+ "steps": {
+  "id_rest": {
+   "ok": true,
+   "skipped": "nothing left",
+   "min": 0
+  },
+  "ye_rest": {
+   "ok": true,
+   "dead": 0,
+   "changed": 4,
+   "checked": 70,
+   "of": 93,
+   "failed": 3,
+   "left": 23,
+   "stop": "el portal siguió frenando tras 10 esperas",
+   "min": 253.8
+  },
+  "tp_rest": {
+   "ok": true,
+   "skipped": "nothing left",
+   "min": 0
+  }
+ },
+ "problems": [
+  "yaencontre: quedaron 23 de 93 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas)."
+ ],
+ "minutes": 253.8
+}
