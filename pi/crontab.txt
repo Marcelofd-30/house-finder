@@ -2,6 +2,8 @@
 # Install or refresh:  crontab /home/claude/claude-work/house-finder/pi/crontab.txt
 # Daily update at 06:12: morning part (~1 h), then slow checks of every ad until done or 21:30. pi/cron.sh runs the latest GitHub code.
 12 6 * * * /home/claude/claude-work/house-finder/pi/cron.sh update
+# Weekly full sweep (every results page of all four sites, slowly): Saturday 22:07 until Sunday 05:00.
+7 22 * * 6 /home/claude/claude-work/house-finder/pi/cron.sh sweep
 # Daily email: every 2 h from 08:42 to 22:42; the task itself sends at most one email a day.
 42 8-22/2 * * * /home/claude/claude-work/house-finder/pi/cron.sh mail
 # Wi-Fi dashboard (http://kitchen.local:8090): start at boot, restart within 10 min if it stops.
