@@ -5,6 +5,8 @@
 // slowly (pauses every 20/10 requests, 5–8 min waits when they slow down). Homes already in the dashboard under another
 // portal (same city, rooms, size ±3 %, price ±6 %, within 400 m) are skipped.
 // Env: HF_UNTIL (ISO time to stop sweeping; default +7 h), HF_TODAY, HF_PROFILE, HF_CHROME, DISPLAY. Progress: state/sw_new_<site>.json
+// Resume (v2): progress is also kept in ~/hf-runner/sweep_keep/ (outside the repo, so git clean and a reboot do not lose it).
+// A restart within 14 h reuses it: ads already found are kept, ads already opened are skipped, a finished Fotocasa sweep is not redone.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const TODAY = process.env.HF_TODAY || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
@@ -26,6 +28,16 @@ const K = { f: new Set(), i: new Set(), y: new Set(), t: new Set() };
 for (const d of L) for (const s of d.s || []) { const u = s[1]; let m;
   if ((m = u.match(/fotocasa.*\/(\d{8,9})\/d/))) K.f.add(m[1]); else if ((m = u.match(/idealista\.com\/inmueble\/(\d+)/))) K.i.add(m[1]);
   else if ((m = u.match(/yaencontre\.com.*inmueble-\d+-(\d+)/))) K.y.add(m[1]); else if ((m = u.match(/todopisos\.es\/inmueble\/(\d+)/))) K.t.add(m[1]); }
+// ---- resume after a crash or reboot ----
+const KEEP = process.env.HF_SWEEP_KEEP || path.join(process.env.HOME, 'hf-runner/sweep_keep'); fs.mkdirSync(KEEP, { recursive: true });
+const kf = n => path.join(KEEP, n + '.json');
+const kread = n => { try { const f = kf(n); if (Date.now() - fs.statSync(f).mtimeMs > 14 * 36e5) return null; return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
+const kwrite = (n, v) => { fs.writeFileSync(kf(n) + '.tmp', JSON.stringify(v)); fs.renameSync(kf(n) + '.tmp', kf(n)); };
+const yid = x => String(x.ref || x.reference || x.id).split('-').pop();
+const PRIOR = {}; for (const p of ['idealista', 'yaencontre', 'todopisos']) { const k = kread(p) || {}; PRIOR[p] = { found: k.found || [], opened: k.opened || [] };
+  const ids = [...PRIOR[p].opened, ...PRIOR[p].found.map(x => p === 'yaencontre' ? yid(x) : String(x.id))]; for (const i of ids) K[p[0]].add(String(i));
+  if (k.found) log('resume', p, 'found before', PRIOR[p].found.length, 'opened before', PRIOR[p].opened.length); }
+const FC_PRIOR = kread('fotocasa'); if (FC_PRIOR) log('resume fotocasa: sweep already done,', (FC_PRIOR.NEW || []).length, 'kept');
 log('dashboard has', L.length, 'homes · links fotocasa', K.f.size, 'idealista', K.i.size, 'yaencontre', K.y.size, 'todopisos', K.t.size, '· sweep until', new Date(UNTIL).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }));
 
 (async () => {
@@ -48,12 +60,14 @@ log('dashboard has', L.length, 'homes · links fotocasa', K.f.size, 'idealista',
   // ---- Fotocasa: its search returns full data, so the sweep is just "every page, no date limit" ----
   const pf = ctx.pages()[0] || await ctx.newPage(); pf.on('dialog', d => d.dismiss().catch(() => {}));
   const fotocasa = async () => {
+    if (FC_PRIOR) { SUM.sites.fotocasa = { ...(FC_PRIOR.sum || {}), resumed: true }; return; }
     await openP(pf, 'https://www.fotocasa.es/es/'); log(await pf.evaluate(LIB('browser_lib.js')));
     const known = [...K.f, ...read('state/fc_check.txt').split(',').filter(Boolean).map(s => String(parseInt(s.slice(0, -2), 36)))];
     await pf.evaluate(k => { __HF.known = new Set(k); }, known);
     const seen = (JSON.parse(read('seen_ids.json') || '{}').fotocasa || []).join(',');
     const fn = await pf.evaluate(s => __HF.findNew(s, 36500, 400), seen);
     log('fotocasa sweep', JSON.stringify(fn).slice(0, 300)); SUM.sites.fotocasa = { candidates: fn.candidates, checked: fn.checked, why: fn.why };
+    kwrite('fotocasa', { NEW: await pf.evaluate(() => __HF.NEW || []), checked: await pf.evaluate(() => __HF.checked || []), sum: SUM.sites.fotocasa });
   };
   // ---- Idealista / yaencontre / Todopisos: background run in their own tab, progress saved every minute ----
   const other = async (portal, url, wait, o) => {
@@ -66,17 +80,19 @@ log('dashboard has', L.length, 'homes · links fotocasa', K.f.size, 'idealista',
       let s; try { s = await pg.evaluate(() => ({ st: __PT.status, n: (__PT.NEW || []).length, req: __PT.nreq || 0, waits: __PT.waits || 0, why: __PT.why })); }
       catch (e) { log(portal, 'page error', e.message.slice(0, 100)); break; }
       if (s.n !== last) { fs.writeFileSync(`state/sw_new_${portal}.json`, JSON.stringify(await pg.evaluate(() => __PT.NEW || []))); last = s.n; }
+      try { const k = await pg.evaluate(() => ({ found: __PT.NEW || [], opened: [...(__PT.opened || [])].map(x => String(x).split('-').pop()) }));
+        kwrite(portal, { found: [...PRIOR[portal].found, ...k.found], opened: [...new Set([...PRIOR[portal].opened, ...k.opened])] }); } catch (e) {}
       log(portal, s.st, 'new', s.n, 'requests', s.req, 'waits', s.waits);
       if (s.st === 'done' || /^error/.test(s.st)) { if (/^error/.test(s.st)) problem(`Barrido ${portal}: ${s.st.slice(0, 120)}`); SUM.sites[portal] = { status: s.st, new: s.n, requests: s.req, waits: s.waits, why: s.why }; break; }
       if (Date.now() > UNTIL + 25 * 6e4) { problem(`Barrido ${portal}: no terminó a tiempo; se guarda lo encontrado.`); SUM.sites[portal] = { status: 'stopped', new: s.n, requests: s.req, why: s.why }; break; }
     }
     const nw = await pg.evaluate(() => __PT.NEW || []).catch(() => JSON.parse(read(`state/sw_new_${portal}.json`) || '[]'));
-    fs.writeFileSync(`state/sw_new_${portal}.json`, JSON.stringify(nw)); await pg.close().catch(() => {}); return nw;
+    fs.writeFileSync(`state/sw_new_${portal}.json`, JSON.stringify(nw)); await pg.close().catch(() => {}); return [...PRIOR[portal].found, ...nw];
   };
   const jobs = [];
-  if (ONLY.includes('idealista')) jobs.push(other('idealista', 'https://www.idealista.com/', 8000, { known: [...K.i], batch: 20, pause: 60 }).catch(e => { problem('Barrido idealista falló: ' + e.message.slice(0, 120)); return JSON.parse(read('state/sw_new_idealista.json') || '[]'); }));
-  if (ONLY.includes('yaencontre')) jobs.push(other('yaencontre', 'https://www.yaencontre.com/', 4000, { known: [...K.y], batch: 10, pause: 90 }).catch(e => { problem('Barrido yaencontre falló: ' + e.message.slice(0, 120)); return JSON.parse(read('state/sw_new_yaencontre.json') || '[]'); }));
-  if (ONLY.includes('todopisos')) jobs.push(other('todopisos', 'https://www.todopisos.es/', 4000, { known: [...K.t] }).catch(e => { problem('Barrido todopisos falló: ' + e.message.slice(0, 120)); return JSON.parse(read('state/sw_new_todopisos.json') || '[]'); }));
+  if (ONLY.includes('idealista')) jobs.push(other('idealista', 'https://www.idealista.com/', 8000, { known: [...K.i], batch: 20, pause: 60 }).catch(e => { problem('Barrido idealista falló: ' + e.message.slice(0, 120)); return [...PRIOR.idealista.found, ...JSON.parse(read('state/sw_new_idealista.json') || '[]')]; }));
+  if (ONLY.includes('yaencontre')) jobs.push(other('yaencontre', 'https://www.yaencontre.com/', 4000, { known: [...K.y], batch: 10, pause: 90 }).catch(e => { problem('Barrido yaencontre falló: ' + e.message.slice(0, 120)); return [...PRIOR.yaencontre.found, ...JSON.parse(read('state/sw_new_yaencontre.json') || '[]')]; }));
+  if (ONLY.includes('todopisos')) jobs.push(other('todopisos', 'https://www.todopisos.es/', 4000, { known: [...K.t] }).catch(e => { problem('Barrido todopisos falló: ' + e.message.slice(0, 120)); return [...PRIOR.todopisos.found, ...JSON.parse(read('state/sw_new_todopisos.json') || '[]')]; }));
   if (ONLY.includes('fotocasa')) await fotocasa().catch(e => problem('Barrido fotocasa falló: ' + e.message.slice(0, 120)));
   const NEWP = (await Promise.all(jobs)).flat();
   log('sweep done; candidates from other sites', NEWP.length);
@@ -85,6 +101,7 @@ log('dashboard has', L.length, 'homes · links fotocasa', K.f.size, 'idealista',
   try {
     if (!/fotocasa/.test(pf.url())) { await openP(pf, 'https://www.fotocasa.es/es/'); log(await pf.evaluate(LIB('browser_lib.js'))); }
     await pf.evaluate(() => { if (!window.__HF.NEW) __HF.NEW = []; });
+    if (FC_PRIOR) await pf.evaluate(f => { __HF.NEW = f.NEW || []; __HF.checked = f.checked || []; }, FC_PRIOR);
     await pf.evaluate(n => { window.name = JSON.stringify({ NEW: n }); }, NEWP);
     const imp = await pf.evaluate(() => __HF.importNew());
     const Lc = L.map(d => [d.c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), d.lat, d.lng, d.p, d.a, d.h]);
@@ -105,6 +122,7 @@ log('dashboard has', L.length, 'homes · links fotocasa', K.f.size, 'idealista',
     if (checked) { fs.writeFileSync('state/sweep_seen.txt', checked); apply('seen', 'state/sweep_seen.txt'); }
   } catch (e) { problem('Barrido: la importación falló: ' + e.message.slice(0, 150)); }
 
+  if (SUM.import && !SUM.problems.some(m => /importación/.test(m))) for (const n of ['fotocasa', 'idealista', 'yaencontre', 'todopisos']) fs.rmSync(kf(n), { force: true });
   await ctx.close();
   SUM.finished = new Date().toISOString();
   fs.writeFileSync('state/sweep_run.json', JSON.stringify(SUM, null, 1));
