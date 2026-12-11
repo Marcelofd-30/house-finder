@@ -32,8 +32,8 @@ HF.CFG={PROV:{madrid:'madrid-provincia',valencia:'valencia-provincia',malaga:'ma
  AIR:{madrid:[[40.4915,-3.5936],[40.4672,-3.5701]],valencia:[[39.4893,-0.4816]],malaga:[[36.6779,-4.4915]],alicante:[[38.2860,-0.5612]]},OFF:[40.3955,-3.6780],MAXP:620000};
 HF.BAD=/ocupad|okupa|nuda propiedad|subasta|alquilad[oa]|inquilino|para inversores|en rentabilidad|rentabilidad (?:del|anual|bruta|neta)|cesi[oó]n de remate|derechos de socio|cooperativ|sin posesi/i;
 // seen: comma list of decimal ids already known (seen_ids.json fotocasa) — check() also adds the dashboard ids
-HF.findNew=async(seen,days=3)=>{const CUT=Date.now()-days*864e5;const KN=new Set([...(HF.known||[]),...String(seen||'').split(',').filter(Boolean)]);const NEW=[],why={},checked=[];const W=k=>why[k]=(why[k]||0)+1;
- for(const [c,slug] of Object.entries(HF.CFG.PROV)){for(let pg=1;pg<60;pg++){let r=null;for(let t=0;t<3&&!r;t++){try{r=await HF.search(`/es/comprar/viviendas/${slug}/todas-las-zonas/l${pg>1?'/'+pg:''}?maxPrice=${HF.CFG.MAXP}&minRooms=3&minBathrooms=2&minSurface=100&sortType=publicationDate`)}catch(e){await sleep(2000)}}
+HF.findNew=async(seen,days=3,maxPages=60)=>{const CUT=Date.now()-days*864e5;const KN=new Set([...(HF.known||[]),...String(seen||'').split(',').filter(Boolean)]);const NEW=[],why={},checked=[];const W=k=>why[k]=(why[k]||0)+1;
+ for(const [c,slug] of Object.entries(HF.CFG.PROV)){for(let pg=1;pg<maxPages;pg++){let r=null;for(let t=0;t<3&&!r;t++){try{r=await HF.search(`/es/comprar/viviendas/${slug}/todas-las-zonas/l${pg>1?'/'+pg:''}?maxPrice=${HF.CFG.MAXP}&minRooms=3&minBathrooms=2&minSurface=100&sortType=publicationDate`)}catch(e){await sleep(2000)}}
   if(!r||!r.realEstates.length)break;let old=0;
   for(const e of r.realEstates){const ts=e.date&&e.date.timestamp||0;if(ts<CUT){old++;continue}const id=(e.detail['es-ES'].match(/\/(\d{8,9})\/d/)||[])[1];if(!id||KN.has(id)){W('ya vista');continue}KN.add(id);checked.push(id);
    const F={};e.features.forEach(f=>F[f.key]=f.value);const la=e.coordinates.latitude,lo=e.coordinates.longitude,b=HF.CFG.BOX[c];
