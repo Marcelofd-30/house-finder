@@ -1,0 +1,31 @@
+{
+ "today": "2026-12-12",
+ "started": "2026-12-12T08:09:42.791Z",
+ "sites": {},
+ "problems": [],
+ "mem": {
+  "low": 800,
+  "pauses": 0,
+  "min": 2021
+ },
+ "import": {
+  "found": 7392,
+  "sameHomeSkipped": 938,
+  "dupAmongNew": 1559,
+  "before": 1409,
+  "toDo": 0,
+  "later": 3486,
+  "now": 0,
+  "saved": "new rows 1081 (skipped 0 already saved)"
+ },
+ "cycleDone": false,
+ "left": {
+  "sites": [
+   "todopisos",
+   "yaencontre",
+   "idealista"
+  ],
+  "toImport": 0
+ },
+ "finished": "2026-12-12T08:09:45.867Z"
+}
