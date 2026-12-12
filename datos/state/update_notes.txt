@@ -44,3 +44,4 @@
 2026-12-10 | yaencontre: quedaron 23 de 93 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas).
 2026-12-11 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/28); se sigue durante el día.
 2026-12-11 | yaencontre: quedaron 27 de 97 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas).
+2026-12-12 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/33); se sigue durante el día.

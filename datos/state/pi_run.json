@@ -1,97 +1,94 @@
 {
- "today": "2026-12-11",
+ "today": "2026-12-12",
  "steps": {
   "fc_check": {
    "ok": true,
-   "dead": 14,
-   "changed": 17,
-   "min": 1.2
+   "dead": 17,
+   "changed": 16,
+   "min": 1
   },
   "idealista": {
    "ok": true,
    "seed": "kept",
-   "listed": 300,
-   "new": 50,
+   "listed": 120,
+   "new": 6,
    "why": {
-    "planta baja": 7,
-    "piso sin garaje o sin exterior": 5,
-    "fuera de las zonas": 76,
-    "ocupada, subasta o alquilada": 6,
+    "fuera de las zonas": 7,
     "precio anómalo": 1
    },
-   "min": 3.7
+   "min": 1.9
   },
   "yaencontre": {
    "ok": true,
    "seed": "kept",
    "listed": 420,
-   "new": 36,
+   "new": 33,
    "why": {
-    "precio": 74,
-    "fuera de las zonas": 52,
-    "ocupada, subasta o alquilada": 3,
+    "precio": 71,
+    "fuera de las zonas": 49,
+    "ocupada, subasta o alquilada": 2,
     "dormitorios o baños": 20,
-    "menos de 100 m²": 39,
-    "piso sin garaje o sin exterior": 6,
-    "planta baja": 2
+    "menos de 100 m²": 45,
+    "planta baja": 4,
+    "piso sin garaje o sin exterior": 4,
+    "precio anómalo": 1
    },
-   "min": 4.7
+   "min": 3.4
   },
   "todopisos": {
    "ok": true,
    "seed": "kept",
    "listed": 9635,
-   "new": 2,
+   "new": 4,
    "why": {
-    "fuera de las zonas": 19,
-    "planta baja": 1
+    "fuera de las zonas": 12
    },
-   "min": 13.1
+   "min": 12.8
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 62,
-   "checked": 268,
+   "fotocasa": 46,
+   "checked": 213,
    "imported": {
-    "imported": 50,
-    "dup": 38,
-    "total": 112,
+    "imported": 29,
+    "dup": 14,
+    "total": 75,
     "by": {
-     "f": 62,
-     "i": 36,
-     "y": 12,
-     "t": 2
+     "f": 46,
+     "i": 3,
+     "y": 22,
+     "t": 4
     }
    },
    "metrics": {
-    "madrid": "true/278/3364/1666/2535",
-    "valencia": "true/88/683/556/609",
-    "malaga": "true/53/449/384/410",
-    "alicante": "true/32/377/319/350"
+    "madrid": "true/314/3592/1784/2746",
+    "valencia": "true/90/705/561/612",
+    "malaga": "true/56/468/447/432",
+    "alicante": "true/29/327/287/316"
    },
-   "rows": 112,
-   "saved": "new rows 112 (skipped 0 already saved)",
-   "min": 8.8
+   "rows": 75,
+   "saved": "new rows 75 (skipped 0 already saved)",
+   "min": 6
   },
   "id_check": {
    "ok": true,
    "dead": 17,
-   "changed": 17,
-   "checked": 379,
-   "of": 379,
+   "changed": 16,
+   "checked": 406,
+   "of": 406,
    "failed": 0,
    "rest": 0,
    "madridDone": true,
-   "min": 24.3
+   "min": 26.6
   },
   "ye_check": {
    "ok": true,
    "dead": 0,
    "changed": 0,
    "checked": 0,
-   "of": 97,
+   "of": 107,
    "failed": 0,
-   "rest": 97,
+   "rest": 107,
    "madridDone": false,
    "stop": "un lote tardó más de 4 min",
    "min": 4.1
@@ -100,16 +97,16 @@
    "ok": true,
    "dead": 0,
    "changed": 1,
-   "checked": 443,
-   "of": 443,
+   "checked": 446,
+   "of": 446,
    "failed": 0,
    "rest": 0,
    "madridDone": true,
-   "min": 19
+   "min": 19.1
   }
  },
  "problems": [
-  "yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/28); se sigue durante el día."
+  "yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/33); se sigue durante el día."
  ],
- "minutes": 78.9
+ "minutes": 74.9
 }
