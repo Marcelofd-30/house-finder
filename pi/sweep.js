@@ -52,7 +52,7 @@ const kread = n => { try { return JSON.parse(fs.readFileSync(kf(n), 'utf8')); } 
 const kwrite = (n, v) => { fs.writeFileSync(kf(n) + '.tmp', JSON.stringify(v)); fs.renameSync(kf(n) + '.tmp', kf(n)); };
 const yid = x => String(x.ref || x.reference || x.id).split('-').pop();
 const OTHERS = ['todopisos', 'yaencontre', 'idealista'];
-const siteDone = p => { const k = kread(p); if (!k) return false; if (p === 'fotocasa') return true; const dc = k.doneCities || (k.done === true ? ALLC : []); return CITIES.every(c => dc.includes(c)); };
+const siteDone = p => { const k = kread(p); if (!k) return false; if (p === 'fotocasa') return CITIES.every(c => (k.fullCities || []).includes(c)); const dc = k.doneCities || (k.done === true ? ALLC : []); return CITIES.every(c => dc.includes(c)); };
 log('dashboard has', L.length, 'homes · links fotocasa', K.f.size, 'idealista', K.i.size, 'yaencontre', K.y.size, 'todopisos', K.t.size,
   '· cities', CITIES.join(','), '· work until', new Date(END).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }), '· memory available', memMB(), 'MB (pause below', LOW + ')');
 for (const p of ['fotocasa', ...OTHERS]) { const k = kread(p); if (k) log('keep', p, p === 'fotocasa' ? `done, ${(k.NEW || []).length} found` : `found ${(k.found || []).length} opened ${(k.opened || []).length}${k.done ? ' done' : ''}`); }
@@ -102,10 +102,12 @@ const sweepFotocasa = async () => {
   await pf.evaluate(cs => { for (const k of Object.keys(__HF.CFG.PROV)) if (!cs.includes(k)) delete __HF.CFG.PROV[k]; }, CITIES);
   const known = [...K.f, ...read('state/fc_check.txt').split(',').filter(Boolean).map(s => String(parseInt(s.slice(0, -2), 36)))];
   await pf.evaluate(k => { __HF.known = new Set(k); }, known);
-  const seen = (JSON.parse(read('seen_ids.json') || '{}').fotocasa || []).join(',');
-  const fn = await pf.evaluate(s => __HF.findNew(s, 36500, 400), seen);
+  // v3.1: do NOT skip ads reviewed before (seen_ids): many were rejected under the old 500k limit and now qualify (limit 600k since 9 Dec)
+  const fn = await pf.evaluate(() => __HF.findNew('', 36500, 400));
   log('fotocasa sweep', JSON.stringify(fn).slice(0, 300)); SUM.sites.fotocasa = { candidates: fn.candidates, checked: fn.checked, why: fn.why };
-  kwrite('fotocasa', { NEW: await pf.evaluate(() => __HF.NEW || []), checked: await pf.evaluate(() => __HF.checked || []), sum: SUM.sites.fotocasa });
+  const k0 = kread('fotocasa') || {}, nw = await pf.evaluate(() => __HF.NEW || []), ids = new Set(nw.map(n => String(n.id)));
+  kwrite('fotocasa', { NEW: [...(k0.NEW || []).filter(n => !ids.has(String(n.id))), ...nw], checked: [...new Set([...(k0.checked || []), ...await pf.evaluate(() => __HF.checked || [])])],
+    sum: SUM.sites.fotocasa, fullCities: [...new Set([...(k0.fullCities || []), ...CITIES])] });
   await close();   // frees the big list from the browser
   return 'done';
 };
