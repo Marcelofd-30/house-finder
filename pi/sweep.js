@@ -6,7 +6,7 @@
 // portal (same city, rooms, size ±3 %, price ±6 %, within 400 m) are skipped.
 // Env: HF_UNTIL (ISO time to stop sweeping; default +7 h), HF_TODAY, HF_PROFILE, HF_CHROME, DISPLAY. Progress: state/sw_new_<site>.json
 // Resume (v2): progress is also kept in ~/hf-runner/sweep_keep/ (outside the repo, so git clean and a reboot do not lose it).
-// A restart within 14 h reuses it: ads already found are kept, ads already opened are skipped, a finished Fotocasa sweep is not redone.
+// A restart within 48 h reuses it (the next night or the weekly sweep): ads already found are kept, ads already opened are skipped, a finished Fotocasa sweep is not redone.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const TODAY = process.env.HF_TODAY || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
@@ -31,7 +31,7 @@ for (const d of L) for (const s of d.s || []) { const u = s[1]; let m;
 // ---- resume after a crash or reboot ----
 const KEEP = process.env.HF_SWEEP_KEEP || path.join(process.env.HOME, 'hf-runner/sweep_keep'); fs.mkdirSync(KEEP, { recursive: true });
 const kf = n => path.join(KEEP, n + '.json');
-const kread = n => { try { const f = kf(n); if (Date.now() - fs.statSync(f).mtimeMs > 14 * 36e5) return null; return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
+const kread = n => { try { const f = kf(n); if (Date.now() - fs.statSync(f).mtimeMs > 48 * 36e5) return null; return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
 const kwrite = (n, v) => { fs.writeFileSync(kf(n) + '.tmp', JSON.stringify(v)); fs.renameSync(kf(n) + '.tmp', kf(n)); };
 const yid = x => String(x.ref || x.reference || x.id).split('-').pop();
 const PRIOR = {}; for (const p of ['idealista', 'yaencontre', 'todopisos']) { const k = kread(p) || {}; PRIOR[p] = { found: k.found || [], opened: k.opened || [] };
