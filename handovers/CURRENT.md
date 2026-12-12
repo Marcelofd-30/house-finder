@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-12 08:50 (Madrid), by Claude on the Pi (sweep v3, light on the Pi)
+**Last updated:** 2026-12-12 09:25 (Madrid), by Claude on the Pi (sweep Madrid only)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`; `pi/crontab.txt`). Clones in `~/hf-runner/`, lock `~/hf-runner/.lock-update`.
@@ -8,7 +8,7 @@
   - **Email** 08:42–22:42 every 2 h (`pi/cron.sh mail`, one a day, Madrid only). Starts with which sites went well.
   - **Full sweep**: cron 22:07 nightly (see below), `pi/cron.sh sweep` → `pi/run-sweep.sh` → `pi/sweep.js`. Every results page of all 4 sites, opens every ad not in the dashboard, then imports (metrics, taste, rows), photos, build, push "Barrido completo …".
   - **Wi-Fi dashboard** http://kitchen.local:8090 (`pi/server.js`: votes + shared «Vuestra lista» plan via `/api/plan`).
-- Dashboard: 2.298 homes (12 Dec 05:50). Design v3 + C + D (photos, «encaje», market signals, «Hoy», steps/notes, compare, map by encaje).
+- Dashboard: 3.416 homes (12 Dec 09:20; Madrid 1.666 after the sweep added 1.081). Design v3 + C + D (photos, «encaje», market signals, «Hoy», steps/notes, compare, map by encaje).
 - Price score (11 Dec): target **425.000 € = 50 (neutral)**; cheaper adds up to 100 at 250k; dearer drops fast (475k = 17, 500k+ = 0). Above 500k up to −15 on the final score (limit 600k).
 
 ## Full sweep (v3 from 12 Dec 08:45)
@@ -16,7 +16,9 @@
 - v3 precautions: one site at a time, one tab; no images/fonts/video; `--renderer-process-limit=2`, JS heap caps; memory guard (below 800 MB available → close browser, wait, resume); `oom_score_adj 700` (the kernel stops the sweep first); nice/ionice idle.
 - Cycle over several nights: progress in `~/hf-runner/sweep_keep/` ({site}.json found/opened/done, done.json, rows.txt). Each run: import pending → sweep next unfinished site → import. Cron every night 22:07 (new cycle only on Saturday), stops by 05:40. Keep folder cleared only when everything is imported and pushed.
 - Import in small areas (≤60 homes, ≤0.3°) with 3 small photos per home; ~80 s per area.
-- 12 Dec: 7.392 found → 4.895 to add (1.559 same home on two sites, 938 already in the dashboard), 91 areas. Mostly Fotocasa homes 500–600k (limit raised on 9 Dec; older ads never imported). Running now: part 1 import-only until 11:15, part 2 sweep until 21:30, then cron at 22:07.
+- 12 Dec: 7.392 found → 4.895 to add (1.559 same home on two sites, 938 already in the dashboard), 91 areas. Mostly Fotocasa homes 500–600k (limit raised on 9 Dec; older ads never imported). 
+- **Madrid only (Marcelo, 12 Dec 09:00)**: `HF_SWEEP_CITIES` (default madrid) limits sites, import and applied rows. 3.486 homes of other cities (328 already processed, rows in keep/rows.txt) wait in the keep folder for later; while not all 4 cities are on, the cycle never ends (keep folder kept, no new Saturday cycle). To add the others later: set HF_SWEEP_CITIES=madrid,valencia,malaga,alicante in `pi/run-sweep.sh` (or change the default).
+- 09:20 pushed "Barrido completo" (1.081 Madrid homes). Now: Madrid sweep of Todopisos → yaencontre → Idealista until 21:30, then cron at 22:07 continues. Idealista 113092705 not in yet.
 
 ## Lessons
 - Idealista: visible Chromium on Xvfb + `--disable-blink-features=AutomationControlled` + `ignoreDefaultArgs:['--enable-automation']` + throttling flags, or it stays on «Un momento…». Slows after ~60 requests.
@@ -29,6 +31,6 @@
 - Overpass metrics fail for one city now and then. No alert if the email job fails. Dashboard only at home (Tailscale optional).
 
 ## Next steps
-1. 11:35 today: check part 1 pushed (dashboard ≈ 7.200 homes) and part 2 started.
+1. 11:35 today: check the Madrid sweep (memory, reboots, new homes).
 2. Sunday 05:50: check the "Barrido completo" commit, `state/sweep_run.json`, dashboard count, Idealista 113092705.
 3. Then: update RUNBOOK.md/MAIL.md for the Pi flow; email-failure alert.
