@@ -557,6 +557,7 @@ function decodeLine(s,o){const v=s.split(" ").map(Number);let x=0,y=0;const pts=
 function initMap(){
   map=L.map("lmap",{preferCanvas:true,zoomSnap:0.5,worldCopyJump:false,attributionControl:true});
   map.attributionControl.setPrefix(false);
+  map.on("moveend",()=>{clearTimeout(sideT);sideT=setTimeout(drawSide,150)});
   const cs=getComputedStyle(document.documentElement);const v=n=>cs.getPropertyValue(n).trim();
   const baseP=map.createPane("base");baseP.style.zIndex=250;const labP=map.createPane("labs");labP.style.zIndex=450;labP.style.pointerEvents="none";
   const rend=L.canvas({pane:"base"});
@@ -590,10 +591,15 @@ function drawMap(r,refit){if(!map)initMap();setTimeout(()=>map.invalidateSize(),
     const m=L.circleMarker([d.lat,d.lng],{radius:(t?7:5)*(f?1.3:1)*(d.t==="casa"?1.15:1),color:d===sel?getComputedStyle(document.documentElement).getPropertyValue("--ink"):f?"#f2b705":"#ffffff",weight:d===sel?3:f?3:1,fillColor:ec,fillOpacity:x?.25:.95,opacity:x?.4:1});
     m.bindTooltip(`${d.vote>0?"👍 ":d.vote<0?"👎 ":""}${d.mun} · ${d.n} · ${eur(d.p)}${" · encaje "+d.ps}`,{direction:"top",offset:[0,-4]});
     m.on("click",()=>{sel=d;render()});m.addTo(dotLayer)});
-  const side=document.getElementById("side");
+  MAPR=r;drawSide()}
+/* side list = only the homes inside the visible part of the map; redrawn when the map is moved or zoomed */
+let MAPR=[],sideT=null;
+function drawSide(){const r=MAPR;const side=document.getElementById("side");if(!side)return;
   if(sel&&r.includes(sel)){side.innerHTML='<button class="mback" data-back="1">← Volver a la lista</button>'+cardHTML(sel);return}
   const fc=d=>d.ps>=70?"hi":d.ps>=45?"mid":"lo";
-  side.innerHTML=`<p class="mapnote">${r.length} viviendas en el mapa${r.length>80?" · aquí las 80 primeras del orden elegido":""}. Toca una fila o un punto.</p><div class="mlist">${r.slice(0,80).map(d=>`<button class="mrow" data-sel="${d.i}">${d.fo&&d.fo.length>1?`<img src="${fotoUrl(d.fo[0],d.fo[1])}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span class="ni"></span>'}<span><b>${eur(d.p)}</b><small>${TL[d.t]} · ${d.a} m² · ${d.h} dorm. · ${d.mun}</small></span><span class="e ${fc(d)}">${d.ps}</span></button>`).join("")}</div>`}
+  let bb=null;try{bb=map&&map.getBounds()}catch(e){}
+  const v=bb?r.filter(d=>d.lat!=null&&bb.contains([d.lat,d.lng])):r;
+  side.innerHTML=`<p class="mapnote">${v.length} de ${r.length} viviendas en esta parte del mapa${v.length>80?" · aquí las 80 primeras del orden elegido":""}. Mueve o acerca el mapa para cambiar la lista; toca una fila o un punto.</p><div class="mlist">${v.slice(0,80).map(d=>`<button class="mrow" data-sel="${d.i}">${d.fo&&d.fo.length>1?`<img src="${fotoUrl(d.fo[0],d.fo[1])}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span class="ni"></span>'}<span><b>${eur(d.p)}</b><small>${TL[d.t]} · ${d.a} m² · ${d.h} dorm. · ${d.mun}</small></span><span class="e ${fc(d)}">${d.ps}</span></button>`).join("")}</div>`}
 /* ---- C: steps and notes shared on the Pi (/api/plan; localStorage when opened elsewhere), compare ---- */
 const STEPS=[["visitar","📅 Visitar"],["visitada","🏠 Visitada"],["oferta","✍️ Oferta"],["descartada","✕ Descartada tras visita"]];const STL=Object.fromEntries(STEPS);
 let PLAN={},planApi=false,planLast="";const NOPEN=new Set();
