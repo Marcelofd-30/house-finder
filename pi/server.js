@@ -6,7 +6,9 @@
 // API: GET /api/votes → {id: vote} · PUT /api/votes/<id> (JSON vote) · DELETE /api/votes/<id>
 // v2 (9 Dec 2026): steps and notes shared by Marcelo and Bruna in ~/hf-runner/plan.json = {hk: {st, notes:[{who,t,at}], at}}
 //   GET /api/plan → all · PUT /api/plan/<hk> (JSON doc; empty doc = delete)
-const http = require('http'), fs = require('fs'), path = require('path');
+// v3 (12 Dec 2026): works under a path prefix too (Tailscale Funnel, https://cocina.<tailnet>.ts.net/<secret path>/): every URL the
+//   page uses is relative; the shim adds the trailing slash. The HTML is sent gzip-compressed (4.5 MB → ~1 MB, for the phone).
+const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const HOME = process.env.HOME, R = path.join(HOME, 'hf-runner');
 const PORT = +process.env.HF_PORT || 8090;
 const DATOS = process.env.HF_DATOS || path.join(R, 'house-finder/datos');
@@ -24,7 +26,7 @@ const cleanPlan = d => { if (!d || typeof d !== 'object') return null; const st 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 
 // shim injected into the page: implements the small part of the claude.ai database API the dashboard uses
-const SHIM = `<script>(()=>{const api='/api/votes';const subs=[];let last='';
+const SHIM = `<script>(()=>{if(!/\\/$|\\.html$/.test(location.pathname)){location.replace(location.pathname+'/'+location.search+location.hash);return}const api='api/votes';const subs=[];let last='';
 const snap=v=>({metadata:{fromCache:false},docs:Object.values(v).map(d=>({data:()=>d}))});
 async function pull(force){try{const r=await fetch(api,{cache:'no-store'});const t=await r.text();if(!force&&t===last)return;last=t;const v=JSON.parse(t);subs.forEach(s=>{try{s.cb(snap(v))}catch(e){}})}catch(e){subs.forEach(s=>s.err&&s.err(e))}}
 const col={doc:id=>({set:async v=>{const r=await fetch(api+'/'+encodeURIComponent(id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(v)});if(!r.ok)throw {code:'http_'+r.status};pull()},
@@ -44,8 +46,10 @@ http.createServer((req, res) => {
       if (!fs.existsSync(f)) return send(res, 503, 'El dashboard aún no está construido.');
       let html = fs.readFileSync(f, 'utf8');
       // leaflet from the Pi (works without the CDN), shim before any other script
-      html = html.replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', '/lf/leaflet.js');
+      html = html.replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'lf/leaflet.js');
+      html = html.split('fetch("/api/plan').join('fetch("api/plan');   // pages built before v3 used absolute paths
       const i = html.search(/<script/i); html = i >= 0 ? html.slice(0, i) + SHIM + html.slice(i) : SHIM + html;
+      if (/gzip/.test(req.headers['accept-encoding'] || '')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-encoding': 'gzip', vary: 'accept-encoding' }); return res.end(zlib.gzipSync(html)); }
       return send(res, 200, html, 'text/html; charset=utf-8');
     }
     if (p.startsWith('/lf/')) {

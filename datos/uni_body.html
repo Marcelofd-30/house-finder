@@ -598,12 +598,12 @@ function drawMap(r,refit){if(!map)initMap();setTimeout(()=>map.invalidateSize(),
 const STEPS=[["visitar","📅 Visitar"],["visitada","🏠 Visitada"],["oferta","✍️ Oferta"],["descartada","✕ Descartada tras visita"]];const STL=Object.fromEntries(STEPS);
 let PLAN={},planApi=false,planLast="";const NOPEN=new Set();
 function applyPlan(){A.forEach(d=>{const p=PLAN[d.hk];d.stp=p&&p.st||"";d.notes=p&&p.notes||[]})}
-async function planPull(force){try{const r=await fetch("/api/plan",{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text();planApi=true;if(!force&&t===planLast)return;planLast=t;PLAN=JSON.parse(t)}
+async function planPull(force){try{const r=await fetch("api/plan",{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text();planApi=true;if(!force&&t===planLast)return;planLast=t;PLAN=JSON.parse(t)}
   catch(e){if(planApi)return;try{PLAN=JSON.parse(localStorage.getItem("uni_plan")||"{}")}catch(x){PLAN={}}}
   applyPlan();const a=document.activeElement;if(!(a&&a.tagName==="TEXTAREA"))render()}
 async function planSave(d,doc){const k=d.hk;if(doc.st||doc.notes.length)PLAN[k]={...doc,at:new Date().toISOString()};else delete PLAN[k];applyPlan();render();
   try{localStorage.setItem("uni_plan",JSON.stringify(PLAN))}catch(e){}
-  if(planApi){try{const r=await fetch("/api/plan/"+encodeURIComponent(k),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(PLAN[k]||{})});if(!r.ok)throw 0;planLast=""}catch(e){vnote("No se pudo guardar en la Pi. Inténtalo de nuevo.")}}}
+  if(planApi){try{const r=await fetch("api/plan/"+encodeURIComponent(k),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(PLAN[k]||{})});if(!r.ok)throw 0;planLast=""}catch(e){vnote("No se pudo guardar en la Pi. Inténtalo de nuevo.")}}}
 const WHO=()=>{try{return localStorage.getItem("uni_who")||"Marcelo"}catch(e){return "Marcelo"}};
 let CMP=[];try{CMP=JSON.parse(localStorage.getItem("uni_cmp")||"[]")}catch(e){}
 const saveCmp=()=>{try{localStorage.setItem("uni_cmp",JSON.stringify(CMP))}catch(e){}};
