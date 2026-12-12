@@ -12,6 +12,8 @@
 //  - each night: 1) import what was found and not imported yet (small areas of ≤60 homes, 3 small photos per home),
 //                2) sweep the next unfinished site with the time left, 3) import what that found
 //  - when every site is done and everything imported, the keep folder is cleared (next cycle starts on Saturday)
+// Cities (12 Dec): HF_SWEEP_CITIES (default madrid). Sites search and import only these; homes found in other cities stay in
+// the keep folder for later, so the cycle is never 'done' (keep folder never cleared) while the list is not all four cities.
 // Env: HF_UNTIL (ISO time to stop all work), HF_TODAY, HF_PROFILE, HF_CHROME, DISPLAY, HF_SWEEP_KEEP, HF_MEM_LOW.
 // Args: --only=<sites> (sweep only these), --import-only, --no-import
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -22,6 +24,9 @@ const PROFILE = process.env.HF_PROFILE || path.join(process.env.HOME, 'hf-runner
 const ARG = n => process.argv.includes('--' + n);
 const ONLY = ((process.argv.find(a => a.startsWith('--only=')) || '').slice(7) || 'fotocasa,todopisos,yaencontre,idealista').split(',');
 const LOW = +process.env.HF_MEM_LOW || 800;
+const ALLC = ['madrid', 'valencia', 'malaga', 'alicante'];
+const CITIES = (process.env.HF_SWEEP_CITIES || 'madrid').split(',').filter(c => ALLC.includes(c));
+const ALL_CITIES = ALLC.every(c => CITIES.includes(c));
 const sleep = t => new Promise(r => setTimeout(r, t));
 const ts = () => new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' });
 const log = (...a) => console.log(ts(), ...a);
@@ -47,9 +52,9 @@ const kread = n => { try { return JSON.parse(fs.readFileSync(kf(n), 'utf8')); } 
 const kwrite = (n, v) => { fs.writeFileSync(kf(n) + '.tmp', JSON.stringify(v)); fs.renameSync(kf(n) + '.tmp', kf(n)); };
 const yid = x => String(x.ref || x.reference || x.id).split('-').pop();
 const OTHERS = ['todopisos', 'yaencontre', 'idealista'];
-const siteDone = p => p === 'fotocasa' ? !!kread('fotocasa') : !!(kread(p) || {}).done;
+const siteDone = p => { const k = kread(p); if (!k) return false; if (p === 'fotocasa') return true; const dc = k.doneCities || (k.done === true ? ALLC : []); return CITIES.every(c => dc.includes(c)); };
 log('dashboard has', L.length, 'homes · links fotocasa', K.f.size, 'idealista', K.i.size, 'yaencontre', K.y.size, 'todopisos', K.t.size,
-  '· work until', new Date(END).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }), '· memory available', memMB(), 'MB (pause below', LOW + ')');
+  '· cities', CITIES.join(','), '· work until', new Date(END).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }), '· memory available', memMB(), 'MB (pause below', LOW + ')');
 for (const p of ['fotocasa', ...OTHERS]) { const k = kread(p); if (k) log('keep', p, p === 'fotocasa' ? `done, ${(k.NEW || []).length} found` : `found ${(k.found || []).length} opened ${(k.opened || []).length}${k.done ? ' done' : ''}`); }
 
 // ---- browser (one at a time, light) ----
@@ -94,6 +99,7 @@ const SITE = {
 };
 const sweepFotocasa = async () => {
   const pf = await page(); await openP(pf, 'https://www.fotocasa.es/es/'); log(await pf.evaluate(LIB('browser_lib.js')));
+  await pf.evaluate(cs => { for (const k of Object.keys(__HF.CFG.PROV)) if (!cs.includes(k)) delete __HF.CFG.PROV[k]; }, CITIES);
   const known = [...K.f, ...read('state/fc_check.txt').split(',').filter(Boolean).map(s => String(parseInt(s.slice(0, -2), 36)))];
   await pf.evaluate(k => { __HF.known = new Set(k); }, known);
   const seen = (JSON.parse(read('seen_ids.json') || '{}').fotocasa || []).join(',');
@@ -107,9 +113,11 @@ const sweepOther = async (portal, until) => {
   const S = SITE[portal], k0 = kread(portal) || { found: [], opened: [] };
   const known = new Set([...K[portal[0]], ...k0.opened.map(String), ...k0.found.map(x => portal === 'yaencontre' ? yid(x) : String(x.id))]);
   const pg = await page(); await openP(pg, S.url, S.wait); log(await pg.evaluate(LIB('portals_lib.js')));
+  await pg.evaluate(cs => { for (const T of [__PT.ID, __PT.YE, __PT.TP]) for (const k of Object.keys(T)) if (!cs.includes(k)) delete T[k]; }, CITIES);
   await pg.evaluate(([p, o]) => __PT.start(p, o), [portal, { full: true, until, known: [...known], ...S.o }]);
   const save = async (done) => { const k = await pg.evaluate(() => ({ found: __PT.NEW || [], opened: [...(__PT.opened || [])].map(x => String(x).split('-').pop()) }));
-    kwrite(portal, { found: [...k0.found, ...k.found], opened: [...new Set([...k0.opened, ...k.opened])], done: !!done }); return k.found.length; };
+    const dc = [...new Set([...(k0.doneCities || (k0.done === true ? ALLC : [])), ...(done ? CITIES : [])])];
+    kwrite(portal, { found: [...k0.found, ...k.found], opened: [...new Set([...k0.opened, ...k.opened])], doneCities: dc }); return k.found.length; };
   let out = 'stopped', s = {};
   for (;;) {
     await sleep(60000);
@@ -142,9 +150,10 @@ const importPending = async () => {
     if (kept.some(o => o.c === n.c && o.h === n.h && Math.abs(o.m2 - n.m2) <= 3 && Math.abs(o.p - n.p) <= o.p * 0.06 && km(o.la, o.lo, n.la, n.lo) <= 0.4)) { dup++; continue; }
     if (Lc.some(o => o[0] === n.c && o[5] === n.h && Math.abs(o[4] - n.m2) <= Math.max(3, o[4] * 0.03) && Math.abs(o[3] - n.p) <= o[3] * 0.06 && km(o[1], o[2], n.la, n.lo) <= 0.4)) { inL++; continue; }
     kept.push(n); }
-  const todo = kept.filter(n => !done.has(key(n)));
-  log('import: found', all.length, '· same home twice', dup, '· already in the dashboard', inL, '· imported before', kept.length - todo.length, '· to do', todo.length);
-  SUM.import = { found: all.length, sameHomeSkipped: inL, dupAmongNew: dup, before: kept.length - todo.length, toDo: todo.length, now: 0 };
+  const later = kept.filter(n => !done.has(key(n)) && !CITIES.includes(n.c)).length;
+  const todo = kept.filter(n => !done.has(key(n)) && CITIES.includes(n.c));
+  log('import: found', all.length, '· same home twice', dup, '· already in the dashboard', inL, '· imported before', kept.length - todo.length - later, '· to do', todo.length, '· other cities, for later', later);
+  SUM.import = { found: all.length, sameHomeSkipped: inL, dupAmongNew: dup, before: kept.length - todo.length - later, toDo: todo.length, later, now: 0 };
   if (!todo.length) return true;
   // Madrid first, then the other cities; small areas (≤ 0.3° wide, ≤ 60 homes) so each map query stays small
   const CO = { madrid: 0, valencia: 1, alicante: 2, malaga: 3 }, G = 0.15;
@@ -177,7 +186,8 @@ const importPending = async () => {
 // rows are applied every night (apply.js skips rows already saved), so a reboot before the push loses nothing
 const applyRows = () => {
   const f = path.join(KEEP, 'rows.txt'); if (!fs.existsSync(f)) return;
-  fs.copyFileSync(f, 'state/sweep_rows.txt'); SUM.import = SUM.import || {}; SUM.import.saved = apply('new_rows', 'state/sweep_rows.txt');
+  const CC = { madrid: 'm', valencia: 'v', malaga: 'M', alicante: 'a' }, cc = new Set(CITIES.map(c => CC[c]));
+  fs.writeFileSync('state/sweep_rows.txt', fs.readFileSync(f, 'utf8').split('\n').filter(l => l && cc.has(l.split('|')[0])).join('\n') + '\n'); SUM.import = SUM.import || {}; SUM.import.saved = apply('new_rows', 'state/sweep_rows.txt');
   const fc = kread('fotocasa'); if (fc && fc.checked && fc.checked.length) { fs.writeFileSync('state/sweep_seen.txt', fc.checked.join(',')); apply('seen', 'state/sweep_seen.txt'); }
 };
 
@@ -204,7 +214,7 @@ const applyRows = () => {
   } catch (e) { problem('Barrido: ' + e.message.slice(0, 150)); try { applyRows(); } catch (e2) {} }
   await close();
   const pend = SUM.import ? SUM.import.toDo - SUM.import.now : 0;
-  SUM.cycleDone = ['fotocasa', ...OTHERS].every(siteDone) && pend <= 0;
+  SUM.cycleDone = ALL_CITIES && ['fotocasa', ...OTHERS].every(siteDone) && pend <= 0;
   SUM.left = { sites: ['fotocasa', ...OTHERS].filter(p => !siteDone(p)), toImport: pend };
   SUM.finished = new Date().toISOString();
   fs.writeFileSync('state/sweep_run.json', JSON.stringify(SUM, null, 1));
