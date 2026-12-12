@@ -74,7 +74,7 @@ HF.metrics=async()=>{const NEW=HF.NEW;const q=async body=>{for(let t=0;t<6;t++){
 // ---------- 4. taste features for HF.NEW (text flags + photos) ----------
 HF.taste=async()=>{for(const n of HF.NEW){const F=n.F||{};let fl=HF.flags(n.desc+' '+(n.src&&n.src!=='f'?(n.title||''):n.path.replace(/-/g,' ')));if(F.terrace!=null||n.ter)fl|=1<<17;if(F.private_garden!=null||F.yard!=null||n.jar)fl|=1<<18;if(F.swimming_pool!=null||F.community_pool!=null||n.pis)fl|=1<<3;if(F.storage_room!=null||n.tr)fl|=1<<7;if(n.gar)fl|=1<<8;n.tfl=fl;n.ttm=HF.tm(n.desc);
   if(n.im!==undefined)continue;let media=n.media||[];if(!media.length&&(!n.src||n.src==='f')){try{const h=await (await fetch(`/es/comprar/vivienda/x/x/${n.id}/d`)).text();media=[...new Set((h.match(/"src":"(https:\/\/static\.fotocasa\.es\/images\/ads\/[^"?]+)/g)||[]).map(s=>s.slice(7)))];n.media=media}catch(e){}}
-  n.im=media.length?await HF.imf(media.slice(0,10).map(u=>u+'?rule=original')):null}return HF.NEW.length};
+  n.im=media.length?await HF.imf(media.slice(0,HF.IMN||10).map(u=>u+(HF.IMRULE||'?rule=original'))):null}return HF.NEW.length};
 // ---------- 5. encode HF.NEW as k_live rows (one line per home) ----------
 HF.encode=(date)=>{const B=v=>v==null||v<0?'':Math.round(v).toString(36);const CC={madrid:'m',valencia:'v',malaga:'M',alicante:'a'};const short=s=>(s||'').replace(/Col[·.]?legi d'Educaci[oó] Infantil i Prim[aà]ria/i,'CEIP').replace(/Colegio de Educaci[oó]n Infantil y Primaria/i,'CEIP').replace(/Colegio P[uú]blico/i,'CP').replace(/\|/g,'/').slice(0,34);
  const rows=HF.NEW.map(n=>{const met=['','',n.cd==null?'':B(n.cd/10),n.pd==null?'':B(n.pd/10),B(n.pha),n.trd==null?'':B(n.trd/10),n.med==null?'':B(n.med/10),B(n.bu)].join(',');const im=n.im;
