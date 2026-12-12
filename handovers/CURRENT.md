@@ -10,6 +10,7 @@
   - **Wi-Fi dashboard** http://kitchen.local:8090 (`pi/server.js`: votes + shared «Vuestra lista» plan via `/api/plan`).
 - Dashboard: 3.416 homes (12 Dec 09:20; Madrid 1.666 after the sweep added 1.081). Design v3 + C + D (photos, «encaje», market signals, «Hoy», steps/notes, compare, map by encaje).
 - Price score (11 Dec): target **425.000 € = 50 (neutral)**; cheaper adds up to 100 at 250k; dearer drops fast (475k = 17, 500k+ = 0). Above 500k up to −15 on the final score (limit 600k).
+- Encaje v2 (12 Dec, `pref.js`): prior = 50 % criteria + 50 % taste; 👍 moves the score 60 % of the way to 100, 👎 keeps 35 % (no more fixed 100/0); cap above 425k: 450k → 85, 475k → 70, 500k → 55, ≥540k → 30. Reason shown in «Ver detalles».
 
 ## Full sweep (v3 from 12 Dec 08:45)
 - The Pi rebooted 3 times (11 Dec 23:22, 12 Dec 03:34, ~08:20). Likely cause: the **hardware watchdog (14 s)** reboots it when the system freezes under memory pressure (kitchen app ~1,5 GB + 3 sweep Chromium tabs). No undervoltage alarm, 57 °C.
