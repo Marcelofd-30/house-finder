@@ -1,31 +1,29 @@
 {
- "today": "2026-12-12",
- "started": "2026-12-12T08:09:42.791Z",
+ "today": "2026-12-13",
+ "started": "2026-12-13T13:23:15.642Z",
  "sites": {},
  "problems": [],
  "mem": {
   "low": 800,
   "pauses": 0,
-  "min": 2021
+  "min": 1279
  },
  "import": {
-  "found": 7392,
-  "sameHomeSkipped": 938,
-  "dupAmongNew": 1559,
-  "before": 1409,
-  "toDo": 0,
-  "later": 3486,
-  "now": 0,
-  "saved": "new rows 1081 (skipped 0 already saved)"
+  "found": 8394,
+  "sameHomeSkipped": 2786,
+  "dupAmongNew": 1380,
+  "before": 655,
+  "toDo": 99,
+  "later": 3474,
+  "now": 99,
+  "saved": "new rows 431 (skipped 1081 already saved)"
  },
  "cycleDone": false,
  "left": {
   "sites": [
-   "todopisos",
-   "yaencontre",
    "idealista"
   ],
   "toImport": 0
  },
- "finished": "2026-12-12T08:09:45.867Z"
+ "finished": "2026-12-13T13:33:08.979Z"
 }
