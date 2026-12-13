@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-12 09:25 (Madrid), by Claude on the Pi (sweep Madrid only)
+**Last updated:** 2026-12-13 05:55 (Madrid), by Claude on the Pi (sweep night 2 check)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`; `pi/crontab.txt`). Clones in `~/hf-runner/`, lock `~/hf-runner/.lock-update`.
@@ -19,7 +19,9 @@
 - Import in small areas (≤60 homes, ≤0.3°) with 3 small photos per home; ~80 s per area.
 - 12 Dec: 7.392 found → 4.895 to add (1.559 same home on two sites, 938 already in the dashboard), 91 areas. Mostly Fotocasa homes 500–600k (limit raised on 9 Dec; older ads never imported). 
 - **Madrid only (Marcelo, 12 Dec 09:00)**: `HF_SWEEP_CITIES` (default madrid) limits sites, import and applied rows. 3.486 homes of other cities (328 already processed, rows in keep/rows.txt) wait in the keep folder for later; while not all 4 cities are on, the cycle never ends (keep folder kept, no new Saturday cycle). To add the others later: set HF_SWEEP_CITIES=madrid,valencia,malaga,alicante in `pi/run-sweep.sh` (or change the default).
-- 09:20 pushed "Barrido completo" (1.081 Madrid homes). Now: Madrid sweep of Todopisos → yaencontre → Idealista until 21:30, then cron at 22:07 continues. Idealista 113092705 not in yet.
+- 12 Dec 09:20 pushed "Barrido completo" (1.081 Madrid homes; dashboard 3.416). Madrid status: Todopisos done, yaencontre done (15:13), Fotocasa re-pass without old reviews done (22:20, 139 candidates), Idealista still running (832 found, 2.097 opened; 113092705 found, not yet imported).
+- **Not published yet**: night 2 imported 332 more Madrid rows into keep/rows.txt and Idealista found ~250 more, but the Pi rebooted before the final apply/push. A publish-only run is scheduled after the daily update (send_later 08:20: `run-sweep.sh 10:30 --import-only`).
+- **Reboots continue with v3**: 12 Dec ~16:19 and 13 Dec 03:25, both while the Idealista tab was idle-waiting with 1,1–1,5 GB free → probably NOT memory. Common factor: Idealista tab open (headed Chromium). Unknown: power supply, kitchen app, kernel. Need a persistent journal to see the cause (Marcelo: `sudo mkdir -p /var/log/journal && sudo systemctl restart systemd-journald`).
 
 ## Lessons
 - Idealista: visible Chromium on Xvfb + `--disable-blink-features=AutomationControlled` + `ignoreDefaultArgs:['--enable-automation']` + throttling flags, or it stays on «Un momento…». Slows after ~60 requests.
@@ -28,10 +30,10 @@
 - Long jobs: make them resumable; the Pi can reboot.
 
 ## Open problems
-- Watch for more reboots with v3 (`uptime -s`). If they continue without the sweep running, suspect the power supply or the kitchen app.
+- Pi reboots (5 so far: 11 Dec 23:22, 12 Dec 03:34, ~08:20, ~16:19, 13 Dec 03:25). Ask Marcelo to enable the persistent journal and check the power supply (official 27 W).
 - Overpass metrics fail for one city now and then. No alert if the email job fails. Dashboard only at home (Tailscale optional).
 
 ## Next steps
-1. 11:35 today: check the Madrid sweep (memory, reboots, new homes).
-2. Sunday 05:50: check the "Barrido completo" commit, `state/sweep_run.json`, dashboard count, Idealista 113092705.
+1. 13 Dec 08:20: publish night 2 (import-only run), check 113092705 in L.json.
+2. Find the reboot cause (journal); consider pausing the Idealista sweep if reboots keep matching it.
 3. Then: update RUNBOOK.md/MAIL.md for the Pi flow; email-failure alert.
