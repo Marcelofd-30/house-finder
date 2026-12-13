@@ -1,20 +1,26 @@
 {
- "today": "2026-12-12",
+ "today": "2026-12-13",
  "steps": {
   "id_rest": {
    "ok": true,
-   "skipped": "nothing left",
-   "min": 0
+   "dead": 1,
+   "changed": 10,
+   "checked": 371,
+   "of": 371,
+   "failed": 0,
+   "left": 0,
+   "min": 166.2
   },
   "ye_rest": {
    "ok": true,
-   "dead": 2,
-   "changed": 4,
-   "checked": 107,
-   "of": 107,
-   "failed": 0,
-   "left": 0,
-   "min": 23.1
+   "dead": 0,
+   "changed": 1,
+   "checked": 40,
+   "of": 213,
+   "failed": 2,
+   "left": 173,
+   "stop": "el portal siguió frenando tras 10 esperas",
+   "min": 250.8
   },
   "tp_rest": {
    "ok": true,
@@ -22,6 +28,8 @@
    "min": 0
   }
  },
- "problems": [],
- "minutes": 23.1
+ "problems": [
+  "yaencontre: quedaron 173 de 213 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas)."
+ ],
+ "minutes": 417
 }
