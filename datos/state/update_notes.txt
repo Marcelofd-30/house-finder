@@ -48,3 +48,5 @@
 2026-12-13 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (120/220); se sigue durante el día.
 2026-12-13 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/124); se sigue durante el día.
 2026-12-13 | yaencontre: quedaron 173 de 213 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas).
+2026-12-14 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (200/423); se sigue durante el día.
+2026-12-14 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/349); se sigue durante el día.
