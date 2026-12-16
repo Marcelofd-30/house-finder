@@ -3548,3 +3548,7 @@ a|363ved|c|Norte|1yu|2z|4|2|86r2|4au|0|0|J||0|0|ALDI|y|CEIP Ramón Cuesta|e|23|5
 a|363tq8|c|La Foia - Daimés - Asprella|24e|66|4|2|86oa|58x|0|0|J||0|0|Superber|6v|Institut d'Educació Secundària La |6p|71|0|1o|Elche / Elx|,,gu,ey,0,pb,1uq,0|s|||elche-elx|2026-12-16|5ma8,0,0,,127,100,79|f
 a|363t8e|c|Los Arenales del Sol|35w|3w|3|2|876q|40m|0|1|TP||0|0|Super Fran|w|CEIP Doña Vicenta Ruso|5m|9q|0|5|Elche / Elx|,,75,n,1,ia,so,9|d|||elche-elx|2026-12-16|2ux5,35,0,,117,90,97|f
 a|1vgqmi|c|Partida Peña Águilas|4me|9a|8|2|879b|5og|0|1|TJP||0|0|Carrefour|36|CEIP Julio María López Orozco|4d|4m|0|43|Elche / Elx|,,4q,1w,2,7b,1sk,1|k|||https://www.idealista.com/inmueble/113315274/|2026-12-16|1i349,25,0,,138,70,81|i
+m|1v66hz|c|Torrejón de la Calzada|3ny|6g|4|3|8m7g|tbx|0|1|TJP||0|0||||||0|||,,,,0,,,0|z|r||https://www.yaencontre.com/venta/casa/inmueble-8535-112822631|2026-12-16|2h7tk,0,0,,,,|y
+m|35zliq|p|El Nido - Las Fuentes|28k|3p|4|2|8mi6|t4m|0|1|JP||0|0||||||0||Parla|,,,,0,,,0|u|n||parla|2026-12-16|bw,0,0,6,167,0,6|f
+m|1ve4l5|p|Barrio Pau de Carabanchel|32k|3g|3|2|8nhp|t1j|0|1|T||0|0||||||0||Madrid|,,,,0,,,0|m|f||https://www.idealista.com/inmueble/113193401/|2026-12-16|2ums,0,0,3,153,0,0|i
+m|1uodun|p|Barrio San Fermín|2yo|32|3|2|8ngt|shc|0|1|JP||0|0||||||0||Madrid|,,,,0,,,0|h|7||https://www.idealista.com/inmueble/111992351/|2026-12-16|5mmg,0,0,1,174,10,71|i

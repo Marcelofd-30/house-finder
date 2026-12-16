@@ -1617,3 +1617,8 @@ m|1vc0qx|c|Avenida de la Constitución, 42|40d|61|4|4|8p04|r0v|0|1|TJP||0|0|Suma
 m|1vgn50|p|Calle Barberán y Collar s/n|31f|3d|3|2|8oid|pty|0|1|TJP|N|0|0|Mercadona|2k|CEIP Ciudad del Aire|11|2n|4||Alcalá de Henares|,,49,2a,c,37,1ho,6|k|t||https://www.idealista.com/inmueble/113310756/|2026-12-15|2r1en,0,0,5,143,80,68|i
 m|1vg9h3|c|Diego de Almagro|4jm|62|4|3|8pu5|ul2|0|1|TJP||0|0|BM|1n|CEIP San Miguel Arcángel|30|1f|3||Moralzarzal|,,2b,h,8,hu,,0|1c|1a||https://www.idealista.com/inmueble/113293047/|2026-12-15|1isi4,0,0,,108,10,10|i
 m|1vgpmc|c|Calle La Fuente, 24|3bf|3m|3|2|8pzu|uc8|0|1|TJP|N|0|0|Aldi|1w|Colegio de Educación Infantil, Pri|9n|2y|1||Cerceda|,,7a,u,2,rg,,0|17|1b||https://www.idealista.com/inmueble/113313972/|2026-12-15|1658o,0,0,,186,78,78|i
+m|1v66hz|c|Torrejón de la Calzada|3ny|6g|4|3|8m7g|tbx|0|1|TJP||0|0||||||0|||,,,,0,,,0|z|r||https://www.yaencontre.com/venta/casa/inmueble-8535-112822631|2026-12-16|2h7tk,0,0,,,,|y
+m|35zliq|p|El Nido - Las Fuentes|28k|3p|4|2|8mi6|t4m|0|1|JP||0|0||||||0||Parla|,,,,0,,,0|u|n||parla|2026-12-16|bw,0,0,6,167,0,6|f
+m|1vge82|p|Avenida Rey Juan Carlos I, 72|2s0|2s|4|2|8n88|swc|0|1|T||0|0||||||0||Leganés|,,,,0,,,0|p|i||https://www.idealista.com/inmueble/113299202/|2026-12-16|2uj5,0,0,1,153,0,4|i
+m|1ve4l5|p|Barrio Pau de Carabanchel|32k|3g|3|2|8nhp|t1j|0|1|T||0|0||||||0||Madrid|,,,,0,,,0|m|f||https://www.idealista.com/inmueble/113193401/|2026-12-16|2ums,0,0,3,153,0,0|i
+m|1uodun|p|Barrio San Fermín|2yo|32|3|2|8ngt|shc|0|1|JP||0|0||||||0||Madrid|,,,,0,,,0|h|7||https://www.idealista.com/inmueble/111992351/|2026-12-16|5mmg,0,0,1,174,10,71|i
