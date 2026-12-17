@@ -1,21 +1,21 @@
 {
- "today": "2026-12-16",
+ "today": "2026-12-17",
  "steps": {
   "fc_check": {
    "ok": true,
-   "dead": 8,
-   "changed": 7,
-   "min": 1.4
+   "dead": 29,
+   "changed": 12,
+   "min": 1.1
   },
   "idealista": {
    "ok": true,
    "seed": "kept",
-   "listed": 120,
-   "new": 1,
+   "listed": 60,
+   "new": 16,
    "why": {
-    "fuera de las zonas": 4
+    "fuera de las zonas": 5
    },
-   "min": 0.3
+   "min": 15.9
   },
   "yaencontre": {
    "ok": true,
@@ -28,75 +28,78 @@
   "todopisos": {
    "ok": true,
    "seed": "kept",
-   "listed": 6913,
-   "new": 0,
+   "listed": 6927,
+   "new": 37,
    "why": {
-    "fuera de las zonas": 11
+    "fuera de las zonas": 29,
+    "planta baja": 3,
+    "precio anómalo": 1
    },
-   "min": 9.7
+   "min": 11.5
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 49,
-   "checked": 317,
+   "fotocasa": 67,
+   "checked": 286,
    "imported": {
-    "imported": 1,
-    "dup": 0,
-    "total": 50,
+    "imported": 42,
+    "dup": 11,
+    "total": 109,
     "by": {
-     "f": 49,
-     "i": 1
+     "f": 67,
+     "i": 12,
+     "t": 30
     }
    },
    "metrics": {
-    "madrid": "true/308/3551/1756/2709",
-    "valencia": "true/84/626/515/559",
-    "malaga": "true/50/446/371/399",
-    "alicante": "true/30/362/305/337"
+    "madrid": "true/307/3579/1777/2734",
+    "valencia": "true/89/678/547/602",
+    "malaga": "true/55/469/446/430",
+    "alicante": "true/32/358/311/338"
    },
-   "rows": 50,
-   "saved": "new rows 50 (skipped 0 already saved)",
-   "min": 7.4
+   "rows": 109,
+   "saved": "new rows 109 (skipped 0 already saved)",
+   "min": 7.6
   },
   "id_check": {
    "ok": true,
-   "dead": 13,
-   "changed": 7,
-   "checked": 140,
-   "of": 847,
+   "dead": 14,
+   "changed": 3,
+   "checked": 240,
+   "of": 819,
    "failed": 0,
-   "rest": 707,
+   "rest": 579,
    "madridDone": false,
    "stop": "un lote tardó más de 4 min",
-   "min": 13.4
+   "min": 21.4
   },
   "ye_check": {
    "ok": true,
    "dead": 0,
    "changed": 0,
    "checked": 0,
-   "of": 464,
+   "of": 458,
    "failed": 0,
-   "rest": 464,
+   "rest": 458,
    "madridDone": false,
    "stop": "un lote tardó más de 4 min",
    "min": 4.1
   },
   "tp_check": {
    "ok": true,
-   "dead": 0,
-   "changed": 2,
-   "checked": 505,
-   "of": 505,
+   "dead": 5,
+   "changed": 8,
+   "checked": 504,
+   "of": 504,
    "failed": 0,
    "rest": 0,
    "madridDone": true,
-   "min": 22.2
+   "min": 22.1
   }
  },
  "problems": [
-  "idealista: esta mañana no dio tiempo a comprobar todo Madrid (140/540); se sigue durante el día.",
-  "yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/339); se sigue durante el día."
+  "idealista: esta mañana no dio tiempo a comprobar todo Madrid (240/521); se sigue durante el día.",
+  "yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/336); se sigue durante el día."
  ],
- "minutes": 61.8
+ "minutes": 87
 }
