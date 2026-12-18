@@ -1,21 +1,24 @@
 {
- "today": "2026-12-17",
+ "today": "2026-12-18",
  "steps": {
   "fc_check": {
    "ok": true,
-   "dead": 29,
-   "changed": 12,
-   "min": 1.1
+   "dead": 38,
+   "changed": 20,
+   "min": 1.2
   },
   "idealista": {
    "ok": true,
    "seed": "kept",
-   "listed": 60,
-   "new": 16,
+   "listed": 360,
+   "new": 79,
    "why": {
-    "fuera de las zonas": 5
+    "fuera de las zonas": 88,
+    "piso sin garaje o sin exterior": 4,
+    "planta baja": 4,
+    "ocupada, subasta o alquilada": 3
    },
-   "min": 15.9
+   "min": 4.5
   },
   "yaencontre": {
    "ok": true,
@@ -28,50 +31,48 @@
   "todopisos": {
    "ok": true,
    "seed": "kept",
-   "listed": 6927,
-   "new": 37,
+   "listed": 6929,
+   "new": 4,
    "why": {
-    "fuera de las zonas": 29,
-    "planta baja": 3,
-    "precio anómalo": 1
+    "fuera de las zonas": 13
    },
-   "min": 11.5
+   "min": 9.6
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 67,
-   "checked": 286,
+   "fotocasa": 68,
+   "checked": 235,
    "imported": {
-    "imported": 42,
-    "dup": 11,
-    "total": 109,
+    "imported": 53,
+    "dup": 30,
+    "total": 121,
     "by": {
-     "f": 67,
-     "i": 12,
-     "t": 30
+     "f": 68,
+     "i": 52,
+     "t": 1
     }
    },
    "metrics": {
-    "madrid": "true/307/3579/1777/2734",
-    "valencia": "true/89/678/547/602",
-    "malaga": "true/55/469/446/430",
-    "alicante": "true/32/358/311/338"
+    "madrid": "true/313/3613/1790/2742",
+    "valencia": "true/90/678/550/603",
+    "malaga": "true/56/468/448/435",
+    "alicante": "true/29/320/276/302"
    },
-   "rows": 109,
-   "saved": "new rows 109 (skipped 0 already saved)",
-   "min": 7.6
+   "rows": 121,
+   "saved": "new rows 121 (skipped 0 already saved)",
+   "min": 7.2
   },
   "id_check": {
    "ok": true,
-   "dead": 14,
-   "changed": 3,
+   "dead": 16,
+   "changed": 4,
    "checked": 240,
    "of": 819,
    "failed": 0,
    "rest": 579,
    "madridDone": false,
    "stop": "un lote tardó más de 4 min",
-   "min": 21.4
+   "min": 20
   },
   "ye_check": {
    "ok": true,
@@ -94,12 +95,12 @@
    "failed": 0,
    "rest": 0,
    "madridDone": true,
-   "min": 22.1
+   "min": 21.9
   }
  },
  "problems": [
   "idealista: esta mañana no dio tiempo a comprobar todo Madrid (240/521); se sigue durante el día.",
   "yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/336); se sigue durante el día."
  ],
- "minutes": 87
+ "minutes": 71.9
 }
