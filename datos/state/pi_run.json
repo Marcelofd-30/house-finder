@@ -1,71 +1,81 @@
 {
- "today": "2026-12-18",
+ "today": "2026-12-19",
  "steps": {
   "fc_check": {
    "ok": true,
-   "dead": 38,
-   "changed": 20,
-   "min": 1.2
+   "dead": 59,
+   "changed": 23,
+   "min": 1.1
   },
   "idealista": {
    "ok": true,
    "seed": "kept",
-   "listed": 360,
-   "new": 79,
+   "listed": 300,
+   "new": 55,
    "why": {
-    "fuera de las zonas": 88,
-    "piso sin garaje o sin exterior": 4,
-    "planta baja": 4,
-    "ocupada, subasta o alquilada": 3
+    "fuera de las zonas": 49,
+    "planta baja": 3,
+    "piso sin garaje o sin exterior": 5,
+    "ocupada, subasta o alquilada": 1
    },
-   "min": 4.5
+   "min": 3.2
   },
   "yaencontre": {
    "ok": true,
    "seed": "kept",
-   "listed": 0,
-   "new": 0,
-   "why": {},
-   "min": 3.4
+   "listed": 3066,
+   "new": 275,
+   "why": {
+    "precio": 562,
+    "fuera de las zonas": 1439,
+    "ocupada, subasta o alquilada": 20,
+    "menos de 100 m²": 334,
+    "piso sin garaje o sin exterior": 45,
+    "planta baja": 45,
+    "dormitorios o baños": 131,
+    "precio anómalo": 2
+   },
+   "min": 8.4
   },
   "todopisos": {
    "ok": true,
    "seed": "kept",
-   "listed": 6929,
-   "new": 4,
+   "listed": 6928,
+   "new": 0,
    "why": {
-    "fuera de las zonas": 13
+    "fuera de las zonas": 24,
+    "precio anómalo": 1
    },
-   "min": 9.6
+   "min": 9.9
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 68,
-   "checked": 235,
+   "fotocasa": 58,
+   "checked": 347,
    "imported": {
-    "imported": 53,
-    "dup": 30,
-    "total": 121,
+    "imported": 234,
+    "dup": 96,
+    "total": 292,
     "by": {
-     "f": 68,
-     "i": 52,
-     "t": 1
+     "f": 58,
+     "i": 41,
+     "y": 193
     }
    },
    "metrics": {
-    "madrid": "true/313/3613/1790/2742",
-    "valencia": "true/90/678/550/603",
-    "malaga": "true/56/468/448/435",
-    "alicante": "true/29/320/276/302"
+    "madrid": "true/322/3669/1804/2773",
+    "valencia": "true/94/720/578/630",
+    "malaga": "true/57/474/457/439",
+    "alicante": "true/35/410/337/373"
    },
-   "rows": 121,
-   "saved": "new rows 121 (skipped 0 already saved)",
-   "min": 7.2
+   "rows": 292,
+   "saved": "new rows 292 (skipped 0 already saved)",
+   "min": 6.6
   },
   "id_check": {
    "ok": true,
-   "dead": 16,
-   "changed": 4,
+   "dead": 18,
+   "changed": 5,
    "checked": 240,
    "of": 819,
    "failed": 0,
@@ -102,5 +112,5 @@
   "idealista: esta mañana no dio tiempo a comprobar todo Madrid (240/521); se sigue durante el día.",
   "yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/336); se sigue durante el día."
  ],
- "minutes": 71.9
+ "minutes": 75.3
 }
