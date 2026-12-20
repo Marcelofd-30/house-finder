@@ -4074,3 +4074,37 @@ a|1vgoqy|p|Villajoyosa ciudad|3e8|4r|4|2|8940|1v2|0|1|TJP||0|0|Mercadona|16|Inst
 a|1vgob0|p|La Albufereta|44m|4a|3|2|87z9|3gu|0|1|T||0|0|Supercor|38|CEIP Albufereta|3k|41|1|2|Playa de San Juan-El Cabo|,,58,2x,0,6p,1d,4|n|||https://www.yaencontre.com/venta/piso/inmueble-52833-113312268|2026-12-19|318h,0,0,10,,,|y
 a|1vgmzz|p|Villajoyosa ciudad|23p|3c|3|2|8943|1ts|0|1|T||0|0|Spar|g|CEIP Poble Nou|r|16|5|9|Villajoyosa ciudad|,,kb,v,c,if,4,b|13|||https://www.yaencontre.com/venta/piso/inmueble-36837-113310575|2026-12-19|2tfk,0,0,,,,|y
 a|1vglqt|p|Benisaudet|2jn|3b|4|2|881g|3sk|0|1|JP||0|0|Dialprix|z|CEIP Óscar Esplá|n|2b|12|r|Campoamor-Carolinas-Altozano|,,1d,i,r,5z,1g,e|i|||https://www.yaencontre.com/venta/piso/inmueble-50731-113308949|2026-12-19|5nt8,0,0,2,,,|y
+m|364stz|c||3sy|3c|4|3|8pr5|v1h|0|1|TP||0|0|Supermercado Maxcoop|s|CEIP El Peralejo|23|1n|5||Alpedrete|,,8s,f,9,bp,2bh,1|1b|18||alpedrete|2026-12-20|40yqk,0,0,,196,20,54|f
+m|364rpa|p|Lucero|4s8|2w|3|2|8ns2|swc|1|1|JP||30|0|Aldi|4|CEIP Bolivia|17|r|17||Madrid|,,22,b,1k,2a,k,k|o|d||madrid-capital|2026-12-20|5q58,0,0,6,119,0,4|f
+v|364ppz|p|Benimàmet|208|3a|3|2|8gt4|39l|0|1|T||0|0|Mercadona|1|CEIP Miguel Bordonau|2l|3q|8|2e|Valencia|,,16,s,k,fp,m,d|e|||valencia-capital|2026-12-20|2tts,0,0,6,161,30,48|f
+v|364p5b|c||4s8|ci|5|4|8i4h|2jr|0|1|TJP||0|0|Consum|2m|CEIP Serra Calderona|24|d0|1|2i|Gilet|,,c8,2b,2,2x,qh,0|v|||gilet|2026-12-20|8g3w,0,0,,86,70,75|f
+v|364n26|c||2qm|51|3|3|8gpl|4f5|0|1|TJ||0|0|Supermercado Carambolo|ad|CEIP W.A. Mozart|7|hu|1|5y|Loriguilla|,,gp,1n,c,co,ff,0|e|||loriguilla|2026-12-20|uwsg,0,0,,152,10,26|f
+M|364ryf|c|Urbanización Santa Rosa|3ny|60|3|2|7via|umn|0|1|TJP||0|0|Mercadona|32|CEIP Los Llanos|1p|lr|2|d|Torrox|,,5e,3s,0,35k,sw,0|1k|||torrox|2026-12-20|8kg8,0,0,,164,50,46|f
+M|364q57|c|Mijas pueblo|3pc|8w|5|2|7u8p|zro|0|1|JP||28|0|Covirán|5h|CEIP San Sebastián|6a|5b|0|x|Mijas|,,97,4o,0,8c,1iw,4|n|||mijas|2026-12-20|po,0,0,,171,20,12|f
+M|364q33|c|Benajarafe|3xo|3m|3|3|7vcb|wdw|0|1|TJP||0|0|Komo Komo|1k|CP Rural Torrejaral|5y|1o|1|8|Vélez-Málaga|,,m4,46,0,1kw,qj,0|14|||velez-malaga|2026-12-20|6gwd,0,0,,121,60,45|f
+M|364pwa|p|La Cala Mijas|4pg|2t|3|2|7tov|107i|0|1|TJP||0|0|Carrefour|29|CEIP Jardín Botánico|2n|3s|3|c|Mijas|,,2m,2i,5,k5,27z,0|10|||mijas|2026-12-20|3ksd,0,0,6,189,40,99|f
+M|364prm|c|Riviera del Sol|3qq|4k|3|3|7tn2|10do|0|1|TP||0|0|Carrefour|2h|CEIP Jardín Botánico|6k|9j|0|f|Mijas|,,8g,6d,0,px,2de,2|u|||mijas|2026-12-20|481p,0,0,,137,20,76|f
+M|364p9f|p|Centro|32u|2y|3|2|7uxw|z5b|1|1|TP||0|0|Lidl|j|CEIP San Juan|3j|26|5|21|Alhaurín de la Torre|,,e9,t,4,bd,li,0|d|||alhaurin-de-la-torre|2026-12-20|2kpuk,134,0,7,152,20,51|f
+M|364oyc|a|El Faro de Calaburra - Chaparral|40q|37|3|2|7tri|zwz|0|1|TJP||0|0|Bazar - Supermarket Marina|2x|CP Santa Amalia|7z|5x|0|c|Mijas|,,7b,5y,0,ax,1z8,0|1e|||mijas|2026-12-20|8hoe,0,0,8,143,50,91|f
+M|364oxl|a|El Faro de Calaburra - Chaparral|3q6|37|3|2|7trr|zwn|0|1|TJP||0|0|Bazar - Supermarket Marina|2z|CP Santa Amalia|7l|6b|0|d|Mijas|,,7o,6c,0,ai,1yu,1|w|||mijas|2026-12-20|8hoe,0,0,8,143,50,91|f
+a|364skk|c|Moralet|3cu|4o|3|2|88l2|4dp|0|1|JP||0|0|Autoservicio El Caimán|99|CEIP Cañada del Fenollar|am|f5|0|3l|Alicante / Alacant|,,dl,d6,0,g9,im,0|m|||alicante-alacant|2026-12-20|1ekp4,0,0,,99,20,30|f
+a|364rf7|c|Monte y Mar|48i|4q|3|2|8727|44l|0|1|TJP||0|0|Aldi|1q|CEIP Doña Vicenta Ruso|1b|3u|1|k|Santa Pola|,,ci,1f,5,ja,yh,1|f|||santa-pola|2026-12-20|1qpax,0,0,,165,100,79|f
+m|1vhfve|c|Calle de Murillo, 2|4jw|49|5|3|8mo1|u63|0|1|JP|N|0|0|Carrefour Market|4f|Escuela de Educación Infantil Camp|1s|u|5||Arroyomolinos|,,bw,p,2o,jc,hx,5|y|r||https://www.idealista.com/inmueble/113347994/|2026-12-20|1ekns,0,0,,177,20,5|i
+m|1vhfms|p|Avenida de los Sauces, 40|3dy|3c|4|2|8n04|ub2|0|1|TJP|R|2f|0|Mercadona|b|CEIP Celso Emilio Ferreiro|w|1o|4||Móstoles|,,1,o,8,s5,d0,a|x|q||https://www.idealista.com/inmueble/113347684/|2026-12-20|8fmk,12,0,4,133,10,18|i
+v|1vhfu2|p|Barrio Trinitat|30c|2v|3|2|8gnf|2v0|0|1|TJ||0|0|Consum|4|CEIP Vivers|q|2b|23|15|València|,,a,11,1v,54,j,d|g|||https://www.idealista.com/inmueble/113347946/|2026-12-20|8g1c,0,0,2,155,0,3|i
+v|1vhfr6|p|Aben Al Abbar|2us|3s|3|2|8gj0|2q1|0|1|T||0|0|Consum|b|CEIP Angelina Carnicer|r|m|17|r|València|,,11,1o,16,4i,18,f|i|||https://www.idealista.com/inmueble/113347842/|2026-12-20|1bu9s,0,0,1,166,0,1|i
+v|1vhfpu|c|Calle Segura|311|3h|4|3|8g4n|31g|0|1|TJ|R|0|0|Consum|1b|Institut d'Educació Secundària Obl|r|22|9|1h|Alfafar|,,1c,p,c,1v,7s,2|i|||https://www.idealista.com/inmueble/113347794/|2026-12-20|2rxds,0,0,,191,80,43|i
+v|1vhebe|c|Calle Manuel Indiano|2xk|34|3|2|8hgh|2nf|0|1|T||0|0|Consum|3r|CEIP Els Germanells|1h|1b|3|1m|Rafelbunyol|,,25,w,7,7j,31,0|n|||https://www.idealista.com/inmueble/113345978/|2026-12-20|4em8,17,0,,158,14,60|i
+v|1vhc43|c||38o|7y|5|3|8fij|3ww|0|1|TJP||0|0|Consum|bz|CEIP Sibil·la Mercer|f9|nr|0|4m||,,da,ez,0,ni,9n,0|x|||https://www.idealista.com/inmueble/113343123/|2026-12-20|95e0,0,0,,120,100,85|i
+M|1vhfh7|c|Diseminado Benajarafe|3xo|3m|3|3|7vd8|wco|0|1|TJP||0|0|Komo Komo|2n|CP Rural Torrejaral|54|2d|1|d|Vélez-Malaga|,,nb,3g,0,1m0,p9,0|17|||https://www.idealista.com/inmueble/113347483/|2026-12-20|9a19,0,1,,121,60,45|i
+M|1vhfd2|p|Calle Lila|3um|4z|3|3|7tot|10s6|0|1|TJP||0|0|Carrefour Market|47|CEIP Jardín Botánico|jn|m9|0|j|Marbella|,,l3,5b,0,115,2m7,0|16|||https://www.idealista.com/inmueble/113347334/|2026-12-20|8ja5,0,1,1,155,0,1|i
+M|1vhc02|c|Calle río adra, 20|3ny|60|3|3|7tyf|zt0|0|1|T|N|0|0|Baly|y|CEIP El Albero|o|k|11|i|Mijas|,,23,1l,b,43,1r8,b|o|||https://www.idealista.com/inmueble/113342978/|2026-12-20|2ttt,0,0,,188,10,41|i
+a|1vhfqq|c|Distrito Los Girasoles|4e2|3l|4|2|88by|3vc|0|1|TJP||0|0|Mercadona|46|CEIP Reyes Católicos|3b|1v|0|1u|San Vicente del Raspeig|,,5h,3y,1,7a,5d,2|m|||https://www.idealista.com/inmueble/113347826/|2026-12-20|1718o,0,0,,141,100,82|i
+a|1vhfcy|p|Calle Pintor Pedro Camacho, 4|1ju|32|4|2|8831|3o0|0|1|TJP||0|0|Mercadona|x|CEIP Monte Benacantil|u|15|6|o|Alicante / Alacant|,,m,16,d,6b,2w,e|k|||https://www.idealista.com/inmueble/113347330/|2026-12-20|8r6k,0,1,9,125,80,34|i
+M|1vh2xe|c|Caleta de Vélez|48n|5m|3|2|7vma|vf6|0|0|JP||0|0|ALDI|20|CEIP Enrique Ramos Ramos|6x|4n|0|9|Vélez-Málaga|,,2w,1i,6,2gq,4u,0|1a|||https://www.yaencontre.com/venta/casa/inmueble-57310-113331218|2026-12-20|gwi0,0,0,,,,|y
+a|1vgqbx|c|Busot|3o8|5a|4|2|88td|3do|0|1|T||0|0|Leo's Shop|7j|CEIP San Lorenzo Mártir|63|iz|0|1p|Busot|,,eu,8g,0,vg,g0,0|v|||https://www.yaencontre.com/venta/casa/inmueble-37619-113314893|2026-12-20|2u80,0,0,,,,|y
+a|1ichvv|c|Busot|4ii|f7|6|4|890t|39v|0|0|TP||0|0||ev|CEIP San Lorenzo Mártir|44|ru|0|20|Busot|,,ke,gf,0,13t,jl,0|z|||https://www.yaencontre.com/venta/casa/inmueble-37081-91282315|2026-12-20|2t8s,0,0,,,,|y
+a|1vg718|p|Campello Pueblo|3s4|37|3|2|88gw|32g|0|1|TP||0|0|Consum|r|Institut Educació Secundària Enric|7|an|4|8|Campello (el)|,,2v,15,h,st,b,0|q|||https://www.yaencontre.com/venta/piso/inmueble-72580-113289884|2026-12-20|2tco,0,0,1,,,|y
+a|1vhbxg|p|La Florida|2bw|31|3|2|87v0|3zv|0|1|T||0|0|Mercadona|2|CEIP Enric Valor|16|3f|9|j|Alicante|,,29,n,5,51,6n,d|d|||https://www.yaencontre.com/venta/piso/inmueble-93365-113342884|2026-12-20|2tc6,0,0,1,,,|y
+M|61ep3|p||3e8|4m|3|2|7tz9|ztg|0|1|TJP||0|0|Dia|k|CEIP Campanales|14|n|11|k|Mijas|,,29,1u,9,4k,1qw,7|p|||https://www.todopisos.es/inmueble/10143399|2026-12-20|95ct,36,0,,,,|t
+a|61etg|c||3h0|30|3|2|882r|5ak|0|1|TJP|N|0|0|Dicost|4v|CEIP Sánchez Albornoz|hq|j9|0|4h|Monforte del Cid|,,hq,bp,1,tm,15h,0|m|||https://www.todopisos.es/inmueble/10143556|2026-12-20|16uy5,0,0,,,,|t
