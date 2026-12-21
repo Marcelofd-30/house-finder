@@ -1,25 +1,25 @@
 {
- "today": "2026-12-20",
+ "today": "2026-12-21",
  "steps": {
   "id_rest": {
    "ok": true,
-   "dead": 33,
-   "changed": 21,
-   "checked": 599,
-   "of": 599,
+   "dead": 42,
+   "changed": 22,
+   "checked": 699,
+   "of": 699,
    "failed": 0,
    "left": 0,
-   "min": 245.1
+   "min": 289.2
   },
   "ye_rest": {
    "ok": true,
-   "dead": 15,
+   "dead": 20,
    "changed": 15,
    "checked": 458,
    "of": 458,
-   "failed": 4,
+   "failed": 0,
    "left": 0,
-   "min": 120.7
+   "min": 108.2
   },
   "tp_rest": {
    "ok": true,
@@ -28,5 +28,5 @@
   }
  },
  "problems": [],
- "minutes": 365.8
+ "minutes": 397.4
 }
