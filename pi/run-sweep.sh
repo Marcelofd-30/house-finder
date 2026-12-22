@@ -7,6 +7,9 @@
 set -uo pipefail
 R=$HOME/hf-runner; KEEP=$R/sweep_keep
 TODAY=$(TZ=Europe/Madrid date +%F)
+# build the dashboard; if it fails, say so in the notes (shown in the email under «Avisos») instead of failing silently
+build(){ local out; out=$(node build_uni.js 2>&1); local rc=$?; echo "$out" | tail -1
+  [ $rc -ne 0 ] && { echo "BUILD FAILED: $(echo "$out" | grep -m1 -vE '^\s*$|^/|^ +\^|^\s+at ' | cut -c1-150)"; echo "$TODAY | Pi: el dashboard no se pudo reconstruir (${1:-}). Error: $(echo "$out" | grep -m1 -E "throw|Error|override" | cut -c1-120)" >> state/update_notes.txt; }; return $rc; }
 LOG="$R/logs/$TODAY-sweep.log"; mkdir -p "$R/logs" "$KEEP"
 exec >>"$LOG" 2>&1
 STOP=${1:-05:40}; shift || true
@@ -25,13 +28,13 @@ if ! pgrep -x Xvfb >/dev/null; then setsid Xvfb :99 -screen 0 1024x700x24 -nolis
 export DISPLAY=:99 NODE_PATH=$R/node/node_modules HF_CHROME=/usr/bin/chromium HF_PROFILE=$R/profile HF_TODAY=$TODAY HF_UNTIL=$(date -u -d @$UNTIL +%FT%TZ)
 cd datos
 node ../pi/votes-export.js
-node build_uni.js | tail -1
+build
 SECS=$(( UNTIL - $(date +%s) + 600 ))
 timeout ${SECS}s node --max-old-space-size=600 ../pi/sweep.js "$@"; RC=$?
 [ $RC -ne 0 ] && echo "$TODAY | Pi: el barrido completo terminó con error ($RC)." >> state/update_notes.txt
-node build_uni.js | tail -1
+build
 timeout 12m node update/photos.js --minutes 10 | tail -1     # photos for the homes just added (the daily update does the rest)
-node build_uni.js | tail -1
+build
 if [ "${HF_DRY:-0}" != 1 ]; then
   cd "$R/house-finder"
   A=$(node -e "const s=require('./datos/state/sweep_run.json');const i=s.import||{};console.log((i.saved||'0 new')+(s.cycleDone?' · barrido terminado':' · continúa la próxima noche'))" 2>/dev/null)

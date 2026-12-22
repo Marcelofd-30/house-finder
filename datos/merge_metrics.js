@@ -60,7 +60,10 @@ module.exports=function(L,CITIES,R){
  // airport times for Málaga and Alicante recomputed to the terminal (the first point snapped to an airside road)
  {const pts=fs.readFileSync(D+'ma_pts.txt','utf8').trim().split(';'),air=fs.readFileSync(D+'ma_air.txt','utf8').trim().split(',');
   const key=(c,la,lo)=>c+(-lo).toFixed(4)+','+la.toFixed(4);const M={};pts.forEach((p,i)=>{if(air[i]!=='')M[p]=parseInt(air[i],36)});
-  let n=0;L.forEach(d=>{if(d.c!=='Málaga'&&d.c!=='Alicante'||d.nu)return;const v=M[key(d.c==='Málaga'?'M':'A',d.lat,d.lng)];if(v!=null){d.afm=v;n++}});if(n<500)throw 'air override '+n}
+  let n=0,m=0;L.forEach(d=>{if(d.c!=='Málaga'&&d.c!=='Alicante'||d.nu)return;m++;const v=M[key(d.c==='Málaga'?'M':'A',d.lat,d.lng)];if(v!=null){d.afm=v;n++}});
+  // 22 Dec: was a fixed 'n<500' check; withdrawn ads took n to 496 on 18 Dec and every build failed for 5 days. Now it only catches a broken file.
+  // the file only covers the homes of the first build, so the share falls as new homes arrive: stop only if it matches (almost) nothing
+  if(n<50)throw 'air override '+n+' of '+m}
  // nature: distance to the nearest river or the sea (OSM lines used for the map)
  const lines=[];const dec=(str,x0,y0,div)=>{const v=str.split(' ').map(Number);let x=0,y=0;const pts=[];for(let i=0;i<v.length;i+=2){x+=v[i];y+=v[i+1];pts.push([y0+y/div,x0+x/div])}return pts};
  const G=[R('geo.json'),R('geo2.json')];G.forEach(g=>g.w.forEach(s=>lines.push(dec(s,-3.98,40.15,1000))));

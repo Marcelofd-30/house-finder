@@ -10,6 +10,9 @@ set -uo pipefail
 R=$HOME/hf-runner
 mkdir -p "$R/logs"
 TODAY=$(TZ=Europe/Madrid date +%F)
+# build the dashboard; if it fails, say so in the notes (shown in the email under «Avisos») instead of failing silently
+build(){ local out; out=$(node build_uni.js 2>&1); local rc=$?; echo "$out" | tail -1
+  [ $rc -ne 0 ] && { echo "BUILD FAILED: $(echo "$out" | grep -m1 -vE '^\s*$|^/|^ +\^|^\s+at ' | cut -c1-150)"; echo "$TODAY | Pi: el dashboard no se pudo reconstruir (${1:-}). Error: $(echo "$out" | grep -m1 -E "throw|Error|override" | cut -c1-120)" >> state/update_notes.txt; }; return $rc; }
 LOG="$R/logs/$TODAY-update.log"
 exec >>"$LOG" 2>&1
 echo "===== $(date '+%F %T') start update dry=${HF_DRY:-0} phases=${HF_PHASES:-1,2}"
@@ -50,12 +53,12 @@ console.log(b.rows+' homes, '+n+' new, '+sum('dead')+' withdrawn, '+sum('changed
 # ---- phase 1 (morning) ----
 if [[ "${HF_PHASES:-1,2}" == *1* ]]; then
   node ../pi/votes-export.js                         # votes from the Wi-Fi dashboard (backup in the repo)
-  node build_uni.js | tail -1                         # fresh check lists (state/*_check.txt), Madrid first
+  build                         # fresh check lists (state/*_check.txt), Madrid first
   nice -n 10 timeout 180m node ../pi/update.js --phase=1; RC=$?
   [ $RC -ne 0 ] && echo "$TODAY | Pi: la actualización de la mañana terminó con error ($RC); ver el log de la Pi." >> state/update_notes.txt
-  node build_uni.js | tail -1                         # rebuild the dashboard + history with this morning's results
+  build                         # rebuild the dashboard + history with this morning's results
   timeout 20m node update/photos.js --minutes 12 | tail -1   # photos: today's new homes first, then Madrid (the rest in phase 2)
-  node build_uni.js | tail -1
+  build
   S1=$(summary pi_run.json); echo "summary phase 1: $S1"
   save "Actualización diaria $TODAY (Pi, mañana)" "daily update (morning): $S1"
 fi
@@ -67,7 +70,7 @@ if [[ "${HF_PHASES:-1,2}" == *2* ]]; then
   wait $PH
   [ $RC -ne 0 ] && echo "$TODAY | Pi: la comprobación lenta del día terminó con error ($RC)." >> state/update_notes.txt
   node ../pi/votes-export.js
-  node build_uni.js | tail -1
+  build
   S2=$(summary pi_run2.json); echo "summary phase 2: $S2"
   save "Actualización diaria $TODAY (Pi, comprobación completa)" "daily update (full check): $S2"
 fi
