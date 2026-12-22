@@ -17,6 +17,10 @@ const sleep = t => new Promise(r => setTimeout(r, t));
 const t0 = Date.now(); const ts = () => new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' });
 const log = (...a) => console.log(ts(), ...a);
 const SUM = { today: TODAY, steps: {}, problems: [] };
+// phase 2 stops at 21:30, or at HF_DEADLINE (epoch ms or ISO time) when given (one-off night runs)
+const DEADLINE = +process.env.HF_DEADLINE || Date.parse(process.env.HF_DEADLINE || '') || 0;
+const LIMIT_TXT = DEADLINE ? new Date(DEADLINE).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' }) : '21:30';
+const pastLimit = () => DEADLINE ? Date.now() >= DEADLINE : new Date().toLocaleTimeString('sv-SE', { timeZone: 'Europe/Madrid', hour12: false }).slice(0, 5) >= '21:30';
 const problem = msg => { SUM.problems.push(msg); fs.appendFileSync('state/update_notes.txt', `${TODAY} | ${msg}\n`); log('PROBLEM', msg); };
 const read = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : '';
 const apply = (kind, file) => { const out = execFileSync('node', ['update/apply.js', kind, file, TODAY], { encoding: 'utf8' }).trim(); log('apply', out); return out; };
@@ -142,7 +146,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       catch (e) { if (!o.slow || t >= 6) throw e; const w = jitter(15, 20); log(o.name, `no se pudo abrir ${P.url}: espero ${w.toFixed(0)} min`); await sleep(w * 6e4); } } };
     await prep();
     while (i < items.length) {
-      if (o.slow && madridNow() >= '21:30') { stop = 'hora límite 21:30'; break; }
+      if (o.slow && pastLimit()) { stop = 'hora límite ' + LIMIT_TXT; break; }
       const part = items.slice(i, i + o.size); let r = null, fl = [];
       try { r = await withTimeout(page.evaluate(([l, c, src]) => (0, eval)(src)(l, c), [part.join(','), o.conc, P.run.toString()]), o.batchMin, 'lote');
         fl = await page.evaluate(src => (0, eval)(src)(), P.fails.toString()); } catch (e) { r = null; }
@@ -179,7 +183,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     const dead = [], ch = [], failed = []; let pd = [], pc = [], i = 0, inRow = 0, waits = 0, stop = '';
     const flush = () => { applyPart('tp_check', pd, pc); pd = []; pc = []; };
     while (i < items.length) {
-      if (o.slow && madridNow() >= '21:30') { stop = 'hora límite 21:30'; break; }
+      if (o.slow && pastLimit()) { stop = 'hora límite ' + LIMIT_TXT; break; }
       if (o.until && Date.now() > o.until) { stop = `tiempo agotado (${i}/${items.length} comprobados)`; break; }
       const it = items[i], b = it.slice(0, -2), cc = it.slice(-2); let x = null;
       for (let t = 0; t < 3 && !x; t++) { try { x = await tpOne(parseInt(b, 36)); } catch (e) { await sleep((t + 1) * 5000); } }
