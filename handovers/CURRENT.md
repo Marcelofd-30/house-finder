@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-13 05:55 (Madrid), by Claude on the Pi (sweep night 2 check)
+**Last updated:** 2026-12-22 15:20 (Madrid), by Claude on the Pi (build failure fixed)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`; `pi/crontab.txt`). Clones in `~/hf-runner/`, lock `~/hf-runner/.lock-update`.
@@ -23,11 +23,17 @@
 - **Not published yet**: night 2 imported 332 more Madrid rows into keep/rows.txt and Idealista found ~250 more, but the Pi rebooted before the final apply/push. A publish-only run is scheduled after the daily update (send_later 08:20: `run-sweep.sh 10:30 --import-only`).
 - **Reboots continue with v3**: 12 Dec ~16:19 and 13 Dec 03:25, both while the Idealista tab was idle-waiting with 1,1–1,5 GB free → probably NOT memory. Common factor: Idealista tab open (headed Chromium). Unknown: power supply, kitchen app, kernel. Need a persistent journal to see the cause (Marcelo: `sudo mkdir -p /var/log/journal && sudo systemctl restart systemd-journald`).
 
+## 22 Dec: build failure fixed
+- From 18 to 22 Dec every dashboard build failed (`merge_metrics.js`: fixed check `air override n<500`; withdrawn ads took n to 496). New homes were found and saved daily (k_live) but never reached the dashboard or the email (stuck at 4.042). Fixed (now only n<50 stops it); dashboard 4.318 homes, 107 new Madrid homes since 17 Dec.
+- `build()` in run-update.sh / run-sweep.sh: a failed build now writes a line to state/update_notes.txt (email «Avisos»).
+- Sync problem on the interactive clone (8 local log commits vs 35 remote) fixed by merging handovers/log/2026-12-13.md (union).
+
 ## Lessons
 - Idealista: visible Chromium on Xvfb + `--disable-blink-features=AutomationControlled` + `ignoreDefaultArgs:['--enable-automation']` + throttling flags, or it stays on «Un momento…». Slows after ~60 requests.
 - Todopisos: node fetch blocked by Cloudflare, curl works; 410 = withdrawn.
 - Start Xvfb with `9>&-`. Kill by pid, never `pkill -f`. `claude -p` has Gmail but no artifacts tools.
 - Long jobs: make them resumable; the Pi can reboot.
+- Never hide a build's exit code behind `| tail -1`; never use absolute-count sanity checks on data that shrinks.
 
 ## Open problems
 - Pi reboots (5 so far: 11 Dec 23:22, 12 Dec 03:34, ~08:20, ~16:19, 13 Dec 03:25). Ask Marcelo to enable the persistent journal and check the power supply (official 27 W).
