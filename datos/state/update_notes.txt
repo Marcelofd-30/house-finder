@@ -65,3 +65,6 @@
 2026-12-20 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/336); se sigue durante el día.
 2026-12-21 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (120/521); se sigue durante el día.
 2026-12-21 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/336); se sigue durante el día.
+2026-12-22 | Pi: el paso yaencontre falló (yaencontre: more than 25 min); se sigue con el resto.
+2026-12-22 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (520/521); se sigue durante el día.
+2026-12-22 | Pi: el paso ye_check falló (ye_check: more than 25 min); se sigue con el resto.
