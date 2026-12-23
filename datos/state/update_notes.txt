@@ -68,3 +68,7 @@
 2026-12-22 | Pi: el paso yaencontre falló (yaencontre: more than 25 min); se sigue con el resto.
 2026-12-22 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (520/521); se sigue durante el día.
 2026-12-22 | Pi: el paso ye_check falló (ye_check: more than 25 min); se sigue con el resto.
+2026-12-23 | Pi: el paso yaencontre falló (yaencontre: more than 25 min); se sigue con el resto.
+2026-12-23 | Pi: el paso todopisos falló (could not open https://www.todopisos.es/); se sigue con el resto.
+2026-12-23 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (0/527); se sigue durante el día.
+2026-12-23 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/368); se sigue durante el día.
