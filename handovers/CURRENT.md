@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-22 15:20 (Madrid), by Claude on the Pi (build failure fixed)
+**Last updated:** 2026-12-23 05:55 (Madrid), by Claude on the Pi (reboot cause found)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`; `pi/crontab.txt`). Clones in `~/hf-runner/`, lock `~/hf-runner/.lock-update`.
@@ -28,6 +28,10 @@
 - `build()` in run-update.sh / run-sweep.sh: a failed build now writes a line to state/update_notes.txt (email «Avisos»).
 - Sync problem on the interactive clone (8 local log commits vs 35 remote) fixed by merging handovers/log/2026-12-13.md (union).
 
+## 23 Dec: reboot cause found, Madrid review
+- Night restarts (12 Dec 03:34, 13 Dec 03:25, 23 Dec 03:24) = the **kitchen screen's nightly updater** (`kitchen-update.timer` 03:10 + ≤20 min → `/usr/local/sbin/kitchen-autoupdate` → `systemctl reboot` when it installs). Not memory. The night sweep now stops by **02:40** (cron.sh, run-sweep.sh, crontab) so it publishes before that. The daytime restarts (11 Dec 23:22, 12 Dec ~16:19, ~08:20) may be `kitchen-release.timer` (installs new versions); not confirmed.
+- 22 Dec one-off yaencontre Madrid review (377 checked, 9 withdrawn, 9 price changes, pushed 00:32). `update.js` phase 2 accepts `HF_DEADLINE` (default 21:30).
+
 ## Lessons
 - Idealista: visible Chromium on Xvfb + `--disable-blink-features=AutomationControlled` + `ignoreDefaultArgs:['--enable-automation']` + throttling flags, or it stays on «Un momento…». Slows after ~60 requests.
 - Todopisos: node fetch blocked by Cloudflare, curl works; 410 = withdrawn.
@@ -36,7 +40,7 @@
 - Never hide a build's exit code behind `| tail -1`; never use absolute-count sanity checks on data that shrinks.
 
 ## Open problems
-- Pi reboots (5 so far: 11 Dec 23:22, 12 Dec 03:34, ~08:20, ~16:19, 13 Dec 03:25). Ask Marcelo to enable the persistent journal and check the power supply (official 27 W).
+- Pi restarts: nightly ones explained (kitchen updater, see above). Daytime ones unconfirmed (maybe kitchen-release).
 - Overpass metrics fail for one city now and then. No alert if the email job fails. Dashboard only at home (Tailscale optional).
 
 ## Next steps

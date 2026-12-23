@@ -2,7 +2,7 @@
 # House finder · full sweep of all four sites (v3, 12 Dec 2026): every results page, every ad not yet in the dashboard.
 #   pi/run-sweep.sh [HH:MM stop time, default 05:40] [sweep.js args]     HF_DRY=1 → no commit/push
 # cron runs it every night at 22:07 (pi/cron.sh sweep): it starts a new cycle on Saturdays, and on other nights only
-# continues a cycle that is not finished (progress in ~/hf-runner/sweep_keep). It always stops by 05:40, before the 06:12 update.
+# continues a cycle that is not finished (progress in ~/hf-runner/sweep_keep). It stops by 02:40: the kitchen screen updater (kitchen-update.timer, 03:10 + up to 20 min) can restart the Pi.
 # Uses the update clone and lock (never runs at the same time as the daily update). Log: ~/hf-runner/logs/<date>-sweep.log
 set -uo pipefail
 R=$HOME/hf-runner; KEEP=$R/sweep_keep
@@ -12,7 +12,7 @@ build(){ local out; out=$(node build_uni.js 2>&1); local rc=$?; echo "$out" | ta
   [ $rc -ne 0 ] && { echo "BUILD FAILED: $(echo "$out" | grep -m1 -vE '^\s*$|^/|^ +\^|^\s+at ' | cut -c1-150)"; echo "$TODAY | Pi: el dashboard no se pudo reconstruir (${1:-}). Error: $(echo "$out" | grep -m1 -E "throw|Error|override" | cut -c1-120)" >> state/update_notes.txt; }; return $rc; }
 LOG="$R/logs/$TODAY-sweep.log"; mkdir -p "$R/logs" "$KEEP"
 exec >>"$LOG" 2>&1
-STOP=${1:-05:40}; shift || true
+STOP=${1:-02:40}; shift || true
 if [ "$(TZ=Europe/Madrid date +%u)" != 6 ] && [ -z "$(ls "$KEEP"/*.json 2>/dev/null)" ] && [ "${HF_FORCE:-0}" != 1 ]; then
   echo "$(date '+%F %T') no sweep in progress and not Saturday; nothing to do"; exit 0; fi
 UNTIL=$(TZ=Europe/Madrid date -d "$STOP" +%s); [ "$UNTIL" -le "$(date +%s)" ] && UNTIL=$(TZ=Europe/Madrid date -d "tomorrow $STOP" +%s)
