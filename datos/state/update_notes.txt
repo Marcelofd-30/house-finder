@@ -76,3 +76,4 @@
 2026-12-24 | Pi: el paso todopisos falló (could not open https://www.todopisos.es/); se sigue con el resto.
 2026-12-24 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (0/523); se sigue durante el día.
 2026-12-24 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/366); se sigue durante el día.
+2026-12-24 | yaencontre: quedaron 5 de 615 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas).
