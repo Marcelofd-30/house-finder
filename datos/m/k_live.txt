@@ -4371,3 +4371,5 @@ v|1vhwqd|p|Avenida del Cardenal Benlloch|3js|3j|4|2|8gj7|2qd|0|1|T||0|0|Consum|o
 v|1vhwkp|p|Calle Brasil|2gw|2w|4|2|8gk0|329|0|1|T||0|0|Consum|f|CEIP Doctor Barcia Goyanes|a|6|21|1s|València|,,2b,16,17,4u,n,g|b|||https://www.idealista.com/inmueble/113369641/|2026-12-24|47wi,0,0,3,131,10,16|i
 v|1vhwgi|c|Avenida San Lorenzo|3pc|87|5|2|8g6d|3s8|0|1|TJP||0|0|Udaco|2e|CEIP Les Terretes|3a|5n|5|3r|Torrent|,,5l,1b,8,dt,5b,2|h|||https://www.idealista.com/inmueble/113369490/|2026-12-24|jo94,0,0,,134,40,44|i
 v|1vhvre|c|Distrito Poble Nou|2xk|5k|4|2|8g9q|3lq|0|1|TJ||0|0|Open Mar Supermercado|m|CEIP Lope de Vega|14|21|13|38|Torrent|,,19,w,l,8k,1g,f|g|||https://www.idealista.com/inmueble/113368586/|2026-12-24|9u9s,0,0,,157,10,25|i
+m|1v6ibb|c|Calle Olmo, 38|40g|7n|5|3|8mjp|tjq|0|1|TJP||0|0|Alcampo|1a|CP Hermanos Tora|l|f|8||Humanes de Madrid|,,2d,9,8,2p,cg,6|12|v||https://www.idealista.com/inmueble/112837943/|2026-12-24|8fpk,0,0,,106,20,25|i
+m|60bor|p||30c|4g|3|2|8nk9|rbw|0|1|TJP||0|0|Ahorramás|1d|Ciudad Educativa Municipal Hipatia|1d|w|4||Rivas-Vaciamadrid|,,60,d,p,ej,3r,2|m|k||https://www.todopisos.es/inmueble/10092843|2026-12-24|1heal,0,0,,,,|t

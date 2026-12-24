@@ -1642,3 +1642,7 @@ m|1ve4on|p|Murillo|2e4|31|4|2|8oeb|pxw|0|1|T|R|0|0|Carrefour|b|CEIP Cristóbal C
 m|1v4q20|p|Calle de Braulio Vivas|34i|3n|4|2|8ofq|puc|0|1|T||0|0|Mercadona|l|CEIP Miguel Hernández|r|p|28||Alcalá de Henares|,,1b,11,n,43,1aj,a|n|v||https://www.idealista.com/inmueble/112754664/|2026-12-23|2kwhs,0,0,1,163,0,4|i
 m|35xw5y|c||3s4|4q|4|2|8q09|v2p|0|1|TP||0|0|Híber|2n|Centro Público de Educación de Per|y|y|4||Collado Mediano|,,1a,8b,1,fx,,2|1f|1b||collado-mediano|2026-12-23|2tu5,0,0,,126,0,7|f
 m|1uwktp|c|Fuente Santa|40g|5i|4|4|8pte|t5g|0|1|TJP||0|0|Dia Market|1k|CEIP Fuentesanta|o|y|6||Fuente Santa|,,2i,f,13,7u,,e|v|z||https://www.yaencontre.com/venta/casa/inmueble-70841-112374637|2026-12-23|1iyrs,0,0,,,,|y
+m|1v6ibb|c|Calle Olmo, 38|40g|7n|5|3|8mjp|tjq|0|1|TJP||0|0|Alcampo|1a|CP Hermanos Tora|l|f|8||Humanes de Madrid|,,2d,9,8,2p,cg,6|12|v||https://www.idealista.com/inmueble/112837943/|2026-12-24|8fpk,0,0,,106,20,25|i
+m|1vg9h1|p|Distrito Getafe norte|37a|3a|3|2|8n5m|sou|0|1|JP||0|0|BIO Libere|7|CEIP Ana María Matute|1b|2x|16||Getafe|,,17,5,2o,2b,i,8|l|e||https://www.idealista.com/inmueble/113293045/|2026-12-24|5q1a,0,1,4,123,0,4|i
+m|1vghjk|p|Calle de las Trompas s/n|44m|3j|3|2|8nif|t2d|0|1|TJP||0|0|ALDI|k|CEIP Francisco Arranz|1b|8|9||Madrid|,,27,y,31,3m,3j,e|m|f||https://www.idealista.com/inmueble/113303504/|2026-12-24|9uqk,0,1,2,180,10,66|i
+m|60bor|p||30c|4g|3|2|8nk9|rbw|0|1|TJP||0|0|Ahorramás|1d|Ciudad Educativa Municipal Hipatia|1d|w|4||Rivas-Vaciamadrid|,,60,d,p,ej,3r,2|m|k||https://www.todopisos.es/inmueble/10092843|2026-12-24|1heal,0,0,,,,|t

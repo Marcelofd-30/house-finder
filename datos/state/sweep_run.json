@@ -1,27 +1,27 @@
 {
- "today": "2026-12-23",
- "started": "2026-12-23T21:07:06.899Z",
+ "today": "2026-12-24",
+ "started": "2026-12-24T21:07:06.888Z",
  "sites": {},
  "problems": [],
  "mem": {
   "low": 800,
   "pauses": 0,
-  "min": 1414
+  "min": 1410
  },
  "import": {
   "found": 8736,
-  "sameHomeSkipped": 3482,
-  "dupAmongNew": 1334,
-  "before": 503,
+  "sameHomeSkipped": 3450,
+  "dupAmongNew": 1346,
+  "before": 520,
   "toDo": 0,
-  "later": 3417,
+  "later": 3420,
   "now": 0,
-  "saved": "new rows 17 (skipped 1627 already saved)"
+  "saved": "new rows 2 (skipped 1646 already saved)"
  },
  "cycleDone": false,
  "left": {
   "sites": [],
   "toImport": 0
  },
- "finished": "2026-12-23T21:07:42.037Z"
+ "finished": "2026-12-24T21:07:30.471Z"
 }
