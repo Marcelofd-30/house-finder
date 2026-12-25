@@ -1,76 +1,14 @@
-m|365cpw|c|Laguna Park|3l5|5h|4|3|8mip|t4x|0|1|JP||0|0|Supeco|i|CEIP Virgen del Carmen|v|h|15||Parla|,,u,v,1k,1q,1q,8|t|m||parla|2026-12-24|til6,0,0,,156,50,48|f
-m|365c8q|c|Fontenebro - Altavista|3f2|54|4|3|8pn9|upo|0|1|TJP||0|0|Dia|2q|CP El Enebral|27|3l|3||Collado Villalba|,,3l,1e,7,9g,249,4|1a|17||collado-villalba|2026-12-24|1brkc,0,0,,151,0,5|f
-m|365bvm|c|Altos del Olivar - El Caracol|3ji|7m|3|3|8m1m|sbn|0|1|JP||0|0|Aldi|1g|CEIP Fuente de la Villa|1n|2f|6||Valdemoro|,,22,r,1n,4n,ov,6|w|p||valdemoro|2026-12-24|1el20,0,0,,175,20,39|f
-m|365bo2|p|Palomeras Sureste|2xa|3l|3|2|8nkf|s64|0|1|T||0|0|Dia|k|CEIP Madrid-sur|1b|18|15||Madrid|,,14,1v,j,1k,3k,j|e|6||madrid-capital|2026-12-24|2kpow,0,0,12,154,30,99|f
-m|365blx|p|Perlita|29y|37|3|2|8mw9|qk8|0|1|JP|R|0|0|Suma|1c|Instituto de Educación Secundaria |o|1r|12||Arganda del Rey|,,2k,n,h,1d2,bs,7|q|n||arganda-del-rey|2026-12-24|5zb0,0,0,6,161,40,64|f
-m|365bkj|c|Parla Este|4qu|7w|4|3|8mcq|t1c|0|1|TJP||0|0|Carrefour|13|CEIP José Hierro|z|s|8||Parla|,,3x,l,2d,62,s,6|z|s||parla|2026-12-24|kk94,0,0,,147,10,15|f
-m|365b2w|p|San Nicasio|35w|3e|4|2|8n8w|t1n|0|1|T||0|0|Lidl|j|CEIP Joan Miró|3|17|20||Leganés|,,n,o,2a,3x,2y,a|n|g||leganes|2026-12-24|301s,0,0,,143,10,23|f
-m|3659zs|c||334|42|3|3|8ow4|qny|0|1|J||0|0|Maxi Dia|37|CEIP Ángel Berzal Fernández|i|h|2||Daganzo de Arriba|,,1u,18,6,qa,10p,4|n|w||daganzo-de-arriba|2026-12-24|1el3o,0,0,,157,40,20|f
-m|3659q1|c|Villalba Pueblo|438|77|5|3|8pmc|utj|0|1|TJP||0|0|Supercor|7|CEIP Daniel Vázquez Díaz|6|1n|11||Collado Villalba|,,e,c,1c,6o,24c,7|18|14||collado-villalba|2026-12-24|23vdo,0,0,,152,40,52|f
-m|3659cj|a|Zona el Caño|2xj|4j|3|2|8mqz|u9k|1|1|T|N|0|0|Carrefour Market|w|CEIP Las Castañeras|14|o|3||Arroyomolinos (Madrid)|,,a8,c,6g,mt,hi,5|10|t||arroyomolinos-(madrid)|2026-12-24|3tocg,0,0,6,182,20,40|f
-m|365993|p|Butarque|302|3a|4|2|8ndl|se8|0|1|TJ||0|0|Mercadona|17|CEIP Los Rosales|10|j|10||Madrid|,,1z,l,lq,14,36,a|j|9||madrid-capital|2026-12-24|2tro,0,0,13,105,10,40|f
-v|365c6y|p|La Llum|1u4|34|3|2|8gji|37t|0|1|J|R|0|0|Mercadona|7|CEIP Vicent Tosca|n|1h|13|29|Valencia|,,2b,u,i,8x,2h,c|a|||valencia-capital|2026-12-24|geo,0,0,6,162,10,11|f
-v|365ba2|c|Casco Antiguo  |1gs|44|6|2|8hr1|4lh|0|0|TJ||0|0|Lidl|2f|CEIP Sant Vicent Ferrer|1b|f3|5|7e|Llíria|,,2p,1r,5,14q,1h,4|m|||lliria|2026-12-24|a2dc,0,0,,148,0,3|f
-v|365awr|p|Sant Isidre|31q|33|3|2|8gg5|32n|0|1|T|N|0|0|Mercadona|w|CEIP Eliseo Vidal|9|2j|15|1v|Valencia|,,1y,u,o,48,g,c|c|||valencia-capital|2026-12-24|2m7ww,0,0,9,161,20,37|f
-v|365al4|p|Valterna|32k|3i|3|2|8gw4|3bl|0|1|TP||0|0|Consum|z|CEIP Jaime I el Conquistador|20|42|11|2l|Paterna|,,3p,1k,2l,i7,19,8|c|||paterna|2026-12-24|308t,11,0,9,134,10,7|f
-v|365ad5|p|Cardenal Benlloch|276|2v|3|2|8gkv|38c|0|1|TJ||0|0|PrimaPrix|d|CEIP El Cid|y|r|17|2a|Mislata|,,1u,1n,19,9w,15,7|a|||mislata|2026-12-24|8g40,0,0,6,191,10,9|f
-v|365a8w|c||2b8|3c|5|2|8fyg|4li|0|1|TJP||0|0|Consum|b7|CEIP Evaristo Calatayud|9y|a9|0|6c|Turís|,,b4,hp,0,wi,uv,0|s|||turis|2026-12-24|9ua0,0,0,,155,70,70|f
-v|3659xp|c||37a|46|4|3|8h9k|3xq|0|0|TJP||0|0|Mercadona|1l|CEIP 8 de Abril|3e|9f|3|4t|San Antonio de Benagéber|,,27,2b,5,x8,5l,0|g|||san-antonio-de-benageber|2026-12-24|2t5o,0,0,,176,40,59|f
-v|3659l4|c||3h0|7f|4|3|8i1w|2n2|0|0|TJP||0|0|Consum|6b|CEIP Serra Calderona|5z|ge|0|2i|Gilet|,,fs,19,6,6x,ns,0|y|||gilet|2026-12-24|1pa5a,0,0,,177,0,2|f
-v|3659gr|c||15j|2s|3|2|8grc|5a1|0|0|TJ|S|0|0|Charter|w|C.P. Vicente Blasco Ibáñez|a|wu|3|8l|Cheste|,,i,n,1e,dz,x1,5|l|||cheste|2026-12-24|a0pc,0,0,,114,20,36|f
-v|3658qa|p|Arrancapins|4fq|3y|4|2|8ghn|2yt|0|1|T||0|0|Mercadona|7|CEIP Jesús|1o|1d|12|1i|Valencia|,,l,q,i,z,s,u|d|||valencia-capital|2026-12-24|1bri8,12,0,12,124,10,9|f
-M|365bvl|p|Alhaurín Golf |32u|3v|3|2|7ui3|10ac|0|1|TJP||0|0|Covirán|9h|CEIP El Chorro|89|82|0|2w|Alhaurín El Grande|,,r7,a8,0,s0,1pb,1|x|||alhaurin-el-grande|2026-12-24|2wlo,0,0,6,145,20,47|f
-M|365bum|c|Almijara|4i8|7i|3|2|7vml|tvu|0|0|TP||0|0|Covirán|m|CP Enrique Gines|c5|34|5|b|Nerja|,,as,44,2,3ts,1gw,2|1o|||nerja|2026-12-24|2gru4,0,0,,153,20,61|f
-M|365bao|c|Campo de Mijas|48i|8c|4|3|7u3s|zsh|0|1|TJP||0|0|The Food Co.|2w|CEIP Tamixa|3l|26|1|p|Mijas|,,57,48,1,69,1mv,0|q|||mijas|2026-12-24|94w8,0,0,,159,60,44|f
-M|365avd|c|Casablanca - La Viñuela|4i8|4k|3|2|7ucc|z85|0|1|TJP||0|0|Don Market|2b|CEIP Miguel Hernández "El Panal"|7l|7w|1|e|Benalmádena|,,2i,3f,0,2x,134,0|n|||benalmadena|2026-12-24|1soaw,0,0,,167,50,37|f
-M|365afv|p|Perchel Sur - Plaza de Toros Vieja|3js|31|4|2|7vaf|y6e|0|1|TJ||0|0|Lotus Supermercado Asiático|g|CEIP Cristo de Mena|e|1l|16|d|Málaga|,,17,17,m,s,j,11|e|||malaga-capital|2026-12-24|8g04,0,0,9,162,0,0|f
-M|365aax|a|Los Almendros - El Limonero - El T|3s4|4t|3|2|7vfd|yiy|0|1|TJP||0|0|Dia|1o|CEIP Ghandi|s|18|12|1e|Málaga|,,2g,1o,g,ae,4o,5|g|||malaga-capital|2026-12-24|1cihr,0,0,32,159,30,73|f
-M|3659ym|p|Olletas - Sierra Blanquilla|3zw|4g|5|3|7vfc|y2u|0|1|T||0|0|Supermercados MAS|6|CEIP Lex Flavia Malacitana|l|7|17|j|Málaga|,,1k,y,1c,5p,4r,e|j|||malaga-capital|2026-12-24|2tc1,0,0,12,160,30,85|f
-M|36598h|c|Torrox Pueblo|3js|3c|3|2|7vye|uhk|0|1|TP||0|0|Dia|be|CEIP Cándido Lara|c6|em|0|21|Torrox|,,bq,d8,0,3cm,11e,0|1u|||torrox|2026-12-24|16wlp,4,0,,126,100,81|f
-M|36597b|c||3uw|5s|3|3|7wi8|w28|0|1|TJP|N|0|0||3l|CP Alejandro García Garrido|ef|ws|0|4c|Viñuela|,,f9,a7,0,2ar,16j,0|1o|||vinuela|2026-12-24|2f3t4,38,0,,240,33,66|f
-M|3658wk|c|Almijara|4i8|7i|4|3|7vmo|tw5|0|0|TJP|R|0|0|Covirán|g|CP Enrique Gines|bx|33|5|c|Nerja|,,ak,41,2,3ti,1gm,2|1o|||nerja|2026-12-24|29gzs,0,0,,155,30,25|f
-a|365d2s|p|Campello pueblo|1p4|31|3|2|88hz|34b|1|1|T||0|0|Dia|1f|CP El Vincle|1u|a9|3|e|El Campello|,,2f,27,5,sp,29,7|p|||el-campello|2026-12-24|2tts,0,0,,138,0,0|f
-a|365c3q|c|Santa Faz|43s|4r|5|3|88a3|3mj|0|1|TJP||0|0||1f|CEIP El Salvador|6c|42|1|19|Alicante / Alacant|,,7u,10,4,e7,8a,0|j|||alicante-alacant|2026-12-24|23vfg,0,0,,118,70,66|f
-a|365b9n|p|Poble Nou - Montiboli|24e|3a|3|2|893j|1tu|0|1|T|V|0|0|Mercadona|6|CEIP Poble Nou|c|o|5|9|Villajoyosa / La Vila Joiosa|,,km,u,b,it,m,b|13|||villajoyosa-la-vila-joiosa|2026-12-24|2tfk,0,0,8,143,20,26|f
-a|365b5h|c||4d0|4e|3|3|882y|5ar|0|1|TJP||0|0|Dicost|56|CEIP Sánchez Albornoz|hi|j0|0|4i|Monforte del Cid|,,hi,bf,1,tw,15m,0|l|||monforte-del-cid|2026-12-24|klrw,0,0,,154,20,93|f
-a|365at5|p|Paus - Poligono San Blas|2ho|3b|3|2|87wo|3wn|0|1|JP||0|0|Lidl|1a|CEIP Infantil Santo Domingo|t|1e|22|o|Alicante / Alacant|,,1g,1t,d,2v,3y,g|f|||alicante-alacant|2026-12-24|d8,0,0,12,165,60,64|f
-a|365aqs|p|Garbinet - Parque de las Avenidas|31g|30|3|2|8806|3lh|0|1|TJP||0|0|Carrefour|1k|Institut d'Educació Secundària Jai|z|33|10|b|Alicante / Alacant|,,3d,11,m,3w,1l,b|l|||alicante-alacant|2026-12-24|2vh9,40,0,,179,40,76|f
-a|365aqp|a|Babel|1x6|3o|4|2|87th|3xz|0|1|TP||0|0|Spar|x|CEIP Florida|p|1g|13|b|Alicante / Alacant|,,11,s,l,2u,5j,e|c|||alicante-alacant|2026-12-24|47y4,0,0,,129,10,29|f
-a|365aqi|c|Santa Faz|43s|4r|5|3|88a2|3mh|0|1|TJP||0|0||1g|CEIP El Salvador|6c|42|1|19|Alicante / Alacant|,,7t,10,4,e7,8a,0|k|||alicante-alacant|2026-12-24|23vfg,0,0,,117,70,66|f
-a|365aeu|p|Centro|2gv|47|3|2|888s|3z9|0|1|TJP||0|0|Maxi Dia|k|CEIP José Ramón García Antón|d|m|14|1r|San Vicente del Raspeig / Sant Vicent del Raspeig|,,k,z,v,37,g,a|g|||san-vicente-del-raspeig-sant-vicent-del-raspeig|2026-12-24|3ksd,0,0,,173,40,93|f
-a|3659ur|a|Ensanche - Diputación|4la|34|3|2|87uo|3t8|1|1|T||0|0|Dia|7|CEIP Benalúa|1k|2y|13|h|Alicante / Alacant|,,1t,1o,1p,y,1e,z|f|||alicante-alacant|2026-12-24|3nr7,0,0,21,170,50,100|f
-a|3659ts|p|Playa Muchavista|3a2|2s|3|2|888c|360|0|1|TP||0|0|Dia|19|CEIP El Fabraquer|4q|66|0|a|El Campello|,,6l,2l,a,jz,12,6|r|||el-campello|2026-12-24|2thp,0,0,6,157,40,71|f
-a|3659aj|p|Playa de San Juan|2te|38|3|2|882h|37c|0|1|TJP||0|0||g|CEIP La Condomina|x|36|5|5|Alicante / Alacant|,,49,1e,e,fq,s,4|p|||alicante-alacant|2026-12-24|8frg,0,0,10,178,40,94|f
-a|3658pv|c|Centro  |34s|6o|3|2|88ds|3fu|0|1|TJ||0|0|Hiperber|w|CEIP Manuel Antón|v|3j|7|13|Mutxamel|,,18,1j,e,jn,a9,5|n|||mutxamel|2026-12-24|377yo,0,0,,157,40,23|f
-m|1vhxla|p|Distrito Los Molinos|438|3h|3|2|8n47|skc|0|1|TJP||0|0|Mercadona|1k|Colegio Miguel de Cervantes|1x|1a|2||Getafe|,,3f,a,22,1y,20,2|n|g||https://www.idealista.com/inmueble/113370958/|2026-12-24|1hhgc,0,1,,171,14,30|i
-m|1vhxjr|c|Calle Gabriel García Márquez|3p7|6y|5|3|8mdj|t4o|0|1|TJP||0|0|Ahorramás|18|CEIP Séneca|19|1i|10||Parla|,,3x,10,13,57,2f,6|x|q||https://www.idealista.com/inmueble/113370903/|2026-12-24|25yvw,0,0,,139,50,78|i
-m|1vhssm|p|Calle Cantabria, 10|29y|2s|3|2|8m3w|sfa|0|1|TJ||0|0|Ahorra Más|a|Instituto de Educación Secundaria |d|m|14||Valdemoro|,,s,z,1c,4v,kx,b|w|o||https://www.idealista.com/inmueble/113364742/|2026-12-24|2qccg,0,0,1,186,10,17|i
-m|1vhsft|p|Calle de Ocaña|3ti|3m|4|2|8nn0|sz1|0|1|TJP||0|0|LIDL|16|CEIP Costa Rica|x|s|28||Madrid|,,25,18,20,1r,1j,f|q|f||https://www.idealista.com/inmueble/113364281/|2026-12-24|8fng,0,1,2,133,0,2|i
-m|1vhs2q|p|Avenida de la seda|3p2|4b|3|2|8ojr|q3r|0|1|TP|N|0|0|Carrefour|2y|CEIP Espartales|2m|3t|2||Alcalá de Henares|,,35,1n,1b,6n,165,2|k|t||https://www.idealista.com/inmueble/113363810/|2026-12-24|2v30,0,0,2,150,20,17|i
-m|1vhs0f|p|Rosa Montero|3mj|3m|3|2|8nbs|r6u|0|1|TJP||0|0|Intercor|t|CEIP José Hierro|16|x|10||Rivas-Vaciamadrid|,,2r,c,1f,ng,86,c|m|j||https://www.idealista.com/inmueble/113363727/|2026-12-24|1isgs,0,1,3,223,67,68|i
-m|1vhrml|p|Camino de Magdalena, 15|41a|3l|3|2|8nfe|ry3|0|1|TJP|N|0|0|Dia|3n|CP Agustín Rodríguez Sahagún|28|2b|2||Madrid|,,29,18,25,6k,3k,0|g|a||https://www.idealista.com/inmueble/113363229/|2026-12-24|8hpa,0,0,2,164,30,48|i
-m|1vhrlo|p|Barrio Aluche|3gq|2w|3|2|8noo|t1y|0|1|T||0|0|Alcampo|8|CEIP Cuba|v|k|17||Madrid|,,q,p,1h,2u,p,l|r|h||https://www.idealista.com/inmueble/113363196/|2026-12-24|2kuya,0,0,6,170,0,1|i
-m|1vhrh5|c|Calle severo ochoa|4ec|7n|3|3|8nw1|r6f|0|1|TJ||0|0|La Plaza de DIA|17|CEIP Guernica|j|13|12||San Fernando de Henares|,,1u,p,1x,79,12,3|e|j||https://www.idealista.com/inmueble/113363033/|2026-12-24|23vcw,0,0,,134,20,34|i
-m|1vhr2q|c|Calle de los Almendros, 48|4ec|7i|4|3|8m7r|tvh|0|1|JP||0|0|Ahorramás|1k|CEIP El Poeta|1d|1y|3||Serranillos del Valle|,,62,1a,8,iz,pb,3|12|v||https://www.idealista.com/inmueble/113362514/|2026-12-24|15g3s,0,0,,149,30,38|i
-m|1vhqzo|p|Distrito La Cristina|2q2|44|4|2|8mhy|slz|0|1|TJP||0|0|Mercadona|18|Centro Público de Educación de Per|1f|2z|4||Pinto|,,2i,n,f,18,a0,2|t|m||https://www.idealista.com/inmueble/113362404/|2026-12-24|8fpk,0,0,3,158,10,64|i
-m|1vhqra|p|Distrito Hospital|31q|3e|3|2|8m5p|sih|0|1|TP||0|0|Mercadona|1c|CEIP Dña. Leonor del Álamo|1c|2c|7||Valdemoro|,,2r,1n,g,78,hj,8|w|p||https://www.idealista.com/inmueble/113362102/|2026-12-24|2z18,0,1,,127,40,66|i
-m|1vhp2u|p|Calle santander s/n|3xo|4g|4|2|8ofj|tvh|0|1|T||0|0||9|CEIP Vicente Aleixandre|p|1m|12||Las Rozas de Madrid|,,36,17,u,1b,nq,6|s|p||https://www.idealista.com/inmueble/113359926/|2026-12-24|4bk0,0,0,2,135,20,17|i
-m|1vhqdg|p|Celestino mutis|3uv|3q|4|2|8nd0|r8z|0|1|TJ||0|0|La Dalia|u|CEIP José Saramago|o|31|6||Rivas-Vaciamadrid|,,2g,8,1v,l7,5y,f|m|j||https://www.idealista.com/inmueble/113361604/|2026-12-24|1hdvo,0,1,1,181,20,44|i
-m|1vhpbo|c|Calle Cerezo|2us|bu|8|2|8pfr|pqv|0|1|TJ||0|0|Ahorramás|88|CEIP Ángel Castro|3g|9o|0||Valdeavero|,,6r,c5,0,p3,1v9,0|16|1e||https://www.idealista.com/inmueble/113360244/|2026-12-24|vmdh,0,0,,148,50,72|i
-m|1vhoxx|c|Camino del Prado de Arriba|18g|60|4|2|8mi8|pvt|0|1|TJP|RS|0|0|Carrefour Exprés|85|CEIP Nuestra Señora del Castillo|30|9q|0||Perales de Tajuña|,,34,iq,0,1ti,11p,2|w|t||https://www.idealista.com/inmueble/113359749/|2026-12-24|8s94,0,0,,121,50,41|i
-m|1vhom3|p|Calle de la Muela s/n|3a2|30|3|2|8p0m|r4e|0|1|TJP|N|0|0|BM Supermercados|1w|Colegio de Educación Infantil, Pri|20|3h|1||Cobeña|,,1x,1n,6,pj,ms,0|k|x||https://www.idealista.com/inmueble/113359323/|2026-12-24|8fq6,0,0,2,149,44,61|i
-m|1vhom4|a|Calle de la Muela s/n|4lu|4h|4|2|8p0m|r4e|0|1|TJP|N|0|0|BM Supermercados|1w|Colegio de Educación Infantil, Pri|20|3h|1||Cobeña|,,1x,1n,6,pj,ms,0|k|x||https://www.idealista.com/inmueble/113359324/|2026-12-24|8fq6,0,0,3,163,30,61|i
-m|1vholu|p|Distrito La Cristina|2d0|3h|3|2|8mi0|slf|0|1|JP||0|0|Mercadona|v|Centro Público de Educación de Per|y|2k|6||Pinto|,,21,h,f,u,ah,5|t|m||https://www.idealista.com/inmueble/113359314/|2026-12-24|5mko,0,0,3,182,40,61|i
-v|1vhyf5|c|Urbanización Monte Tesoro 6|2b8|3m|5|2|8fy9|4l9|0|1|TJP||0|0|Consum|b0|CEIP Evaristo Calatayud|9q|a2|0|6b|Turis|,,ax,hx,0,wr,un,0|s|||https://www.idealista.com/inmueble/113372033/|2026-12-24|9ua4,0,0,,155,70,70|i
-v|1vhuwj|p|Emilio Lluch|2gw|34|4|2|8ghs|33d|0|1|T||0|0|Consum|14|CEIP Ciudad de Bolonia|h|1u|19|1w|València|,,n,16,j,4r,21,i|c|||https://www.idealista.com/inmueble/113367475/|2026-12-24|2vb4,0,0,3,134,20,39|i
-v|1vhvp4|c|Barrio Cumbres de Calicanto|3a2|60|3|2|8g95|4nu|0|1|TJ||0|0|Consum|6e|Institut d'Educació Secundària Jos|ht|m2|0|6i|Torrent|,,ji,66,0,ki,vf,5|n|||https://www.idealista.com/inmueble/113368504/|2026-12-24|8hbb,0,1,,146,0,4|i
-v|1vhwz4|p|Calle Bufilla s/n|25j|3e|3|2|8hgb|3hw|0|1|TP|N|0|0|Eroski|11|CEIP Camp de Túria|1t|gn|2|3t|Bétera|,,3f,1o,4,xl,1m,0|j|||https://www.idealista.com/inmueble/113370160/|2026-12-24|2vez,0,0,2,193,67,48|i
-v|1vhwz5|p|Calle Bufilla s/n|2f6|3f|3|2|8hgb|3hw|0|1|TP|N|0|0|Eroski|11|CEIP Camp de Túria|1t|gn|2|3t|Bétera|,,3f,1o,4,xl,1m,0|j|||https://www.idealista.com/inmueble/113370161/|2026-12-24|2vez,0,0,4,193,67,48|i
-v|1vhwxr|a|Calle Bufilla s/n|2xi|4z|3|2|8hgb|3hw|0|1|TP|N|0|0|Eroski|11|CEIP Camp de Túria|1t|gn|2|3t|Bétera|,,3f,1o,4,xl,1m,0|j|||https://www.idealista.com/inmueble/113370111/|2026-12-24|2vez,0,0,5,194,67,48|i
-v|1vhwz2|p|Calle Bufilla s/n|28h|3k|3|2|8hgb|3hw|0|1|TP|N|0|0|Eroski|11|CEIP Camp de Túria|1t|gn|2|3t|Bétera|,,3f,1o,4,xl,1m,0|j|||https://www.idealista.com/inmueble/113370158/|2026-12-24|2vez,0,0,1,192,67,48|i
-v|1vhx0q|c||2ia|9r|6|2|8h20|555|0|1|TJP|S|0|0|Supermercado María|7v|C.P. Vicente Blasco Ibáñez|cd|p6|0|89||,,cd,bc,0,fo,po,0|v|||https://www.idealista.com/inmueble/113370218/|2026-12-24|1hdvs,0,0,,121,50,64|i
-v|1vhwzq|p|Frigola|31q|3i|3|2|8gva|3d1|0|1|TP||0|0|Consum|17|CEIP Jaime I el Conquistador|m|5b|10|2p|Paterna|,,2m,1h,l,gu,1b,4|c|||https://www.idealista.com/inmueble/113370182/|2026-12-24|2kxdp,11,0,4,127,10,15|i
-v|1vhwqd|p|Avenida del Cardenal Benlloch|3js|3j|4|2|8gj7|2qd|0|1|T||0|0|Consum|o|CEIP Angelina Carnicer|s|k|17|s|València|,,z,1l,15,4q,18,e|i|||https://www.idealista.com/inmueble/113369845/|2026-12-24|2uio,0,0,6,160,0,2|i
-v|1vhwkp|p|Calle Brasil|2gw|2w|4|2|8gk0|329|0|1|T||0|0|Consum|f|CEIP Doctor Barcia Goyanes|a|6|21|1s|València|,,2b,16,17,4u,n,g|b|||https://www.idealista.com/inmueble/113369641/|2026-12-24|47wi,0,0,3,131,10,16|i
-v|1vhwgi|c|Avenida San Lorenzo|3pc|87|5|2|8g6d|3s8|0|1|TJP||0|0|Udaco|2e|CEIP Les Terretes|3a|5n|5|3r|Torrent|,,5l,1b,8,dt,5b,2|h|||https://www.idealista.com/inmueble/113369490/|2026-12-24|jo94,0,0,,134,40,44|i
-v|1vhvre|c|Distrito Poble Nou|2xk|5k|4|2|8g9q|3lq|0|1|TJ||0|0|Open Mar Supermercado|m|CEIP Lope de Vega|14|21|13|38|Torrent|,,19,w,l,8k,1g,f|g|||https://www.idealista.com/inmueble/113368586/|2026-12-24|9u9s,0,0,,157,10,25|i
+m|365enr|p|Parque Empresarial|4qu|32|3|2|8on0|u32|0|1|TP||3w|0|Mercadona|2d|CEIP La Encina|15|p|7||Las Rozas de Madrid|,,51,i,b,ad,xz,6|x|u||las-rozas-de-madrid|2026-12-25|33do,0,0,6,172,10,62|f
+m|365e6g|c|Perales del Río|2bc|32|3|2|8n4x|s86|0|0|||0|0|BM|k|CEIP Julián Besteiro|c|g|4||Getafe|,,8,i,19,8d,a1,e|k|d||getafe|2026-12-25|0,0,0,,102,90,48|f
+v|365fla|p||1xg|3b|3|2|8fpb|35r|0|1|JP||0|0|Masymas|h|Col·legi d'Eduació Infantil i Prim|i|2p|9|26|Silla|,,r,18,j,1f,d8,8|o|||silla|2026-12-25|74p8,0,0,7,172,30,27|f
+v|365f0w|p|Valterna|31q|3p|3|2|8gvx|3by|0|1|TJP||0|0|Consum|t|CEIP Jaime I el Conquistador|1n|4c|11|2m|Paterna|,,3s,1v,2r,hv,13,a|g|||paterna|2026-12-25|2th8,0,0,9,130,30,16|f
+v|365eio|c||4h4|7v|4|4|8h8j|3vb|0|1|TP||0|0|Lidl|q|CEIP 8 de Abril|10|bj|4|4l|San Antonio de Benagéber|,,i,1k,3,vi,5m,5|f|||san-antonio-de-benageber|2026-12-25|3p24,0,0,,192,50,84|f
+v|365eh2|c|Mas Camarena  |3ny|4q|3|2|8h7c|3jm|0|0|TP||0|0|Carrefour Express|1i|CEIP la Font|97|ah|0|3k|Bétera|,,a6,i,12,sw,9e,5|e|||betera|2026-12-25|8fig,0,0,,155,33,46|f
+v|365eeg|c||3h0|33|3|3|8i26|2ml|0|1|TJP||0|0|Consum|5u|CEIP Serra Calderona|5i|g2|0|2i|Gilet|,,fa,v,6,6f,o1,0|y|||gilet|2026-12-25|juh4,271,0,,189,60,75|f
+v|365e33|c|Cumbres de Calicanto|3a2|63|3|2|8g9q|4nx|0|1|TJ||0|0|Consum|5q|Institut d'Educació Secundària Jos|h7|mq|0|6i|Torrent|,,nn,5l,0,ju,vi,5|p|||torrent|2026-12-25|8hbb,0,0,,153,0,1|f
+M|365gg8|p|Lo Cea|438|3f|3|2|7vas|wv5|0|1|TJP||0|0|Mercadona|p|CEIP Josefina Aldecoa|36|4g|0|5|Rincón de la Victoria|,,6n,u,4,15g,14p,1|z|||rincon-de-la-victoria|2026-12-25|2uzj,0,0,6,148,70,75|f
+M|365fi7|a|Torreblanca del Sol|2je|3j|3|2|7u83|zkv|0|1|TJP||0|0|El Jamón|40|CEIP Valdelecrín|3z|8r|0|i|Fuengirola|,,8a,40,0,3p,1ek,2|o|||fuengirola|2026-12-25|1brpa,0,0,32,142,20,84|f
+M|365fi5|a|Torreblanca del Sol|2i0|3i|3|2|7u83|zl0|0|1|TJP||0|0|El Jamón|3x|CEIP Valdelecrín|3x|8n|0|i|Fuengirola|,,88,3y,0,3q,1eo,1|p|||fuengirola|2026-12-25|1brpa,0,0,32,156,30,84|f
+M|365f5z|p|El Pinillo |3sy|35|3|2|7uiv|yux|1|1|TJP||0|0|Mandarin Food Products|z|CEIP Ciudad Palma de Mallorca|1x|63|6|f|Torremolinos|,,3p,d,b,1q,q1,0|h|||torremolinos|2026-12-25|2v30,18,0,6,165,50,99|f
+M|365f0s|p|El Pinillo |4mo|2z|3|2|7ujh|yud|0|1|TP|N|0|0|Mandarin Food Products|1p|CEIP Ciudad Palma de Mallorca|19|65|4|f|Torremolinos|,,3f,14,a,1x,p6,0|g|||torremolinos|2026-12-25|34kc,0,0,8,128,90,70|f
+M|365ews|a|Añoreta Golf - Paraíso del Sol|48s|6r|3|2|7vdo|wrg|0|1|TJP||0|0|Supermercado Leo|3r|CEIP Josefina Aldecoa|2z|7q|1|h|Rincón de la Victoria|,,ag,2k,3,18v,183,5|w|||rincon-de-la-victoria|2026-12-25|3kpp,85,0,9,155,60,98|f

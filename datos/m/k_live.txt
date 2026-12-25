@@ -4373,3 +4373,17 @@ v|1vhwgi|c|Avenida San Lorenzo|3pc|87|5|2|8g6d|3s8|0|1|TJP||0|0|Udaco|2e|CEIP Le
 v|1vhvre|c|Distrito Poble Nou|2xk|5k|4|2|8g9q|3lq|0|1|TJ||0|0|Open Mar Supermercado|m|CEIP Lope de Vega|14|21|13|38|Torrent|,,19,w,l,8k,1g,f|g|||https://www.idealista.com/inmueble/113368586/|2026-12-24|9u9s,0,0,,157,10,25|i
 m|1v6ibb|c|Calle Olmo, 38|40g|7n|5|3|8mjp|tjq|0|1|TJP||0|0|Alcampo|1a|CP Hermanos Tora|l|f|8||Humanes de Madrid|,,2d,9,8,2p,cg,6|12|v||https://www.idealista.com/inmueble/112837943/|2026-12-24|8fpk,0,0,,106,20,25|i
 m|60bor|p||30c|4g|3|2|8nk9|rbw|0|1|TJP||0|0|Ahorramás|1d|Ciudad Educativa Municipal Hipatia|1d|w|4||Rivas-Vaciamadrid|,,60,d,p,ej,3r,2|m|k||https://www.todopisos.es/inmueble/10092843|2026-12-24|1heal,0,0,,,,|t
+m|365enr|p|Parque Empresarial|4qu|32|3|2|8on0|u32|0|1|TP||3w|0|Mercadona|2d|CEIP La Encina|15|p|7||Las Rozas de Madrid|,,51,i,b,ad,xz,6|x|u||las-rozas-de-madrid|2026-12-25|33do,0,0,6,172,10,62|f
+m|365e6g|c|Perales del Río|2bc|32|3|2|8n4x|s86|0|0|||0|0|BM|k|CEIP Julián Besteiro|c|g|4||Getafe|,,8,i,19,8d,a1,e|k|d||getafe|2026-12-25|0,0,0,,102,90,48|f
+v|365fla|p||1xg|3b|3|2|8fpb|35r|0|1|JP||0|0|Masymas|h|Col·legi d'Eduació Infantil i Prim|i|2p|9|26|Silla|,,r,18,j,1f,d8,8|o|||silla|2026-12-25|74p8,0,0,7,172,30,27|f
+v|365f0w|p|Valterna|31q|3p|3|2|8gvx|3by|0|1|TJP||0|0|Consum|t|CEIP Jaime I el Conquistador|1n|4c|11|2m|Paterna|,,3s,1v,2r,hv,13,a|g|||paterna|2026-12-25|2th8,0,0,9,130,30,16|f
+v|365eio|c||4h4|7v|4|4|8h8j|3vb|0|1|TP||0|0|Lidl|q|CEIP 8 de Abril|10|bj|4|4l|San Antonio de Benagéber|,,i,1k,3,vi,5m,5|f|||san-antonio-de-benageber|2026-12-25|3p24,0,0,,192,50,84|f
+v|365eh2|c|Mas Camarena  |3ny|4q|3|2|8h7c|3jm|0|0|TP||0|0|Carrefour Express|1i|CEIP la Font|97|ah|0|3k|Bétera|,,a6,i,12,sw,9e,5|e|||betera|2026-12-25|8fig,0,0,,155,33,46|f
+v|365eeg|c||3h0|33|3|3|8i26|2ml|0|1|TJP||0|0|Consum|5u|CEIP Serra Calderona|5i|g2|0|2i|Gilet|,,fa,v,6,6f,o1,0|y|||gilet|2026-12-25|juh4,271,0,,189,60,75|f
+v|365e33|c|Cumbres de Calicanto|3a2|63|3|2|8g9q|4nx|0|1|TJ||0|0|Consum|5q|Institut d'Educació Secundària Jos|h7|mq|0|6i|Torrent|,,nn,5l,0,ju,vi,5|p|||torrent|2026-12-25|8hbb,0,0,,153,0,1|f
+M|365gg8|p|Lo Cea|438|3f|3|2|7vas|wv5|0|1|TJP||0|0|Mercadona|p|CEIP Josefina Aldecoa|36|4g|0|5|Rincón de la Victoria|,,6n,u,4,15g,14p,1|z|||rincon-de-la-victoria|2026-12-25|2uzj,0,0,6,148,70,75|f
+M|365fi7|a|Torreblanca del Sol|2je|3j|3|2|7u83|zkv|0|1|TJP||0|0|El Jamón|40|CEIP Valdelecrín|3z|8r|0|i|Fuengirola|,,8a,40,0,3p,1ek,2|o|||fuengirola|2026-12-25|1brpa,0,0,32,142,20,84|f
+M|365fi5|a|Torreblanca del Sol|2i0|3i|3|2|7u83|zl0|0|1|TJP||0|0|El Jamón|3x|CEIP Valdelecrín|3x|8n|0|i|Fuengirola|,,88,3y,0,3q,1eo,1|p|||fuengirola|2026-12-25|1brpa,0,0,32,156,30,84|f
+M|365f5z|p|El Pinillo |3sy|35|3|2|7uiv|yux|1|1|TJP||0|0|Mandarin Food Products|z|CEIP Ciudad Palma de Mallorca|1x|63|6|f|Torremolinos|,,3p,d,b,1q,q1,0|h|||torremolinos|2026-12-25|2v30,18,0,6,165,50,99|f
+M|365f0s|p|El Pinillo |4mo|2z|3|2|7ujh|yud|0|1|TP|N|0|0|Mandarin Food Products|1p|CEIP Ciudad Palma de Mallorca|19|65|4|f|Torremolinos|,,3f,14,a,1x,p6,0|g|||torremolinos|2026-12-25|34kc,0,0,8,128,90,70|f
+M|365ews|a|Añoreta Golf - Paraíso del Sol|48s|6r|3|2|7vdo|wrg|0|1|TJP||0|0|Supermercado Leo|3r|CEIP Josefina Aldecoa|2z|7q|1|h|Rincón de la Victoria|,,ag,2k,3,18v,183,5|w|||rincon-de-la-victoria|2026-12-25|3kpp,85,0,9,155,60,98|f
