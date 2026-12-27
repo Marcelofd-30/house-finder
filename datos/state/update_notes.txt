@@ -88,3 +88,5 @@
 2026-12-27 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (300/526); se sigue durante el día.
 2026-12-27 | yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/361); se sigue durante el día.
 2026-12-27 | Pi: la comprobación lenta del día terminó con error (137).
+2026-12-27 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (0/529 anuncios que no salían en los resultados; 0 sí salían y quedan comprobados); se sigue durante el día.
+2026-12-27 | idealista: quedaron 942 de 942 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas).

@@ -1,32 +1,20 @@
 {
- "today": "2026-12-26",
+ "today": "2026-12-27",
  "steps": {
   "id_rest": {
    "ok": true,
-   "dead": 6,
-   "changed": 15,
-   "checked": 557,
-   "of": 557,
-   "failed": 8,
-   "left": 0,
-   "min": 249.5
-  },
-  "ye_rest": {
-   "ok": true,
    "dead": 0,
-   "changed": 27,
-   "checked": 604,
-   "of": 604,
+   "changed": 0,
+   "checked": 0,
+   "of": 942,
    "failed": 0,
-   "left": 0,
-   "min": 147.9
-  },
-  "tp_rest": {
-   "ok": true,
-   "skipped": "nothing left",
-   "min": 0
+   "left": 942,
+   "stop": "el portal siguió frenando tras 10 esperas",
+   "min": 262.5
   }
  },
- "problems": [],
- "minutes": 397.4
+ "problems": [
+  "idealista: quedaron 942 de 942 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas)."
+ ],
+ "minutes": 262.5
 }
