@@ -1,31 +1,38 @@
 {
- "today": "2026-12-26",
+ "today": "2026-12-27",
  "steps": {
   "fc_check": {
    "ok": true,
-   "dead": 3,
-   "changed": 3,
-   "min": 1.1
+   "dead": 9,
+   "changed": 6,
+   "min": 1.4
   },
   "idealista": {
    "ok": true,
    "seed": "kept",
-   "listed": 210,
-   "new": 25,
+   "listed": 120,
+   "new": 12,
    "why": {
-    "ocupada, subasta o alquilada": 4,
-    "fuera de las zonas": 23,
-    "piso sin garaje o sin exterior": 1
+    "fuera de las zonas": 2
    },
-   "min": 2.8
+   "min": 2
   },
   "yaencontre": {
    "ok": true,
    "seed": "kept",
-   "listed": 0,
-   "new": 0,
-   "why": {},
-   "min": 4.7
+   "listed": 1932,
+   "new": 180,
+   "why": {
+    "precio": 235,
+    "fuera de las zonas": 872,
+    "dormitorios o baños": 60,
+    "menos de 100 m²": 188,
+    "planta baja": 10,
+    "piso sin garaje o sin exterior": 33,
+    "ocupada, subasta o alquilada": 4,
+    "precio anómalo": 1
+   },
+   "min": 8.6
   },
   "todopisos": {
    "ok": false,
@@ -34,38 +41,39 @@
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 6,
-   "checked": 24,
+   "fotocasa": 4,
+   "checked": 34,
    "imported": {
-    "imported": 22,
-    "dup": 3,
-    "total": 28,
+    "imported": 179,
+    "dup": 13,
+    "total": 183,
     "by": {
-     "f": 6,
-     "i": 22
+     "f": 4,
+     "i": 11,
+     "y": 168
     }
    },
    "metrics": {
-    "madrid": "true/286/3173/1632/2492",
-    "valencia": "true/82/619/525/560",
-    "malaga": "true/45/372/326/372",
-    "alicante": "true/16/204/151/182"
+    "madrid": "true/324/3582/1779/2727",
+    "valencia": "true/93/716/571/626",
+    "malaga": "true/55/461/415/432",
+    "alicante": "true/36/409/341/376"
    },
-   "rows": 28,
-   "saved": "new rows 28 (skipped 0 already saved)",
-   "min": 0.8
+   "rows": 183,
+   "saved": "new rows 183 (skipped 0 already saved)",
+   "min": 0.5
   },
   "id_check": {
    "ok": true,
    "dead": 10,
    "changed": 8,
-   "checked": 360,
-   "of": 915,
-   "failed": 2,
-   "rest": 557,
+   "checked": 300,
+   "of": 931,
+   "failed": 3,
+   "rest": 634,
    "madridDone": false,
    "stop": "un lote tardó más de 4 min",
-   "min": 32.7
+   "min": 30.2
   },
   "ye_check": {
    "ok": true,
@@ -81,20 +89,20 @@
   },
   "tp_check": {
    "ok": true,
-   "dead": 1,
+   "dead": 0,
    "changed": 2,
-   "checked": 500,
-   "of": 500,
+   "checked": 499,
+   "of": 499,
    "failed": 0,
    "rest": 0,
    "madridDone": true,
-   "min": 21.9
+   "min": 22.4
   }
  },
  "problems": [
   "Pi: el paso todopisos falló (could not open https://www.todopisos.es/); se sigue con el resto.",
-  "idealista: esta mañana no dio tiempo a comprobar todo Madrid (360/524); se sigue durante el día.",
+  "idealista: esta mañana no dio tiempo a comprobar todo Madrid (300/526); se sigue durante el día.",
   "yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/361); se sigue durante el día."
  ],
- "minutes": 74.2
+ "minutes": 75.1
 }
