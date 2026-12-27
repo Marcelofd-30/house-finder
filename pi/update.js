@@ -53,6 +53,11 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     }
     throw new Error('could not open ' + url);
   };
+  // curl from node, for pages the browser cannot open (Todopisos): {status, url, t}
+  await page.exposeFunction('__curl', url => new Promise(ok => require('child_process').execFile('curl', ['-s', '-L', '--compressed', '--max-time', '30',
+    '-A', 'Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', '-H', 'Accept-Language: es-ES,es;q=0.9',
+    '-w', '\n@@%{http_code} %{url_effective}', url], { maxBuffer: 16 << 20 }, (e, so) => { if (e && !so) return ok(null);
+    const k = so.lastIndexOf('\n@@'), [st, u] = so.slice(k + 3).split(' '); ok({ status: +st, url: u, t: so.slice(0, k) }); })));
   const NEWP = []; // listings collected on Idealista / yaencontre / Todopisos (instead of window.name, which Chrome clears between sites)
 
   // seed the portal state the first time this browser profile sees a portal, from what the dashboard already has
@@ -93,8 +98,18 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   // 2. New listings on Idealista, yaencontre, Todopisos
   for (const [portal, url, min, wait] of [['idealista', 'https://www.idealista.com/', 40, 8000], ['yaencontre', 'https://www.yaencontre.com/', 25, 4000], ['todopisos', 'https://www.todopisos.es/', 40, 4000]]) {
     await step(portal, min, async () => {
-      await open(url, wait);
-      log(await page.evaluate(LIB('portals_lib.js')));
+      if (portal === 'todopisos') {   // 27 Dec: Cloudflare stops the browser on todopisos.es («Un momento…») but lets curl through:
+        // run the same reader on the Pi's own page and fetch every Todopisos page with curl from node
+        await page.goto('http://127.0.0.1:8090/health', { timeout: 30000 });
+        log(await page.evaluate(LIB('portals_lib.js')));
+        await page.evaluate(() => { window.__GET = async (u, tries = 4) => { for (let t = 0; t < tries; t++) {
+          const r = await window.__curl(new URL(u, 'https://www.todopisos.es').href).catch(() => null);
+          if (r && (r.status === 404 || r.status === 410)) return { gone: 1, status: r.status }; if (r && r.status === 200) return { t: r.t, url: r.url };
+          await new Promise(z => setTimeout(z, 3000 + t * 3000)); } return null; }; });
+      } else {
+        await open(url, wait);
+        log(await page.evaluate(LIB('portals_lib.js')));
+      }
       const seed = await seedState(portal); log(portal, 'state', seed);
       const out = await page.evaluate(p => __PT.run(p), portal);
       const nw = await page.evaluate(() => __PT.NEW || []);

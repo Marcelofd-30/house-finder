@@ -25,7 +25,7 @@ PT.imf=async urls=>{const R=[];for(const u of urls){try{const r=await fetch(u);i
  for(let y=0;y<Hh;y++)for(let k=0;k<W;k++){const i=(y*W+k)*4,rr=d[i],g=d[i+1],b=d[i+2];const l=0.299*rr+0.587*g+0.114*b;L+=l;if(y<Hh*0.4){top++;if(b>rr+20&&b>=g&&l>110)sky++}if(g>rr+8&&g>b+8)gr++}R.push([L/(W*Hh),sky/top,gr/(W*Hh)])}catch(e){}}
  if(!R.length)return null;const out=R.filter(f=>f[1]>0.08||f[2]>0.25),ins=R.filter(f=>!(f[1]>0.08||f[2]>0.25));const avg=(a,i)=>a.length?a.reduce((s,f)=>s+f[i],0)/a.length:0;
  return {Lin:Math.round(avg(ins.length?ins:R,0)),out:+(out.length/R.length).toFixed(2),sky:+Math.max(...R.map(f=>f[1])).toFixed(2),gr:+Math.max(...R.map(f=>f[2])).toFixed(2)}};
-const get=async(u,tries=4)=>{for(let t=0;t<tries;t++){try{const r=await fetch(u);if(r.status===404||r.status===410)return {gone:1,status:r.status};if(r.ok)return {t:await r.text(),url:r.url};}catch(e){}await sleep(2500+t*2500)}return null};
+const get=async(u,tries=4)=>{if(window.__GET)return window.__GET(u,tries);for(let t=0;t<tries;t++){try{const r=await fetch(u);if(r.status===404||r.status===410)return {gone:1,status:r.status};if(r.ok)return {t:await r.text(),url:r.url};}catch(e){}await sleep(2500+t*2500)}return null};
 // ---------------- full sweep (pi/sweep.js): every results page, every ad not in the dashboard, slowly ----------------
 // o={full:true, until:<ms>, known:[ids already in the dashboard], batch:20, pause:60} · slowGet counts requests, pauses every `batch`
 // requests, and when the site stops answering waits 5–8 min (up to 12 times) instead of giving up.
