@@ -181,17 +181,34 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     }
     return { dead: dead.length, changed: ch.length, failed, rest: items.slice(i), checked: i, of: items.length, stop };
   };
-  // Idealista results-page pass (27 Dec): ~30 ads per request instead of 1. Returns the ads NOT seen in the results (to open one by one).
-  const idListPass = async items => {
+  // Idealista results-page pass (27 Dec): 30 ads per request instead of 1, Madrid first, within a time budget. Every ad seen in the
+  // results is alive and gets its price; the ads NOT seen are returned to be opened one by one (withdrawn, or outside the search).
+  const idListPass = async (items, budgetMin) => {
     await open('https://www.idealista.com/', 8000); await page.evaluate(LIB('portals_lib.js'));
-    const r = await withTimeout(page.evaluate(() => __PT.idList({ cities: ['madrid', 'valencia', 'malaga', 'alicante'], maxPages: 80, pause: [3, 6] })), 30, 'id_list');
+    const end = Date.now() + budgetMin * 6e4, P = {}, cities = {}; let req = 0, waits = 0, stop = '';
+    for (const c of ['madrid', 'valencia', 'malaga', 'alicante']) {
+      const C = cities[c] = { pages: 0, ads: 0, done: false }; let prev = null;
+      for (let pg = 1; pg <= 120; pg++) {
+        if (Date.now() > end) { stop = 'tiempo agotado'; break; }
+        const r = await page.evaluate(([c, pg]) => __PT.idPage(c, pg), [c, pg]).catch(() => null); req++;
+        if (!r || r.blocked) { if (++waits > 6) { stop = 'el portal siguió frenando'; break; }
+          const w = jitter(5, 8); log('id_list', c, 'página', pg, `bloqueada: espero ${w.toFixed(0)} min (${waits}/6)`); await sleep(w * 6e4);
+          await open('https://www.idealista.com/', 8000).catch(() => {}); await page.evaluate(LIB('portals_lib.js')).catch(() => {}); pg--; continue; }
+        if (!r.items.length || r.items[0][0] === prev) { C.done = true; break; }
+        prev = r.items[0][0]; r.items.forEach(([id, p]) => { P[id] = p; }); C.pages = pg; C.ads += r.items.length; if (r.total) C.total = r.total;
+        if (r.items.length < 30) { C.done = true; break; }
+        if (pg % 10 === 0) log('id_list', c, 'página', pg, '·', C.ads, 'anuncios', C.total ? 'de ' + C.total : '');
+        await sleep((req % 20 === 0 ? jitter(60, 90) : jitter(3, 6)) * 1000);
+      }
+      if (stop) break;
+    }
     const ch = [], rest = []; let inList = 0;
-    for (const it of items) { const k = it.slice(0, -2), cc = it.slice(-2), p = r.P[String(parseInt(k, 36))];
+    for (const it of items) { const k = it.slice(0, -2), cc = it.slice(-2), p = P[String(parseInt(k, 36))];
       if (p == null) { rest.push(it); continue; } inList++;
       if ((p % 1296).toString(36).padStart(2, '0') !== cc) ch.push(k + ':' + p.toString(36)); }
     applyPart('id_check', [], ch);
-    log('id_list', JSON.stringify(r.cities), '· in the results', inList, 'of', items.length, '· price changes', ch.length, '· to open one by one', rest.length);
-    return { listed: Object.keys(r.P).length, inList, changed: ch.length, rest, cities: r.cities };
+    log('id_list', JSON.stringify(cities), stop ? '· ' + stop : '', '· in the results', inList, 'of', items.length, '· price changes', ch.length, '· to open one by one', rest.length);
+    return { listed: Object.keys(P).length, inList, changed: ch.length, rest, cities, stop: stop || undefined };
   };
   // Todopisos: checked straight from node, one ad at a time (the browser asked 4 at a time and was slowed down; withdrawn ads answer 410)
   const UA = 'Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -232,14 +249,14 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   const NM = JSON.parse(read('state/check_madrid.json') || '{}');
   const restFile = p => `state/${CK[p].kind.slice(0, 2)}_rest.txt`;
   // phase 1: fast, Madrid first; whatever is left goes to the rest file for phase 2
-  for (const [portal, min, o] of [['idealista', 75, { size: 20, pause: 60, conc: 1, batchMin: 4 }], ['yaencontre', 25, { size: 10, pause: 60, conc: 1, batchMin: 4 }], ['todopisos', 60, { until: Date.now() + 50 * 6e4 }]]) {
+  for (const [portal, min, o] of [['idealista', 90, { size: 20, pause: 60, conc: 1, batchMin: 4 }], ['yaencontre', 25, { size: 10, pause: 60, conc: 1, batchMin: 4 }], ['todopisos', 60, { until: Date.now() + 50 * 6e4 }]]) {
     const name = CK[portal].kind;
     await step(name, min, async () => {
       let items = read(`state/${name}.txt`).split(',').filter(Boolean); if (!items.length) { fs.writeFileSync(restFile(portal), ''); return { skipped: 'empty list' }; }
       if (portal === 'todopisos') o.until = Date.now() + 50 * 6e4;
       let L = null, m0 = name === 'id_check' ? NM.i : name === 'ye_check' ? NM.y : null;
       if (portal === 'idealista') {   // results pages first: every ad seen there is alive, with its price; only the others are opened
-        L = await idListPass(items).catch(e => { log('id_list failed', e.message.slice(0, 120)); return null; });
+        L = await idListPass(items, 40).catch(e => { log('id_list failed', e.message.slice(0, 120)); return null; });
         if (L) { const head = new Set(items.slice(0, m0 || 0)); items = L.rest; m0 = items.filter(x => head.has(x)).length; }
       }
       const r = portal === 'todopisos' ? await tpCheck(items, { ...o, name }) : await checkList(portal, items, { ...o, name });
