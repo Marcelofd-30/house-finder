@@ -53,6 +53,24 @@ PT.idealista=async(S,o)=>{const full=o&&o.full,maxPages=full?500:(+o||25),G=full
     await sleep(900);const n=full?await PT.idealistaOneG(id,c,G):await PT.idealistaOne(id,c);if(!n){W('no se pudo leer');continue}seen.add(String(id));if(PT.keep(n)){n.im=await PT.imf(n.media.slice(0,10));NEW.push(n)}}
    if(!full&&old>=ids.length*0.7)break;await sleep(700)}}
  S.idealista={max:Math.max(max,curMax),seen:[...seen].slice(full?-30000:-6000)};return {NEW,listed}};
+// Idealista availability from the RESULTS pages (27 Dec 2026): one page = ~30 ads with their price, so the daily check needs
+// ~30–60 requests instead of ~900 ad pages (Idealista slows us down after ~60). Ads not in the results are checked one by one.
+// o={maxPages:80, pause:[3,6] s, cities:['madrid',…]} → {P:{id:price}, cities:{c:{pages,ads,ok,why}}}
+PT.idList=async o=>{o=o||{};const P={},C={},mp=o.maxPages||80,[pa,pb]=o.pause||[3,6];
+ const blocked=t=>/captcha|geo\.captcha-delivery|Un momento|Just a moment|attention required/i.test(t);
+ for(const c of (o.cities||Object.keys(PT.ID))){const slug=PT.ID[c];if(!slug)continue;const base=`/venta-viviendas/${slug}/con-precio-hasta_600000,metros-cuadrados-mas-de_100,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas,dos-banos,tres-banos-o-mas,garaje/`;
+  const R=C[c]={pages:0,ads:0,ok:false};let prevFirst=null;const n0=Object.keys(P).length;
+  for(let pg=1;pg<=mp;pg++){let g=null,d=null,arts=[];
+   for(let t=0;t<3;t++){g=await get(base+(pg>1?`pagina-${pg}.htm`:''),2);if(g&&!g.gone){d=new DOMParser().parseFromString(g.t,'text/html');arts=[...d.querySelectorAll('article.item[data-element-id]')];if(arts.length||!blocked(g.t))break}
+    PT.status=`id_list ${c} p${pg}: bloqueado, espero`;await sleep(60000*(t+1))}
+   if(!g||g.gone){R.why='no se pudo leer la página '+pg;break}
+   if(!arts.length){if(blocked(g.t)){R.why='bloqueado en la página '+pg;break}R.ok=true;break}      // past the last page
+   const first=arts[0].dataset.elementId;if(first===prevFirst){R.ok=true;break}prevFirst=first;   // Idealista repeats the last page
+   for(const a of arts){const id=a.dataset.elementId;const pr=a.querySelector('.item-price');const p=pr?num(pr.firstChild?pr.firstChild.textContent:pr.textContent):null;if(id&&p)P[id]=p}
+   R.pages=pg;R.ads=Object.keys(P).length-n0;PT.status=`id_list ${c} p${pg} (${R.ads})`;
+   if(arts.length<20){R.ok=true;break}
+   await sleep((pa+Math.random()*(pb-pa))*1000)}}
+ return {P,cities:C}};
 // ---------------- yaencontre ----------------
 PT.YE={madrid:'madrid-provincia',valencia:'valencia-valencia-provincia',malaga:'malaga-provincia',alicante:'alicante-alacant-provincia'};
 const yState=t=>{const m=t.match(/__INITIAL_STATE__ = JSON\.parse\(atob\("([^"]+)"/);return m?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))):null};
