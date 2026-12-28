@@ -92,3 +92,4 @@
 2026-12-27 | idealista: quedaron 942 de 942 anuncios sin comprobar hoy (el portal siguió frenando tras 10 esperas).
 2026-12-28 | idealista: esta mañana no dio tiempo a comprobar todo Madrid (0/529 anuncios que no salían en los resultados; 0 sí salían y quedan comprobados); se sigue durante el día.
 2026-12-28 | Pi: el paso ye_check falló (could not open https://www.yaencontre.com/); se sigue con el resto.
+2026-12-28 | Pi: la comprobación lenta del día terminó con error (137).
