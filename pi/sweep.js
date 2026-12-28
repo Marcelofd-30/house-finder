@@ -51,7 +51,9 @@ const kf = n => path.join(KEEP, n + '.json');
 const kread = n => { try { return JSON.parse(fs.readFileSync(kf(n), 'utf8')); } catch (e) { return null; } };
 const kwrite = (n, v) => { fs.writeFileSync(kf(n) + '.tmp', JSON.stringify(v)); fs.renameSync(kf(n) + '.tmp', kf(n)); };
 const yid = x => String(x.ref || x.reference || x.id).split('-').pop();
-const OTHERS = ['todopisos', 'yaencontre', 'idealista'];
+// 28 Dec: Idealista blocks the home connection after too many visits; the full sweep (thousands of pages) is the heaviest load,
+// so it leaves Idealista out unless HF_SWEEP_IDEALISTA=1 (the daily update finds Idealista's new ads).
+const OTHERS = ['todopisos', 'yaencontre', ...(process.env.HF_SWEEP_IDEALISTA === '1' ? ['idealista'] : [])];
 const siteDone = p => { const k = kread(p); if (!k) return false; if (p === 'fotocasa') return CITIES.every(c => (k.fullCities || []).includes(c)); const dc = k.doneCities || (k.done === true ? ALLC : []); return CITIES.every(c => dc.includes(c)); };
 log('dashboard has', L.length, 'homes · links fotocasa', K.f.size, 'idealista', K.i.size, 'yaencontre', K.y.size, 'todopisos', K.t.size,
   '· cities', CITIES.join(','), '· work until', new Date(END).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }), '· memory available', memMB(), 'MB (pause below', LOW + ')');

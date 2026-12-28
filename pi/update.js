@@ -49,7 +49,15 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
         const title = await page.title();
         if (/attention required|blocked|un momento|just a moment/i.test(title)) throw new Error('blocked: ' + title);
         return title;
-      } catch (e) { log('open', url, 'try', t + 1, e.message.slice(0, 120)); await sleep(15000 * (t + 1)); }
+      } catch (e) { log('open', url, 'try', t + 1, e.message.slice(0, 120));
+        // 28 Dec: yaencontre's Cloudflare kept blocking our profile (403) while a fresh profile got in. Clearing that site's cookies,
+        // cache and storage, but NOT its localStorage (it holds hf_state, the ads already seen), lets it in again.
+        if (t === 0 && /blocked/.test(e.message)) { const h = new URL(url).hostname, d = h.replace(/^www\./, '');
+          try { const cdp = await ctx.newCDPSession(page);
+            for (const o of ['https://' + h, 'https://' + d]) await cdp.send('Storage.clearDataForOrigin', { origin: o, storageTypes: 'cookies,indexeddb,service_workers,cache_storage,file_systems,websql,shader_cache' });
+            await cdp.send('Network.clearBrowserCache'); await cdp.detach();
+            await ctx.clearCookies({ domain: new RegExp('(^|\\.)' + d.replace(/\./g, '\\.') + '$') }); log('open', 'datos de', d, 'borrados (menos localStorage)'); } catch (x) { log('open', 'no se pudieron borrar los datos', x.message.slice(0, 80)); } }
+        await sleep(15000 * (t + 1)); }
     }
     throw new Error('could not open ' + url);
   };
@@ -78,6 +86,19 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     return `seeded ${S[portal].seen.length} ids, max ${S[portal].max}`;
   };
 
+  // 28 Dec: Idealista blocks the home connection itself (a fresh browser profile is blocked too) after too many visits.
+  // So: (1) when it blocks, no visit at all for a full day or more (state ~/hf-runner/idealista_state.json, outside the repo);
+  // (2) every day at most ~35 results pages of Madrid (30 ads each), rotating, so every Madrid ad is seen in the results every
+  // ~3 days; (3) only ads not seen in the results for 7 days are opened one by one, at most 15 a day.
+  const IDS_F = path.join(path.dirname(PROFILE), 'idealista_state.json');
+  const IDS = (() => { try { return JSON.parse(fs.readFileSync(IDS_F, 'utf8')); } catch (e) { return {}; } })();
+  IDS.seen = IDS.seen || {}; IDS.cursor = IDS.cursor || 1;
+  const saveIDS = () => fs.writeFileSync(IDS_F, JSON.stringify(IDS));
+  const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const idPaused = () => IDS.pauseUntil && TODAY < IDS.pauseUntil;
+  const idPause = why => { IDS.blocks = [...(IDS.blocks || []).filter(d => d >= addDays(TODAY, -14)), TODAY];
+    IDS.pauseUntil = addDays(TODAY, IDS.blocks.length >= 3 ? 3 : 2); IDS.why = why; saveIDS();
+    problem(`idealista: bloqueó al Pi (${why}). Se deja descansar sin ninguna visita hasta el ${IDS.pauseUntil}, porque insistir alarga el bloqueo; sus anuncios siguen en el dashboard.`); };
   const step = async (name, min, fn) => {
     if (!ONLY.includes(name)) return;
     const s = Date.now(); log('==', name);
@@ -98,6 +119,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   // 2. New listings on Idealista, yaencontre, Todopisos
   for (const [portal, url, min, wait] of [['idealista', 'https://www.idealista.com/', 40, 8000], ['yaencontre', 'https://www.yaencontre.com/', 25, 4000], ['todopisos', 'https://www.todopisos.es/', 40, 4000]]) {
     await step(portal, min, async () => {
+      if (portal === 'idealista' && idPaused()) return { paused: IDS.pauseUntil, skipped: 'en pausa hasta ' + IDS.pauseUntil };
       if (portal === 'todopisos') {   // 27 Dec: Cloudflare stops the browser on todopisos.es («Un momento…») but lets curl through:
         // run the same reader on the Pi's own page and fetch every Todopisos page with curl from node
         await page.goto('http://127.0.0.1:8090/health', { timeout: 30000 });
@@ -107,7 +129,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
           if (r && (r.status === 404 || r.status === 410)) return { gone: 1, status: r.status }; if (r && r.status === 200) return { t: r.t, url: r.url };
           await new Promise(z => setTimeout(z, 3000 + t * 3000)); } return null; }; });
       } else {
-        await open(url, wait);
+        try { await open(url, wait); } catch (e) { if (portal !== 'idealista') throw e; idPause('no se pudo abrir la web'); return { paused: IDS.pauseUntil, listed: 0 }; }
         log(await page.evaluate(LIB('portals_lib.js')));
       }
       const seed = await seedState(portal); log(portal, 'state', seed);
@@ -115,7 +137,8 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       const nw = await page.evaluate(() => __PT.NEW || []);
       NEWP.push(...nw); fs.writeFileSync(`state/pi_new_${portal}.json`, JSON.stringify(nw));
       savePh(nw.map(n => [keyOf(n.url), (n.media || []).filter(u => /^https?:/.test(u))]));
-      return { seed, listed: out.listed, new: out.new, why: out.why };
+      if (portal === 'idealista' && !out.listed) idPause('la búsqueda de anuncios nuevos no pudo abrirse');
+      return { seed, listed: out.listed, new: out.new, why: out.why, paused: portal === 'idealista' && idPaused() ? IDS.pauseUntil : undefined };
     });
   }
 
@@ -190,21 +213,23 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     const first = o.first || 2, restW = o.rest || [6, 9];
     await open('https://www.idealista.com/', 8000).catch(() => {}); await page.evaluate(LIB('portals_lib.js')).catch(() => {});
     let end = Date.now() + budgetMin * 6e4, req = 0, waits = 0, stop = '', got = false, tries = 0; const P = {}, cities = {};
-    for (const c of ['madrid', 'valencia', 'malaga', 'alicante']) {
-      const C = cities[c] = { pages: 0, ads: 0, done: false }; let prev = null;
-      for (let pg = 1; pg <= 120; pg++) {
+    for (const c of o.cities || ['madrid', 'valencia', 'malaga', 'alicante']) {
+      const C = cities[c] = { pages: 0, ads: 0, done: false, from: o.start || 1 }; let prev = null, n = 0;
+      for (let pg = o.start || 1; pg <= 120; pg++) {
         if (got && Date.now() > end) { stop = 'tiempo agotado'; break; }
+        if (o.maxPages && n >= o.maxPages) break;
         const r = await page.evaluate(([c, pg]) => __PT.idPage(c, pg), [c, pg]).catch(() => null); req++;
         if ((!r || r.blocked) && !got) {
           if (++tries >= first || (o.slow && pastLimit())) { stop = `bloqueado desde la primera página (${tries} intentos)`; break; }
           const w = jitter(restW[0], restW[1]); log('id_list', `bloqueado desde el principio: descanso ${w.toFixed(0)} min (${tries}/${first})`); await sleep(w * 6e4);
           await open('https://www.idealista.com/', 8000).catch(() => {}); await page.evaluate(LIB('portals_lib.js')).catch(() => {}); pg--; continue; }
+        if ((!r || r.blocked) && o.noWait) { stop = `frenó en la página ${pg}`; break; }
         if (!r || r.blocked) { if (++waits > 6) { stop = 'el portal siguió frenando'; break; }
           const w = jitter(5, 8); log('id_list', c, 'página', pg, `bloqueada: espero ${w.toFixed(0)} min (${waits}/6)`); await sleep(w * 6e4);
           await open('https://www.idealista.com/', 8000).catch(() => {}); await page.evaluate(LIB('portals_lib.js')).catch(() => {}); pg--; continue; }
         if (!got) { got = true; end = Date.now() + budgetMin * 6e4; }
         if (!r.items.length || r.items[0][0] === prev) { C.done = true; break; }
-        prev = r.items[0][0]; r.items.forEach(([id, p]) => { P[id] = p; }); C.pages = pg; C.ads += r.items.length; if (r.total) C.total = r.total;
+        prev = r.items[0][0]; r.items.forEach(([id, p]) => { P[id] = p; }); C.pages = pg; n++; C.ads += r.items.length; if (r.total) C.total = r.total;
         if (r.items.length < 30) { C.done = true; break; }
         if (pg % 10 === 0) log('id_list', c, 'página', pg, '·', C.ads, 'anuncios', C.total ? 'de ' + C.total : '');
         await sleep((req % 20 === 0 ? jitter(60, 90) : jitter(3, 6)) * 1000);
@@ -217,7 +242,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       if ((p % 1296).toString(36).padStart(2, '0') !== cc) ch.push(k + ':' + p.toString(36)); }
     applyPart('id_check', [], ch);
     log('id_list', JSON.stringify(cities), stop ? '· ' + stop : '', '· in the results', inList, 'of', items.length, '· price changes', ch.length, '· to open one by one', rest.length);
-    return { listed: Object.keys(P).length, inList, changed: ch.length, rest, cities, stop: stop || undefined, blocked: !got };
+    return { listed: Object.keys(P).length, inList, changed: ch.length, rest, cities, stop: stop || undefined, blocked: !got, seen: Object.keys(P) };
   };
   // Todopisos: checked straight from node, one ad at a time (the browser asked 4 at a time and was slowed down; withdrawn ads answer 410)
   const UA = 'Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -257,6 +282,30 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   };
   const NM = JSON.parse(read('state/check_madrid.json') || '{}');
   const restFile = p => `state/${CK[p].kind.slice(0, 2)}_rest.txt`;
+  const idDaily = async (items, m0) => {
+    fs.writeFileSync(restFile('idealista'), '');   // no afternoon visits to Idealista any more
+    if (idPaused()) return { paused: IDS.pauseUntil, skipped: 'en pausa hasta ' + IDS.pauseUntil, rest: 0, of: items.length };
+    const mad = items.slice(0, m0 || items.length), id10 = it => String(parseInt(it.slice(0, -2), 36));
+    const L = await idListPass(mad, 30, { cities: ['madrid'], start: IDS.cursor, maxPages: 35, first: 2, noWait: true });
+    if (L.blocked) { idPause('páginas de resultados'); return { paused: IDS.pauseUntil, checked: 0, of: mad.length, rest: 0, stop: L.stop }; }
+    const C = L.cities.madrid; IDS.cursor = C.done || C.pages >= 110 ? 1 : C.pages + 1;
+    L.seen.forEach(id => { IDS.seen[id] = TODAY; });
+    const keep = new Set(items.map(id10)); for (const k of Object.keys(IDS.seen)) if (!keep.has(k)) delete IDS.seen[k];
+    const old = addDays(TODAY, -7), seenNow = new Set(L.seen);
+    const due = mad.filter(it => !seenNow.has(id10(it)) && (IDS.seen[id10(it)] || '') < old);
+    // the first week every ad still looks "not seen": start counting from the first day of this scheme
+    IDS.since = IDS.since || TODAY; const ready = IDS.since <= old;
+    let r = { dead: 0, changed: 0, checked: 0, failed: [] };
+    if (ready && due.length && !L.stop) {
+      r = await checkList('idealista', due.slice(0, 15), { size: 5, pause: 45, conc: 1, batchMin: 4, name: 'id_check' }).catch(e => { log('id one by one', e.message.slice(0, 100)); return r; });
+      const fl = new Set(r.failed || []); due.slice(0, r.checked).forEach(it => { if (!fl.has(it)) IDS.seen[id10(it)] = TODAY; });
+    }
+    saveIDS();
+    const fresh = mad.filter(it => (IDS.seen[id10(it)] || '') >= old).length;
+    log('id_check', `páginas ${C.from}–${C.pages} · en los resultados ${L.inList} · precio ${L.changed} · uno a uno ${r.checked} (bajas ${r.dead}) · vistos en 7 días ${fresh}/${mad.length} · siguiente página ${IDS.cursor}`);
+    return { checked: L.inList + r.checked, of: mad.length, dead: r.dead, changed: L.changed + r.changed, rest: 0, madridDone: true, seen7: fresh,
+      pages: `${C.from}-${C.pages}`, next: IDS.cursor, stop: L.stop || r.stop || undefined };
+  };
   // phase 1: fast, Madrid first; whatever is left goes to the rest file for phase 2
   for (const [portal, min, o] of [['idealista', 90, { size: 20, pause: 60, conc: 1, batchMin: 4 }], ['yaencontre', 25, { size: 10, pause: 60, conc: 1, batchMin: 4 }], ['todopisos', 60, { until: Date.now() + 50 * 6e4 }]]) {
     const name = CK[portal].kind;
@@ -264,13 +313,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       let items = read(`state/${name}.txt`).split(',').filter(Boolean); if (!items.length) { fs.writeFileSync(restFile(portal), ''); return { skipped: 'empty list' }; }
       if (portal === 'todopisos') o.until = Date.now() + 50 * 6e4;
       let L = null, m0 = name === 'id_check' ? NM.i : name === 'ye_check' ? NM.y : null;
-      if (portal === 'idealista') {   // results pages first: every ad seen there is alive, with its price; only the others are opened
-        L = await idListPass(items, 40).catch(e => { log('id_list failed', e.message.slice(0, 120)); return null; });
-        if (L) { const head = new Set(items.slice(0, m0 || 0)); items = L.rest; m0 = items.filter(x => head.has(x)).length; }
-        if (L && L.blocked) { fs.writeFileSync(restFile(portal), items.join(','));
-          problem(`idealista: esta mañana bloqueó al Pi desde la primera página; no se insiste (insistir alarga el bloqueo). Se vuelve a intentar por la tarde.`);
-          return { checked: 0, of: items.length, rest: items.length, madridDone: false, stop: L.stop, list: { listed: 0, inList: 0, changed: 0, cities: L.cities } }; }
-      }
+      if (portal === 'idealista') return idDaily(items, m0 || 0);
       const r = portal === 'todopisos' ? await tpCheck(items, { ...o, name }) : await checkList(portal, items, { ...o, name });
       fs.writeFileSync(restFile(portal), [...r.failed, ...r.rest].join(','));
       const m = m0; const madridDone = m == null || r.checked >= m;
@@ -283,14 +326,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     const name = CK[portal].kind.slice(0, 2) + '_rest';
     await step(name, 900, async () => {
       let items = read(restFile(portal)).split(',').filter(Boolean); if (!items.length) return { skipped: 'nothing left' };
-      let L = null;
-      if (portal === 'idealista') {   // afternoon: after a long rest, results pages again (3 tries, 60–90 min apart), then one by one
-        log(name, 'descanso de 60–90 min antes de Idealista'); await sleep(jitter(60, 90) * 6e4);
-        L = await idListPass(items, 40, { first: 3, rest: [60, 90], slow: true }).catch(e => { log('id_list failed', e.message.slice(0, 120)); return null; });
-        if (L) items = L.rest;
-        if (L && L.blocked) { problem(`idealista: siguió bloqueando al Pi todo el día; quedaron ${items.length} anuncios sin comprobar (se intenta mañana).`);
-          return { checked: 0, of: items.length, left: items.length, stop: L.stop }; }
-      }
+      const L = null;
       const r = portal === 'todopisos' ? await tpCheck(items, { slow: true, name }) : await checkList(portal, items, { size: 10, conc: 1, batchMin: 6, slow: true, name });
       fs.writeFileSync(restFile(portal), r.rest.join(','));
       if (r.rest.length) problem(`${portal}: quedaron ${r.rest.length} de ${r.of} anuncios sin comprobar hoy (${r.stop}).`);
