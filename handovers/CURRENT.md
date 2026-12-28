@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-27 22:00 (Madrid), by Claude on the Pi (Idealista and Todopisos fixes)
+**Last updated:** 2026-12-28 08:40 (Madrid), by Claude on the Pi (Idealista back-off)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`; `pi/crontab.txt`). Clones in `~/hf-runner/`, lock `~/hf-runner/.lock-update`.
@@ -17,6 +17,11 @@
 - Not proven yet: the one-off test at 10:10 today was blocked from page 1 all day («Un momento…» until 15:16), probably because of the morning run plus my tests. First real test: 28 Dec 06:12 run (check scheduled 08:30).
 - **Fix 2 (f8420ce)**: Todopisos new-ads step was blocked by Cloudflare in the browser (25–27 Dec). Now fetched with curl via `__curl`/`window.__GET` (tested: 3.030 Madrid ids, ads parsed).
 - 22 Dec: build failure 18–22 Dec fixed (`merge_metrics.js` n<50); a failed build now writes to the email «Avisos».
+
+## 28 Dec: first real test
+- Todopisos via curl works: 40 new ads (37 imported), 499/499 checked.
+- Idealista AND yaencontre blocked the Pi from the first request (Idealista «Un momento…», yaencontre Cloudflare). Blocks have grown since 23 Dec (0 blocked lines on 20–22 Dec, 14–26 a day since). The old code retried every 6–25 min all day, which likely kept the block on.
+- fb14bb8: when Idealista blocks page 1, phase 1 tries twice then stops (no one-by-one checks); phase 2 rests 60–90 min, then tries the results pages up to 3 times 60–90 min apart, then one by one. Slow-mode open retries: 3 × 40–60 min. Today's phase 2 was stopped at 08:32 so both portals rest until tomorrow. yaencontre has no back-off yet (do the same if it keeps blocking).
 
 ## Lessons
 - Idealista: visible Chromium on Xvfb + anti-automation flags; every page contains "captcha", detect blocks by geo.captcha-delivery.com or «Un momento» title. Don't test repeatedly on the same day as the daily run.
