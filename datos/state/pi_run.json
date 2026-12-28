@@ -1,6 +1,62 @@
 {
- "today": "2026-12-27",
+ "today": "2026-12-28",
  "steps": {
+  "fc_check": {
+   "ok": true,
+   "dead": 5,
+   "changed": 3,
+   "min": 1.2
+  },
+  "idealista": {
+   "ok": true,
+   "seed": "kept",
+   "listed": 0,
+   "new": 0,
+   "why": {},
+   "min": 3.2
+  },
+  "yaencontre": {
+   "ok": true,
+   "seed": "kept",
+   "listed": 0,
+   "new": 0,
+   "why": {},
+   "min": 4.7
+  },
+  "todopisos": {
+   "ok": true,
+   "seed": "seeded 2462 ids, max 10146874",
+   "listed": 9628,
+   "new": 40,
+   "why": {
+    "fuera de las zonas": 74,
+    "ocupada, subasta o alquilada": 2,
+    "planta baja": 2
+   },
+   "min": 16.7
+  },
+  "fc_new": {
+   "ok": true,
+   "fotocasa": 3,
+   "checked": 29,
+   "imported": {
+    "imported": 37,
+    "dup": 3,
+    "total": 40,
+    "by": {
+     "f": 3,
+     "t": 37
+    }
+   },
+   "metrics": {
+    "madrid": "true/295/3374/1668/2528",
+    "valencia": "true/85/638/538/576",
+    "malaga": "true/55/466/439/427"
+   },
+   "rows": 40,
+   "saved": "new rows 40 (skipped 0 already saved)",
+   "min": 0.4
+  },
   "id_check": {
    "ok": true,
    "dead": 0,
@@ -23,11 +79,28 @@
      }
     }
    },
-   "min": 49.6
+   "min": 52.9
+  },
+  "ye_check": {
+   "ok": false,
+   "err": "could not open https://www.yaencontre.com/",
+   "min": 4.7
+  },
+  "tp_check": {
+   "ok": true,
+   "dead": 0,
+   "changed": 2,
+   "checked": 499,
+   "of": 499,
+   "failed": 0,
+   "rest": 0,
+   "madridDone": true,
+   "min": 21.5
   }
  },
  "problems": [
-  "idealista: esta mañana no dio tiempo a comprobar todo Madrid (0/529 anuncios que no salían en los resultados; 0 sí salían y quedan comprobados); se sigue durante el día."
+  "idealista: esta mañana no dio tiempo a comprobar todo Madrid (0/529 anuncios que no salían en los resultados; 0 sí salían y quedan comprobados); se sigue durante el día.",
+  "Pi: el paso ye_check falló (could not open https://www.yaencontre.com/); se sigue con el resto."
  ],
- "minutes": 49.6
+ "minutes": 105.4
 }

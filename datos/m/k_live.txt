@@ -4598,3 +4598,43 @@ a|1vhl7u|p|Babel|2us|44|4|2|87t6|3wo|0|1|TP||0|0|Spar|f|CEIP Antonio Mora Puchol
 a|1vhku2|p|Playa Mucha Vista|3a2|2x|3|2|888m|35r|0|1|TJP||0|0|Dia|1l|CEIP El Fabraquer|4e|68|1|8|Playa Mucha Vista|,,6s,2z,2,kc,1a,4|r|||https://www.yaencontre.com/venta/piso/inmueble-49160-113354426|2026-12-27|8frh,0,0,1,,,|y
 a|1vhkaw|p|Ciudad Elegida|1ju|32|4|2|882q|3og|0|1|JP|R|0|0|Mercadona|j|CEIP Monte Benacantil|w|n|7|n|Virgen del Remedio - Juan XXIII|,,m,t,g,5z,2f,h|k|||https://www.yaencontre.com/venta/piso/inmueble-94011-113353736|2026-12-27|5y1o,0,0,9,,,|y
 a|1vhiz6|p|Playa de San Juan|45o|3q|3|2|8820|372|0|1|JP|R|0|0||6|CEIP La Condomina|1h|2o|6|5|Playa de San Juan-El Cabo|,,44,1n,a,fs,o,7|p|||https://www.yaencontre.com/venta/piso/inmueble-50346-113352018|2026-12-27|5pb0,0,0,4,,,|y
+m|365nfw|c|Centro - Manguilla|3ti|61|5|3|8p4y|vtw|1|1|J||0|0|BM|1l|Colegio de Educación Primaria Feli|q|j|2||El Escorial|,,2a,2z,1,1v,22x,4|1d|1a||el-escorial|2026-12-28|71jk,0,0,,109,0,4|f
+M|365o51|c|Caleta de Vélez|4o2|63|4|2|7vlm|vf6|0|1|TJP||0|0|ALDI|19|CEIP Enrique Ramos Ramos|6n|49|0|7|Vélez-Málaga|,,2b,17,6,2gm,4c,0|19|||velez-malaga|2026-12-28|kfex,0,0,,121,0,7|f
+M|365lwp|a|Manantiales - Estación de Autobuse|4h4|5a|3|2|7ulr|ypr|0|1|TP||0|0|Mercadona|8|CEIP San Miguel|1f|1c|3|6|Torremolinos|,,1e,1p,4,4g,kw,b|d|||torremolinos|2026-12-28|2tfs,0,0,10,123,60,27|f
+m|61kfb|c||4jw|4v|3|2|8phf|qv8|0|1|JP||0|0|Supermercados Coviran|7m|C.P. Ramón Linacero|2n|1t|2||Valdeolmos|,,ah,1f,5,17n,10w,2|r|z||https://www.todopisos.es/inmueble/10150823|2026-12-28|s3kc,0,0,,,,|t
+m|61nac|c||3a2|68|3|3|8m5f|tjw|0|1|TJP||0|0|Gran Bazar|3t|CEIP Nuestra Señora de la Soledad|l|4w|1||Cubas de la Sagra|,,73,43,3,il,i0,0|12|v||https://www.todopisos.es/inmueble/10154532|2026-12-28|3q5ho,0,0,,,,|t
+m|61k4a|p||32u|45|3|2|8m69|si4|0|1|TJP||0|0|Ahorramás|1n|CEIP Dña. Leonor del Álamo|1c|2p|6||Valdemoro|,,2v,1h,17,6z,hj,7|v|o||https://www.todopisos.es/inmueble/10150426|2026-12-28|8frw,0,0,,,,|t
+v|61ofk|p||3ie|6r|4|3|8hb9|3os|0|1|TJP||0|0|Consum|2s|CEIP 8 de Abril|5x|gi|0|44|Bétera|,,65,o,h,xe,8f,2|i|||https://www.todopisos.es/inmueble/10156016|2026-12-28|8hq6,0,0,,,,|t
+v|61keu|a||41u|3k|3|2|8gn3|398|0|1|TJP||0|0|Mercadona|v|Centre Integrat Públic de Formació|6|27|12|2c|Mislata|,,1w,y,e,bm,1v,0|c|||https://www.todopisos.es/inmueble/10150806|2026-12-28|8kvy,22,0,,,,|t
+v|61k4k|p||1iq|30|4|2|8g9r|3mk|0|1|J||0|0|Mercadona|8|CEIP Lope de Vega|q|1d|19|3b|Torrent|,,1a,18,p,8m,u,g|g|||https://www.todopisos.es/inmueble/10150436|2026-12-28|2oxsg,0,0,,,,|t
+v|61keq|p||1yu|4x|3|2|8gx3|3bg|0|1|TJ||0|0|Consum|1e|CEIP La Coma|1x|46|12|2m|Paterna|,,3o,15,2t,j8,18,6|g|||https://www.todopisos.es/inmueble/10150802|2026-12-28|8g38,0,0,,,,|t
+v|61nck|p||4fq|3y|4|2|8gi3|2y4|0|1|TJ||0|0|Consum|2|CEIP Lluís Vives|1i|1w|14|1g|Valencia|,,h,1h,f,13,n,v|c|||https://www.todopisos.es/inmueble/10154612|2026-12-28|1hds0,12,0,,,,|t
+v|61nlk|p||208|2w|3|2|8g83|3no|0|1|J|V|0|0|Consum|19|CEIP Sant Pasqual|a|1t|17|3e|Torrent|,,2b,w,16,am,1c,e|i|||https://www.todopisos.es/inmueble/10154936|2026-12-28|2nitc,0,0,,,,|t
+v|61kod|c||3h0|6l|3|3|8gd3|4v0|0|1|TJP||0|0|Consum|6g|Institut d'Educació Secundària Jos|b2|rb|0|75|Chiva|,,ep,8b,0,fh,yl,0|m|||https://www.todopisos.es/inmueble/10151149|2026-12-28|8g6k,0,0,,,,|t
+v|61kpy|p||31g|3i|4|2|8gh9|2n0|0|1|TJ||0|0|Consum|h|CEIP El Grau|i|e|17|k|Valencia|,,v,1v,x,3g,1k,h|i|||https://www.todopisos.es/inmueble/10151206|2026-12-28|8g00,0,0,,,,|t
+v|61o6o|p||1ky|2y|3|2|8frf|3do|0|1|J||0|0|ALDI|4n|Institut d'Educació Secundària d'A|h|56|3|2r|Alcàsser|,,m,3t,1,5s,6j,5|k|||https://www.todopisos.es/inmueble/10155696|2026-12-28|5nnk,0,0,,,,|t
+v|61jz0|p||48s|37|4|2|8glf|32k|0|1|TJ||0|0|Tandy|m|CEIP 9 d'Octubre|g|14|14|1s|Valencia|,,t,e,1y,5n,21,j|b|||https://www.todopisos.es/inmueble/10150236|2026-12-28|8j5s,0,0,,,,|t
+v|61jw2|p||2yy|3g|3|2|8ggf|2to|0|1|TJ||0|0|Consum|h|Institut d'Educació Secundària Fon|13|11|17|14|Valencia|,,1g,1a,10,3q,m,i|f|||https://www.todopisos.es/inmueble/10150130|2026-12-28|8ids,0,0,,,,|t
+v|61o58|p||1xg|3b|3|2|8fpr|34s|0|1|TJP||0|0|Masymas|1f|Col·legi d'Eduació Infantil i Prim|r|2z|9|23|Silla|,,1q,1z,9,25,e1,4|o|||https://www.todopisos.es/inmueble/10155644|2026-12-28|9xu4,0,0,,,,|t
+v|61iwb|c||2gw|60|3|2|8g9r|47o|0|1|TJP|R|0|0|Supermercado Cafeteria Coaliment|4|Centre d'Educació Especial La Unió|fk|gy|0|54|Montserrat|,,gy,cy,0,le,hj,2|h|||https://www.todopisos.es/inmueble/10148843|2026-12-28|8sco,0,0,,,,|t
+v|61k5e|c||48i|4w|4|3|8hcx|3ys|0|1|TJP||0|0|Consum|j|Col·legi d’Educació Infantil i Pri|6|9d|2|50|L'Eliana|,,5c,1f,5,103,6l,1|g|||https://www.todopisos.es/inmueble/10150466|2026-12-28|8m14,0,0,,,,|t
+M|61hof|c||38o|4r|3|2|7txl|zq4|0|1|TJ||0|0|Dia|13|CEIP Virgen de la Peña|r|2b|13|8|Mijas|,,1i,16,e,1t,1q3,3|o|||https://www.todopisos.es/inmueble/10147263|2026-12-28|23uv4,0,0,,,,|t
+M|61l4i|c||2mg|41|5|3|7w29|wlw|0|1|TJP||0|0|Supermecado Cele|2f|CP Virgen del Rosario|nu|v1|0|34|El Borge|,,a1,9m,0,1mc,13q,0|1s|||https://www.todopisos.es/inmueble/10151730|2026-12-28|8fm0,200,0,,,,|t
+M|61kog|a||2xj|2w|3|3|7vd9|yn8|0|1|J||0|0|Lidl|1g|CEIP Rectora Adelaida de la Calle|o|30|4|1l|Málaga|,,3b,i,g,8j,21,6|f|||https://www.todopisos.es/inmueble/10151152|2026-12-28|5mz6,0,0,,,,|t
+M|61mpl|c||2mg|6n|5|3|7w33|wp8|0|1|TJP|S|0|0|Supermarket Ultramarinos Ana Mari|4j|CP Virgen del Rosario|me|wa|0|38|El Borge|,,c8,bo,0,1kc,16p,0|1s|||https://www.todopisos.es/inmueble/10153785|2026-12-28|jpu1,0,0,,,,|t
+M|61mo0|p||34n|3r|3|2|7tp9|zvo|0|1|TJP|N|0|0|Bazar - Supermarket Marina|u|CEIP El Olmo|87|6e|0|3|Mijas|,,80,6d,0,c6,20b,3|y|||https://www.todopisos.es/inmueble/10153728|2026-12-28|8frg,0,0,,,,|t
+M|61jan|c||3a2|4v|5|2|7uxf|yqk|0|1|TJ||0|0|Maskom|p|CEIP Ciudad de Jaén|1a|2m|4|x|Churriana|,,1a,1d,b,4b,c2,a|c|||https://www.todopisos.es/inmueble/10149359|2026-12-28|8ha9,0,0,,,,|t
+M|61ncz|c||3bg|3z|3|2|7uux|z64|0|1|TJP||0|0|Covirán|f|CEIP San Juan|2o|1r|7|1x|Alhaurín de la Torre|,,f1,13,d,eq,of,2|f|||https://www.todopisos.es/inmueble/10154627|2026-12-28|2qccs,0,0,,,,|t
+M|61jv0|p||4fm|33|3|2|7tq3|105o|0|1|JP||0|0|ALDI|1h|CEIP El Olmo|2u|2f|4|c|Mijas|,,1e,1f,9,i1,25u,0|z|||https://www.todopisos.es/inmueble/10150092|2026-12-28|5mh8,0,0,,,,|t
+M|61j2d|p||34q|3m|3|2|7txl|zuk|0|1|TJP||0|0|ALDI|k|CEIP Indira Gandhi|1j|28|6|l|Mijas|,,3r,2u,7,5k,1sw,5|p|||https://www.todopisos.es/inmueble/10149061|2026-12-28|8fss,31,0,,,,|t
+M|61lw5|p||3ti|2s|3|2|7vcf|wx0|0|1|TJP||0|0|Dia|2l|CEIP Manuel Laza Palacio|4t|3k|0|b|Rincón de la Victoria|,,5b,2f,4,13u,132,6|z|||https://www.todopisos.es/inmueble/10152725|2026-12-28|8hlr,0,0,,,,|t
+M|61kdr|p||3b6|32|3|2|7u2l|zp0|0|1|TJP||0|0|ALDI|i|CP Los Boliches|1v|39|11|d|Fuengirola|,,21,1q,6,2w,1lg,5|m|||https://www.todopisos.es/inmueble/10150767|2026-12-28|8kuy,0,0,,,,|t
+M|61ned|p||3zw|4g|5|3|7vfr|y24|0|1|TJ||0|0|Maskom|f|CEIP Lex Flavia Malacitana|1d|i|15|k|Málaga|,,20,11,1a,6e,5g,g|k|||https://www.todopisos.es/inmueble/10154677|2026-12-28|8flt,0,0,,,,|t
+M|61lwi|p||4ec|3d|3|2|7tq3|zws|0|1|TJP||0|0|Bazar - Supermarket Marina|1v|CEIP El Olmo|7i|5j|0|6|Mijas|,,73,5j,0,bz,20a,0|10|||https://www.todopisos.es/inmueble/10152738|2026-12-28|8h9a,0,0,,,,|t
+M|61nfq|p||32u|3v|3|2|7uif|10a4|0|1|TJP||0|0|Covirán|91|CEIP El Chorro|7u|7m|0|2w|Alhaurín el Grande|,,rd,9t,0,s1,1oy,1|x|||https://www.todopisos.es/inmueble/10154726|2026-12-28|8ivg,0,0,,,,|t
+M|61k5q|p||47y|3y|4|2|7vcf|y6k|0|1|TJ||0|0|Dia|b|CEIP Bergamín|p|r|17|k|Málaga|,,1b,1y,7,22,1p,9|g|||https://www.todopisos.es/inmueble/10150478|2026-12-28|8g44,0,0,,,,|t
+M|61mpb|c||2i5|65|6|4|7wc9|wrg|0|1|TJP|S|0|95|Covirán|o|CP Virgen del Rosario|tv|167|0|4a|Comares|,,ee,dl,0,1p5,1eg,0|1u|||https://www.todopisos.es/inmueble/10153775|2026-12-28|8hah,0,0,,,,|t
+M|61k5p|p||2nu|2x|3|2|7tz9|zuk|0|1|J||0|0|ALDI|1g|CEIP Indira Gandhi|h|1m|9|o|Mijas|,,39,2t,7,5j,1rm,4|q|||https://www.todopisos.es/inmueble/10150477|2026-12-28|5xj4,0,0,,,,|t
+M|61n7i|a||3s4|4t|3|2|7vex|yis|0|1|TJP||0|0|Dia|1k|CEIP Ghandi|a|12|11|1d|Málaga|,,26,19,h,9y,47,4|f|||https://www.todopisos.es/inmueble/10154430|2026-12-28|1i4rj,0,0,,,,|t
+M|61mp2|c||4la|30|3|2|7vkr|uh8|0|1|TJP||0|0|Covirán|10|CEIP Los Llanos|74|g9|2|o|Torrox|,,av,22,1,3am,xr,4|1m|||https://www.todopisos.es/inmueble/10153766|2026-12-28|jw5k,0,0,,,,|t
+M|61kdt|p||406|32|3|2|7u2l|zq4|0|1|TJP||0|0|ALDI|j|CEIP Las Cañadas|23|2b|7|h|Fuengirola|,,2p,2h,4,3v,1m6,6|p|||https://www.todopisos.es/inmueble/10150769|2026-12-28|8kuy,0,0,,,,|t
