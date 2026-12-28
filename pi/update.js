@@ -158,7 +158,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   const checkList = async (portal, items, o) => {
     const P = CK[portal]; const dead = [], ch = [], failed = []; let i = 0, troubles = 0, batchWaits = 0, stop = '';
     const prep = async () => { for (let t = 0; ; t++) { try { await open(P.url, P.wait); await page.evaluate(LIB(P.lib)); return; }
-      catch (e) { if (!o.slow || t >= 6) throw e; const w = jitter(15, 20); log(o.name, `no se pudo abrir ${P.url}: espero ${w.toFixed(0)} min`); await sleep(w * 6e4); } } };
+      catch (e) { if (!o.slow || t >= 3) throw e; const w = jitter(40, 60); log(o.name, `no se pudo abrir ${P.url}: espero ${w.toFixed(0)} min`); await sleep(w * 6e4); } } };
     await prep();
     while (i < items.length) {
       if (o.slow && pastLimit()) { stop = 'hora límite ' + LIMIT_TXT; break; }
@@ -183,17 +183,26 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   };
   // Idealista results-page pass (27 Dec): 30 ads per request instead of 1, Madrid first, within a time budget. Every ad seen in the
   // results is alive and gets its price; the ads NOT seen are returned to be opened one by one (withdrawn, or outside the search).
-  const idListPass = async (items, budgetMin) => {
-    await open('https://www.idealista.com/', 8000); await page.evaluate(LIB('portals_lib.js'));
-    const end = Date.now() + budgetMin * 6e4, P = {}, cities = {}; let req = 0, waits = 0, stop = '';
+  // 28 Dec: when Idealista blocks us from the very first page, waiting 6 min and retrying again and again only keeps the block on
+  // (27–28 Dec: blocked all day). So before the first page succeeds we try only o.first times, with long rests (o.rest minutes);
+  // the 40 min budget starts at the first good page. blocked:true = never got in (the caller then skips the one-by-one checks).
+  const idListPass = async (items, budgetMin, o = {}) => {
+    const first = o.first || 2, restW = o.rest || [6, 9];
+    await open('https://www.idealista.com/', 8000).catch(() => {}); await page.evaluate(LIB('portals_lib.js')).catch(() => {});
+    let end = Date.now() + budgetMin * 6e4, req = 0, waits = 0, stop = '', got = false, tries = 0; const P = {}, cities = {};
     for (const c of ['madrid', 'valencia', 'malaga', 'alicante']) {
       const C = cities[c] = { pages: 0, ads: 0, done: false }; let prev = null;
       for (let pg = 1; pg <= 120; pg++) {
-        if (Date.now() > end) { stop = 'tiempo agotado'; break; }
+        if (got && Date.now() > end) { stop = 'tiempo agotado'; break; }
         const r = await page.evaluate(([c, pg]) => __PT.idPage(c, pg), [c, pg]).catch(() => null); req++;
+        if ((!r || r.blocked) && !got) {
+          if (++tries >= first || (o.slow && pastLimit())) { stop = `bloqueado desde la primera página (${tries} intentos)`; break; }
+          const w = jitter(restW[0], restW[1]); log('id_list', `bloqueado desde el principio: descanso ${w.toFixed(0)} min (${tries}/${first})`); await sleep(w * 6e4);
+          await open('https://www.idealista.com/', 8000).catch(() => {}); await page.evaluate(LIB('portals_lib.js')).catch(() => {}); pg--; continue; }
         if (!r || r.blocked) { if (++waits > 6) { stop = 'el portal siguió frenando'; break; }
           const w = jitter(5, 8); log('id_list', c, 'página', pg, `bloqueada: espero ${w.toFixed(0)} min (${waits}/6)`); await sleep(w * 6e4);
           await open('https://www.idealista.com/', 8000).catch(() => {}); await page.evaluate(LIB('portals_lib.js')).catch(() => {}); pg--; continue; }
+        if (!got) { got = true; end = Date.now() + budgetMin * 6e4; }
         if (!r.items.length || r.items[0][0] === prev) { C.done = true; break; }
         prev = r.items[0][0]; r.items.forEach(([id, p]) => { P[id] = p; }); C.pages = pg; C.ads += r.items.length; if (r.total) C.total = r.total;
         if (r.items.length < 30) { C.done = true; break; }
@@ -208,7 +217,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       if ((p % 1296).toString(36).padStart(2, '0') !== cc) ch.push(k + ':' + p.toString(36)); }
     applyPart('id_check', [], ch);
     log('id_list', JSON.stringify(cities), stop ? '· ' + stop : '', '· in the results', inList, 'of', items.length, '· price changes', ch.length, '· to open one by one', rest.length);
-    return { listed: Object.keys(P).length, inList, changed: ch.length, rest, cities, stop: stop || undefined };
+    return { listed: Object.keys(P).length, inList, changed: ch.length, rest, cities, stop: stop || undefined, blocked: !got };
   };
   // Todopisos: checked straight from node, one ad at a time (the browser asked 4 at a time and was slowed down; withdrawn ads answer 410)
   const UA = 'Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -258,6 +267,9 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       if (portal === 'idealista') {   // results pages first: every ad seen there is alive, with its price; only the others are opened
         L = await idListPass(items, 40).catch(e => { log('id_list failed', e.message.slice(0, 120)); return null; });
         if (L) { const head = new Set(items.slice(0, m0 || 0)); items = L.rest; m0 = items.filter(x => head.has(x)).length; }
+        if (L && L.blocked) { fs.writeFileSync(restFile(portal), items.join(','));
+          problem(`idealista: esta mañana bloqueó al Pi desde la primera página; no se insiste (insistir alarga el bloqueo). Se vuelve a intentar por la tarde.`);
+          return { checked: 0, of: items.length, rest: items.length, madridDone: false, stop: L.stop, list: { listed: 0, inList: 0, changed: 0, cities: L.cities } }; }
       }
       const r = portal === 'todopisos' ? await tpCheck(items, { ...o, name }) : await checkList(portal, items, { ...o, name });
       fs.writeFileSync(restFile(portal), [...r.failed, ...r.rest].join(','));
@@ -270,11 +282,20 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   for (const portal of ['idealista', 'yaencontre', 'todopisos']) {
     const name = CK[portal].kind.slice(0, 2) + '_rest';
     await step(name, 900, async () => {
-      const items = read(restFile(portal)).split(',').filter(Boolean); if (!items.length) return { skipped: 'nothing left' };
+      let items = read(restFile(portal)).split(',').filter(Boolean); if (!items.length) return { skipped: 'nothing left' };
+      let L = null;
+      if (portal === 'idealista') {   // afternoon: after a long rest, results pages again (3 tries, 60–90 min apart), then one by one
+        log(name, 'descanso de 60–90 min antes de Idealista'); await sleep(jitter(60, 90) * 6e4);
+        L = await idListPass(items, 40, { first: 3, rest: [60, 90], slow: true }).catch(e => { log('id_list failed', e.message.slice(0, 120)); return null; });
+        if (L) items = L.rest;
+        if (L && L.blocked) { problem(`idealista: siguió bloqueando al Pi todo el día; quedaron ${items.length} anuncios sin comprobar (se intenta mañana).`);
+          return { checked: 0, of: items.length, left: items.length, stop: L.stop }; }
+      }
       const r = portal === 'todopisos' ? await tpCheck(items, { slow: true, name }) : await checkList(portal, items, { size: 10, conc: 1, batchMin: 6, slow: true, name });
       fs.writeFileSync(restFile(portal), r.rest.join(','));
       if (r.rest.length) problem(`${portal}: quedaron ${r.rest.length} de ${r.of} anuncios sin comprobar hoy (${r.stop}).`);
-      return { dead: r.dead, changed: r.changed, checked: r.checked, of: r.of, failed: r.failed.length, left: r.rest.length, stop: r.stop || undefined };
+      if (L) log(name, 'en los resultados', L.inList, '· precio', L.changed);
+      return { dead: r.dead, changed: r.changed + (L ? L.changed : 0), checked: r.checked + (L ? L.inList : 0), of: r.of + (L ? L.inList : 0), failed: r.failed.length, left: r.rest.length, stop: r.stop || undefined };
     });
   }
 
