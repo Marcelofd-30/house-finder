@@ -97,7 +97,11 @@ for(const d of L){const al=d.s.map(x=>hk({s:[x]}));const k=al.map(a=>HIS[a]?a:AL
  h.last=TODAY;h.st='activa';delete h.gone;h.al=[...new Set([...(h.al||[]),...al])];h.ok=d.ok?1:0;const lp=h.ph[h.ph.length-1][1];if(lp!==d.p)h.ph.push([TODAY,d.p]);d.ph=h.ph;d.first=h.first}
 for(const [k,h] of Object.entries(HIS)){if(act.has(k)||h.st!=='activa')continue;const dk=(h.al||[k]).map(x=>liveDate[x]).filter(Boolean).sort().pop();h.st=dk?'retirada':'fuera';h.gone=dk||TODAY;nHisGone++}
 fs.writeFileSync('m/historico.json',JSON.stringify(HIS));
-const HIST=Object.entries(HIS).filter(([k,h])=>h.st==='retirada').map(([k,h])=>({k,al:h.al,c:h.c,mun:h.mun,t:h.t,a:h.a,h:h.h,url:h.url,src:h.src,first:h.first,gone:h.gone,ph:h.ph})).sort((x,y)=>y.gone.localeCompare(x.gone));
+// 29 Dec: only the cities in cities.json go to the dashboard and the daily checks (the other cities' data is kept untouched)
+const KEEP=(fs.existsSync('cities.json')?R('cities.json').cities:null)||Object.keys(CITIES);
+for(const c of Object.keys(CITIES))if(!KEEP.includes(c))delete CITIES[c];
+for(let i=L.length-1;i>=0;i--)if(!KEEP.includes(L[i].c))L.splice(i,1);
+const HIST=Object.entries(HIS).filter(([k,h])=>h.st==='retirada'&&KEEP.includes(h.c)).map(([k,h])=>({k,al:h.al,c:h.c,mun:h.mun,t:h.t,a:h.a,h:h.h,url:h.url,src:h.src,first:h.first,gone:h.gone,ph:h.ph})).sort((x,y)=>y.gone.localeCompare(x.gone));
 console.log('historico',Object.keys(HIS).length,'new',nHisNew,'retired now',nHisGone,'retired total',HIST.length);
 // state for the next daily check (update/RUNBOOK.md)
 fs.mkdirSync('state',{recursive:true});

@@ -25,7 +25,9 @@ const problem = msg => { SUM.problems.push(msg); fs.appendFileSync('state/update
 const read = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : '';
 const apply = (kind, file) => { const out = execFileSync('node', ['update/apply.js', kind, file, TODAY], { encoding: 'utf8' }).trim(); log('apply', out); return out; };
 const withTimeout = (p, min, what) => Promise.race([p, sleep(min * 6e4).then(() => { throw new Error(`${what}: more than ${min} min`); })]);
-const LIB = f => fs.readFileSync('update/' + f, 'utf8');
+// 29 Dec: only the cities in datos/cities.json are searched (portal keys: madrid, valencia, malaga, alicante)
+const CITY_KEYS = (() => { try { return JSON.parse(fs.readFileSync('cities.json', 'utf8')).cities.map(c => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()); } catch (e) { return ['madrid', 'valencia', 'malaga', 'alicante']; } })();
+const LIB = f => fs.readFileSync('update/' + f, 'utf8') + `;\n(()=>{const cs=${JSON.stringify(CITY_KEYS)};const P=window.__PT,H=window.__HF;for(const T of [P&&P.ID,P&&P.YE,P&&P.TP,H&&H.CFG&&H.CFG.PROV])if(T)for(const k of Object.keys(T))if(!cs.includes(k))delete T[k]})();\n'${f} listo · ciudades: ${CITY_KEYS.join(',')}'`;
 // photo links for the dashboard (Idealista and yaencontre block curl, so photos come from the browser): m/photos_iy.json = {key: [url, ...]}
 const keyOf = u => { let m = String(u || '').match(/idealista\.com\/inmueble\/(\d+)/); if (m) return 'i' + m[1]; m = String(u || '').match(/yaencontre\.com.*inmueble-\d+-(\d+)/); return m ? 'y' + m[1] : null; };
 const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JSON.parse(read(f) || '{}'); } catch (e) {} let k = 0;
