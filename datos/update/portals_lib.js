@@ -25,7 +25,7 @@ PT.imf=async urls=>{const R=[];for(const u of urls){try{const r=await fetch(u);i
  for(let y=0;y<Hh;y++)for(let k=0;k<W;k++){const i=(y*W+k)*4,rr=d[i],g=d[i+1],b=d[i+2];const l=0.299*rr+0.587*g+0.114*b;L+=l;if(y<Hh*0.4){top++;if(b>rr+20&&b>=g&&l>110)sky++}if(g>rr+8&&g>b+8)gr++}R.push([L/(W*Hh),sky/top,gr/(W*Hh)])}catch(e){}}
  if(!R.length)return null;const out=R.filter(f=>f[1]>0.08||f[2]>0.25),ins=R.filter(f=>!(f[1]>0.08||f[2]>0.25));const avg=(a,i)=>a.length?a.reduce((s,f)=>s+f[i],0)/a.length:0;
  return {Lin:Math.round(avg(ins.length?ins:R,0)),out:+(out.length/R.length).toFixed(2),sky:+Math.max(...R.map(f=>f[1])).toFixed(2),gr:+Math.max(...R.map(f=>f[2])).toFixed(2)}};
-const get=async(u,tries=4)=>{if(window.__GET)return window.__GET(u,tries);for(let t=0;t<tries;t++){try{const r=await fetch(u);if(r.status===404||r.status===410)return {gone:1,status:r.status};if(r.ok)return {t:await r.text(),url:r.url};}catch(e){}await sleep(2500+t*2500)}return null};
+const get=async(u,tries=4)=>{if(window.__GET)return window.__GET(u,tries);for(let t=0;t<tries;t++){if(window.__PACE){const [a,b]=window.__PACE,w=(window.__lastReq||0)+a+Math.random()*(b-a)-Date.now();if(w>0)await sleep(w);window.__lastReq=Date.now()}try{const r=await fetch(u);if(r.status===404||r.status===410)return {gone:1,status:r.status};if(r.ok)return {t:await r.text(),url:r.url};}catch(e){}await sleep(2500+t*2500)}return null};
 // ---------------- full sweep (pi/sweep.js): every results page, every ad not in the dashboard, slowly ----------------
 // o={full:true, until:<ms>, known:[ids already in the dashboard], batch:20, pause:60} · slowGet counts requests, pauses every `batch`
 // requests, and when the site stops answering waits 5–8 min (up to 12 times) instead of giving up.
@@ -81,6 +81,10 @@ PT.yaencontre=async(S,o)=>{const full=o&&o.full,maxPages=full?400:(+o||12),G=ful
     await sleep(800);const n=await PT.yaencontreOne(x,c,full?G:null);if(n&&PT.keep(n)){n.im=await PT.imf(n.media.slice(0,10));NEW.push(n)}}
    if(!full&&old>=items.length*0.7)break;await sleep(600)}}
  S.yaencontre={seen:[...seen].slice(-12000)};return {NEW,listed}};
+// PT.yePage(city, 'casas'|'pisos', page) → {items:[[reference,price]], blocked} (29 Dec: bulk check from the results pages)
+PT.yePage=async(c,fam,pg)=>{const g=await get(`/venta/${fam}/${PT.YE[c]}/f-garaje${pg>1?'/pag-'+pg:''}/o-recientes`,2);if(!g)return {items:[],blocked:true};if(g.gone)return {items:[]};
+ const Sx=yState(g.t);if(!Sx)return {items:[],blocked:true};const it=(Sx.results||{}).currentPageItems;if(!it)return {items:[]};
+ return {items:it.sortedItems.map(k=>it.byId[k]&&it.byId[k].item).filter(Boolean).map(x=>[String(x.reference),x.price])}};
 // ---------------- Todopisos (no date order: sweeps every result page and opens only ids above the last maximum) ----------------
 PT.TP={madrid:'madrid',valencia:'valencia',malaga:'malaga',alicante:'alicante'};
 PT.todopisosOne=async(id,c)=>{const g=await get('/inmueble/'+id,6);if(!g||g.gone)return null;const h=g.t;if(!/block-caracteristicas/.test(h))return null;const d=new DOMParser().parseFromString(h,'text/html');

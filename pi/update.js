@@ -128,7 +128,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   });
 
   // 2. New listings on Idealista, yaencontre, Todopisos
-  for (const [portal, url, min, wait] of [['idealista', 'https://www.idealista.com/', 40, 8000], ['yaencontre', 'https://www.yaencontre.com/', 25, 4000], ['todopisos', 'https://www.todopisos.es/', 40, 4000]]) {
+  for (const [portal, url, min, wait] of [['idealista', 'https://www.idealista.com/', 75, 8000], ['yaencontre', 'https://www.yaencontre.com/', 60, 4000], ['todopisos', 'https://www.todopisos.es/', 40, 4000]]) {
     await step(portal, min, async () => {
       if (isPaused(portal)) return { paused: pauseOf(portal), skipped: 'en pausa hasta ' + pauseOf(portal) };
       if (portal === 'todopisos') {   // 27 Dec: Cloudflare stops the browser on todopisos.es («Un momento…») but lets curl through:
@@ -142,6 +142,8 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       } else {
         try { await open(url, wait); } catch (e) { if (!PZ[portal]) throw e; pausePortal(portal, 'no se pudo abrir la web'); return { paused: pauseOf(portal), listed: 0 }; }
         log(await page.evaluate(LIB('portals_lib.js')));
+        // 29 Dec (Marcelo): new ads are opened one by one, slowly, like a person: 15–40 s between requests
+        await page.evaluate(() => { window.__PACE = [15000, 40000]; });
       }
       const seed = await seedState(portal); log(portal, 'state', seed);
       const out = await page.evaluate(p => __PT.run(p), portal);
@@ -293,38 +295,58 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   };
   const NM = JSON.parse(read('state/check_madrid.json') || '{}');
   const restFile = p => `state/${CK[p].kind.slice(0, 2)}_rest.txt`;
-  const idDaily = async (items, m0) => {
-    fs.writeFileSync(restFile('idealista'), '');   // no afternoon visits to Idealista any more
-    if (idPaused()) return { paused: IDS.pauseUntil, skipped: 'en pausa hasta ' + IDS.pauseUntil, rest: 0, of: items.length };
-    const mad = items.slice(0, m0 || items.length), id10 = it => String(parseInt(it.slice(0, -2), 36));
-    const L = await idListPass(mad, 30, { cities: ['madrid'], start: IDS.cursor, maxPages: 35, first: 2, noWait: true });
-    if (L.blocked) { idPause('páginas de resultados'); return { paused: IDS.pauseUntil, checked: 0, of: mad.length, rest: 0, stop: L.stop }; }
-    const C = L.cities.madrid; IDS.cursor = C.done || C.pages >= 110 ? 1 : C.pages + 1;
-    L.seen.forEach(id => { IDS.seen[id] = TODAY; });
-    const keep = new Set(items.map(id10)); for (const k of Object.keys(IDS.seen)) if (!keep.has(k)) delete IDS.seen[k];
-    const old = addDays(TODAY, -7), seenNow = new Set(L.seen);
-    const due = mad.filter(it => !seenNow.has(id10(it)) && (IDS.seen[id10(it)] || '') < old);
-    // the first week every ad still looks "not seen": start counting from the first day of this scheme
-    IDS.since = IDS.since || TODAY; const ready = IDS.since <= old;
-    let r = { dead: 0, changed: 0, checked: 0, failed: [] };
-    if (ready && due.length && !L.stop) {
-      r = await checkList('idealista', due.slice(0, 15), { size: 5, pause: 45, conc: 1, batchMin: 4, name: 'id_check' }).catch(e => { log('id one by one', e.message.slice(0, 100)); return r; });
-      const fl = new Set(r.failed || []); due.slice(0, r.checked).forEach(it => { if (!fl.has(it)) IDS.seen[id10(it)] = TODAY; });
+  // 29 Dec (Marcelo): ads already in the dashboard are checked in bulk from the results pages, never opened one by one.
+  // Each day at most 35 results pages per portal (20–45 s apart), continuing where the last day stopped; a full round over all
+  // Madrid pages takes a few days. An ad seen in the results is alive (and its price is read there). An ad that was seen before
+  // but has not appeared in the last two full rounds is taken as withdrawn. Ads never seen in the results are only counted.
+  const BULK = {
+    idealista: { kind: 'id_check', home: 'https://www.idealista.com/', segs: ['madrid'], key: id => (+id).toString(36) },
+    yaencontre: { kind: 'ye_check', home: 'https://www.yaencontre.com/', segs: ['casas', 'pisos'], key: ref => String(ref).split('-').map(v => (+v).toString(36)).join('-') },
+  };
+  const bulkDaily = async (portal, items, maxPages = +process.env.HF_BULK_PAGES || 35) => {
+    fs.writeFileSync(restFile(portal), '');   // nothing is left for the afternoon: no more visits today
+    if (isPaused(portal)) return { paused: pauseOf(portal), skipped: 'en pausa hasta ' + pauseOf(portal), rest: 0, of: items.length };
+    const B = BULK[portal], [S, F] = PZ[portal], save = () => fs.writeFileSync(F, JSON.stringify(S));
+    S.seen = S.seen || {}; S.first = S.first || {}; S.cycles = S.cycles || []; S.cycStart = S.cycStart || TODAY;
+    if (!S.cur || S.cur.s >= B.segs.length) S.cur = { s: 0, pg: 1 };
+    try { await open(B.home, 8000); } catch (e) { pausePortal(portal, 'no se pudo abrir la web'); return { paused: pauseOf(portal), checked: 0, of: items.length, rest: 0 }; }
+    log(await page.evaluate(LIB('portals_lib.js'))); await page.evaluate(() => { window.__PACE = [20000, 45000]; });
+    const P = {}, from = `${B.segs[S.cur.s]} ${S.cur.pg}`; let n = 0, got = false, stop = '', wrapped = false;
+    const next = () => { S.cur = { s: S.cur.s + 1, pg: 1 }; if (S.cur.s >= B.segs.length) { S.cur = { s: 0, pg: 1 }; wrapped = true; } };
+    while (n < maxPages && !wrapped) {
+      const seg = B.segs[S.cur.s], pg = S.cur.pg;
+      const r = await page.evaluate(([p, seg, pg]) => p === 'idealista' ? __PT.idPage(seg, pg) : __PT.yePage('madrid', seg, pg), [portal, seg, pg]).catch(() => null);
+      n++;
+      if (!r || r.blocked) { stop = got ? `frenó en ${seg} página ${pg}` : 'bloqueó la primera página de resultados'; break; }
+      got = true;
+      if (!r.items.length || P[B.key(r.items[0][0])] != null || pg >= 150) { next(); continue; }   // past the last page of this segment
+      r.items.forEach(([id, p]) => { P[B.key(id)] = p; }); S.cur.pg++;
+      if (n % 10 === 0) log(portal, 'resultados', seg, 'página', pg, '·', Object.keys(P).length, 'anuncios');
     }
-    saveIDS();
-    const fresh = mad.filter(it => (IDS.seen[id10(it)] || '') >= old).length;
-    log('id_check', `páginas ${C.from}–${C.pages} · en los resultados ${L.inList} · precio ${L.changed} · uno a uno ${r.checked} (bajas ${r.dead}) · vistos en 7 días ${fresh}/${mad.length} · siguiente página ${IDS.cursor}`);
-    return { checked: L.inList + r.checked, of: mad.length, dead: r.dead, changed: L.changed + r.changed, rest: 0, madridDone: true, seen7: fresh,
-      pages: `${C.from}-${C.pages}`, next: IDS.cursor, stop: L.stop || r.stop || undefined };
+    if (wrapped) { S.cycles = [...S.cycles, { start: S.cycStart, end: TODAY }].slice(-3); S.cycStart = addDays(TODAY, 1); }
+    if (stop) pausePortal(portal, stop);
+    // compare with the dashboard
+    const keep = new Set(), ch = [], dead = []; let inRes = 0, unseen = 0;
+    const c2 = S.cycles.length >= 2 ? S.cycles[S.cycles.length - 2].start : null;
+    for (const it of items) { const k = it.slice(0, -2), cc = it.slice(-2); keep.add(k); S.first[k] = S.first[k] || TODAY;
+      const p = P[k];
+      if (p != null) { inRes++; S.seen[k] = TODAY; if (p && (p % 1296).toString(36).padStart(2, '0') !== cc) ch.push(k + ':' + p.toString(36)); continue; }
+      if (c2 && S.first[k] < c2) { if (!S.seen[k]) unseen++; else if (S.seen[k] < c2) dead.push(k); } }
+    for (const o of [S.seen, S.first]) for (const k of Object.keys(o)) if (!keep.has(k)) delete o[k];
+    save(); applyPart(B.kind, dead, ch);
+    const seen7 = items.filter(it => (S.seen[it.slice(0, -2)] || '') >= addDays(TODAY, -7)).length;
+    log(B.kind, `resultados desde ${from} · ${n} páginas · ${Object.keys(P).length} anuncios · del dashboard ${inRes} · precio ${ch.length} · retirados ${dead.length} · nunca vistos ${unseen} · vistos en 7 días ${seen7}/${items.length} · vueltas completas ${S.cycles.length}${stop ? ' · ' + stop : ''}`);
+    return { checked: inRes, of: items.length, dead: dead.length, changed: ch.length, rest: 0, madridDone: true, seen7, unseen, pages: n, from,
+      paused: isPaused(portal) ? pauseOf(portal) : undefined, stop: stop || undefined };
   };
   // phase 1: fast, Madrid first; whatever is left goes to the rest file for phase 2
-  for (const [portal, min, o] of [['idealista', 90, { size: 20, pause: 60, conc: 1, batchMin: 4 }], ['yaencontre', 25, { size: 10, pause: 60, conc: 1, batchMin: 4 }], ['todopisos', 60, { until: Date.now() + 50 * 6e4 }]]) {
+  for (const [portal, min, o] of [['idealista', 50, {}], ['yaencontre', 50, {}], ['todopisos', 60, { until: Date.now() + 50 * 6e4 }]]) {
     const name = CK[portal].kind;
     await step(name, min, async () => {
       let items = read(`state/${name}.txt`).split(',').filter(Boolean); if (!items.length) { fs.writeFileSync(restFile(portal), ''); return { skipped: 'empty list' }; }
       if (portal === 'todopisos') o.until = Date.now() + 50 * 6e4;
       let L = null, m0 = name === 'id_check' ? NM.i : name === 'ye_check' ? NM.y : null;
-      if (portal === 'idealista') return idDaily(items, m0 || 0);
+      if (BULK[portal]) return bulkDaily(portal, items);
       if (isPaused(portal)) { fs.writeFileSync(restFile(portal), ''); return { paused: pauseOf(portal), skipped: 'en pausa hasta ' + pauseOf(portal), rest: 0, of: items.length }; }
       let r;
       try { r = portal === 'todopisos' ? await tpCheck(items, { ...o, name }) : await checkList(portal, items, { ...o, name }); }
