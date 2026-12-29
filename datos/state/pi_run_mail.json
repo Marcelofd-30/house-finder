@@ -4,11 +4,12 @@
   "idmail": {
    "ok": true,
    "queue": 14,
-   "failed": 14,
-   "stop": "Idealista no abrió",
-   "min": 4.9
+   "added": 0,
+   "discarded": 0,
+   "failed": 1,
+   "min": 2.7
   }
  },
  "problems": [],
- "minutes": 4.9
+ "minutes": 2.7
 }
