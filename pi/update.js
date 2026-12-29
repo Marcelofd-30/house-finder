@@ -155,15 +155,51 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     });
   }
 
+  // 2b. (29 Dec) New Idealista ads from Idealista's alert emails. pi/tasks/idmail.md (Claude + Gmail) reads each alert email,
+  // appends its ads to ~/hf-runner/inbox/idealista.jsonl and deletes the email. Here each new ad is opened once, slowly
+  // (30–60 s apart), read like the daily search does, filtered with the same criteria and handed to fc_new for the import.
+  // An ad that cannot be read stays in the queue (3 tries, at most 3 days); ~/hf-runner/inbox/done.json remembers the rest.
+  const IDMAIL = ONLY.includes('idmail');
+  await step('idmail', 120, async () => {
+    const Q = path.join(path.dirname(PROFILE), 'inbox'), qf = path.join(Q, 'idealista.jsonl'), df = path.join(Q, 'done.json');
+    fs.mkdirSync(Q, { recursive: true });
+    const done = (() => { try { return JSON.parse(fs.readFileSync(df, 'utf8')); } catch (e) { return {}; } })();
+    const saveDone = () => { const old = addDays(TODAY, -90); for (const [k, v] of Object.entries(done)) if ((v.d || '') < old) delete done[k]; fs.writeFileSync(df, JSON.stringify(done)); };
+    const known = new Set(read('state/id_check.txt').split(',').filter(Boolean).map(s => String(parseInt(s.slice(0, -2), 36))));
+    const q = {}; for (const l of (fs.existsSync(qf) ? fs.readFileSync(qf, 'utf8') : '').split('\n')) { try { const e = JSON.parse(l); if (e && /^\d{6,10}$/.test(String(e.id))) q[e.id] = q[e.id] || e; } catch (x) {} }
+    for (const [id, e] of Object.entries(q)) { if (known.has(id) && !done[id]) done[id] = { st: 'ya en el dashboard', d: TODAY };
+      if (!done[id] && (e.date || TODAY) < addDays(TODAY, -3)) done[id] = { st: 'no se pudo leer en 3 días', d: TODAY, e }; }
+    const todo = Object.keys(q).filter(id => !done[id] || (done[id].st === 'reintentar' && (done[id].n || 0) < 3)).slice(0, 25);
+    if (!todo.length) { saveDone(); return { queue: 0, emails: Object.keys(q).length }; }
+    if (isPaused('idealista')) { saveDone(); return { queue: todo.length, paused: pauseOf('idealista') }; }
+    try { await open('https://www.idealista.com/', 8000); } catch (e) { pausePortal('idealista', 'no se pudo abrir la web para leer los anuncios de los emails'); saveDone(); return { queue: todo.length, paused: pauseOf('idealista') }; }
+    log(await page.evaluate(LIB('portals_lib.js'))); await page.evaluate(() => { window.__PACE = [30000, 60000]; });
+    let added = 0, no = 0, fail = 0;
+    for (const id of todo) {
+      const n = await page.evaluate(id => __PT.idealistaOne(+id, 'madrid').catch(() => null), id).catch(() => null);
+      if (!n) { fail++; done[id] = { st: 'reintentar', n: ((done[id] && done[id].n) || 0) + 1, d: TODAY }; log('idmail', id, 'no se pudo leer; se reintenta más tarde'); break; }
+      const ok = await page.evaluate(n => { __PT.why = {}; return __PT.keep(n) ? '' : Object.keys(__PT.why).join(', ') || 'no cumple'; }, n);
+      if (ok) { no++; done[id] = { st: 'descartada: ' + ok, d: TODAY }; log('idmail', id, 'descartada:', ok); continue; }
+      n.im = await page.evaluate(n => __PT.imf((n.media || []).slice(0, 10)).catch(() => []), n);
+      NEWP.push(n); added++; done[id] = { st: 'nueva', d: TODAY }; log('idmail', id, 'nueva:', n.p, '€', n.m2, 'm²', n.mun || '');
+    }
+    // remember them in the daily search's state, so it does not open them again
+    await page.evaluate(ids => { try { const S = JSON.parse(localStorage.getItem('hf_state') || '{}'); const st = S.idealista || { seen: [] };
+      st.seen = [...new Set([...(st.seen || []).map(String), ...ids])].slice(-6000); S.idealista = st; localStorage.setItem('hf_state', JSON.stringify(S)); } catch (e) {} }, todo.filter(id => done[id] && done[id].st !== 'reintentar'));
+    saveDone(); if (added) fs.writeFileSync('state/pi_new_idealista_mail.json', JSON.stringify(NEWP.filter(n => n.src === 'i')));
+    return { queue: todo.length, added, discarded: no, failed: fail };
+  });
+  if (IDMAIL && !NEWP.length) ONLY.splice(ONLY.indexOf('fc_new'), 1);   // nothing to import: skip the Fotocasa page
+
   // 3. New Fotocasa listings + import the others + metrics + taste → k_live rows
   await step('fc_new', 45, async () => {
     if (!ONLY.includes('fc_check')) { await open('https://www.fotocasa.es/es/'); log(await page.evaluate(LIB('browser_lib.js'))); }
     else if (!/fotocasa/.test(page.url())) { await open('https://www.fotocasa.es/es/'); log(await page.evaluate(LIB('browser_lib.js'))); }
-    if (!ONLY.includes('idealista')) for (const p of ['idealista', 'yaencontre', 'todopisos']) { const f = `state/pi_new_${p}.json`; if (fs.existsSync(f) && !NEWP.some(n => n.src === p[0])) NEWP.push(...JSON.parse(read(f) || '[]')); }
+    if (!ONLY.includes('idealista') && !IDMAIL) for (const p of ['idealista', 'yaencontre', 'todopisos']) { const f = `state/pi_new_${p}.json`; if (fs.existsSync(f) && !NEWP.some(n => n.src === p[0])) NEWP.push(...JSON.parse(read(f) || '[]')); }
     const known = read('state/fc_check.txt').split(',').filter(Boolean).map(s => String(parseInt(s.slice(0, -2), 36)));
     await page.evaluate(k => { __HF.known = new Set([...(__HF.known || []), ...k]); }, known);
     const seen = (JSON.parse(read('seen_ids.json') || '{}').fotocasa || []).join(',');
-    const fn = await page.evaluate(s => __HF.findNew(s, 3), seen);
+    const fn = IDMAIL ? { candidates: 0, checked: 0 } : await page.evaluate(s => __HF.findNew(s, 3), seen);   // email runs: no Fotocasa search
     await page.evaluate(n => { window.name = JSON.stringify({ NEW: n }); }, NEWP);
     const imp = await page.evaluate(() => __HF.importNew());
     const met = await page.evaluate(() => __HF.metrics());
@@ -377,7 +413,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
 
   await ctx.close();
   SUM.minutes = +((Date.now() - t0) / 6e4).toFixed(1);
-  fs.writeFileSync(PHASE === 2 ? 'state/pi_run2.json' : 'state/pi_run.json', JSON.stringify(SUM, null, 1));
+  fs.writeFileSync(IDMAIL ? 'state/pi_run_mail.json' : PHASE === 2 ? 'state/pi_run2.json' : 'state/pi_run.json', JSON.stringify(SUM, null, 1));
   log('SUMMARY', JSON.stringify(SUM));
   process.exit(0); // pending step/batch timers would otherwise keep node alive for hours
 })().catch(e => { console.error('FATAL', e); process.exit(1); });
