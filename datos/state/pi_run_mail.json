@@ -1,5 +1,5 @@
 {
- "today": "2026-12-29",
+ "today": "2026-12-30",
  "steps": {
   "idmail": {
    "ok": true,
@@ -7,9 +7,9 @@
    "added": 0,
    "discarded": 0,
    "failed": 1,
-   "min": 5.1
+   "min": 5.4
   }
  },
  "problems": [],
- "minutes": 5.2
+ "minutes": 5.4
 }
