@@ -1,19 +1,17 @@
 {
- "today": "2026-12-28",
+ "today": "2026-12-29",
  "steps": {
   "fc_check": {
    "ok": true,
-   "dead": 5,
-   "changed": 3,
-   "min": 1.2
+   "dead": 14,
+   "changed": 7,
+   "min": 0.9
   },
   "idealista": {
    "ok": true,
-   "seed": "kept",
-   "listed": 0,
-   "new": 0,
-   "why": {},
-   "min": 3.2
+   "paused": "2026-12-30",
+   "skipped": "en pausa hasta 2026-12-30",
+   "min": 0
   },
   "yaencontre": {
    "ok": true,
@@ -21,86 +19,77 @@
    "listed": 0,
    "new": 0,
    "why": {},
-   "min": 4.7
+   "min": 3.4
   },
   "todopisos": {
    "ok": true,
-   "seed": "seeded 2462 ids, max 10146874",
-   "listed": 9628,
-   "new": 40,
+   "seed": "kept",
+   "listed": 6909,
+   "new": 23,
    "why": {
-    "fuera de las zonas": 74,
-    "ocupada, subasta o alquilada": 2,
-    "planta baja": 2
+    "ocupada, subasta o alquilada": 3,
+    "fuera de las zonas": 31,
+    "planta baja": 5
    },
-   "min": 16.7
+   "min": 11.4
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 3,
-   "checked": 29,
+   "fotocasa": 43,
+   "checked": 133,
    "imported": {
-    "imported": 37,
+    "imported": 20,
     "dup": 3,
-    "total": 40,
+    "total": 63,
     "by": {
-     "f": 3,
-     "t": 37
+     "f": 43,
+     "t": 20
     }
    },
    "metrics": {
-    "madrid": "true/295/3374/1668/2528",
-    "valencia": "true/85/638/538/576",
-    "malaga": "true/55/466/439/427"
+    "madrid": "true/310/3440/1727/2657",
+    "valencia": "true/92/709/573/625",
+    "malaga": "true/54/450/381/409",
+    "alicante": "true/23/254/225/238"
    },
-   "rows": 40,
-   "saved": "new rows 40 (skipped 0 already saved)",
-   "min": 0.4
+   "rows": 63,
+   "saved": "new rows 63 (skipped 0 already saved)",
+   "min": 2.1
   },
   "id_check": {
+   "ok": true,
+   "paused": "2026-12-30",
+   "skipped": "en pausa hasta 2026-12-30",
+   "rest": 0,
+   "of": 942,
+   "min": 0
+  },
+  "ye_check": {
    "ok": true,
    "dead": 0,
    "changed": 0,
    "checked": 0,
-   "of": 942,
+   "of": 772,
    "failed": 0,
-   "rest": 942,
+   "rest": 772,
    "madridDone": false,
    "stop": "un lote tardó más de 4 min",
-   "list": {
-    "listed": 0,
-    "inList": 0,
-    "changed": 0,
-    "cities": {
-     "madrid": {
-      "pages": 0,
-      "ads": 0,
-      "done": false
-     }
-    }
-   },
-   "min": 52.9
-  },
-  "ye_check": {
-   "ok": false,
-   "err": "could not open https://www.yaencontre.com/",
-   "min": 4.7
+   "min": 7
   },
   "tp_check": {
    "ok": true,
-   "dead": 0,
-   "changed": 2,
-   "checked": 499,
-   "of": 499,
+   "dead": 4,
+   "changed": 6,
+   "checked": 523,
+   "of": 523,
    "failed": 0,
    "rest": 0,
    "madridDone": true,
-   "min": 21.5
+   "min": 22.6
   }
  },
  "problems": [
-  "idealista: esta mañana no dio tiempo a comprobar todo Madrid (0/529 anuncios que no salían en los resultados; 0 sí salían y quedan comprobados); se sigue durante el día.",
-  "Pi: el paso ye_check falló (could not open https://www.yaencontre.com/); se sigue con el resto."
+  "yaencontre: esta mañana no dio tiempo a comprobar todo Madrid (0/412); se sigue durante el día."
  ],
- "minutes": 105.4
+ "minutes": 47.4
 }
