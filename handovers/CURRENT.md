@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-28 12:20 (Madrid), by Claude on the Pi (Idealista low-volume + pauses, yaencontre unblock)
+**Last updated:** 2026-12-29 08:40 (Madrid), by Claude on the Pi (yaencontre pause too)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`; `pi/crontab.txt`). Clones in `~/hf-runner/`, lock `~/hf-runner/.lock-update`.
@@ -29,6 +29,10 @@
 - Daily check (`idDaily`): Madrid results pages only, max 35 a day, rotating (`cursor`), stops at the first block (no waits). Ads seen in results = alive + price. Only ads not seen for 7 days are opened one by one (max 15/day, starting a week after `since`). No afternoon Idealista visits (id_rest file emptied).
 - `open()`: on a blocked page, clears that site's data except localStorage, then retries. `pi/sweep.js`: Idealista left out of the full sweep (HF_SWEEP_IDEALISTA=1 to include).
 - `site_status.js` (email): Idealista «en pausa hasta …» or «comprobados en la última semana N de M: se revisa por turnos».
+
+## 29 Dec
+- Idealista skipped as planned (pause until 30 Dec). yaencontre: clearing its data did NOT help today (403, then «Un momento…»); the new-ads search listed 0. Same pause added for yaencontre (`~/hf-runner/yaencontre_state.json`, `isPaused`/`pausePortal` in update.js); set until 2026-12-31. Phase 2 stopped 08:30 to end the retries.
+- Marcelo asked to change the rule and auto-solve captchas: declined (bypassing anti-bot); offered Idealista email alerts → Gmail import, the official API, or a test on his MSI/phone.
 
 ## Lessons
 - Idealista: visible Chromium on Xvfb + anti-automation flags; every page contains "captcha", detect blocks by geo.captcha-delivery.com or «Un momento» title. Don't test repeatedly on the same day as the daily run.

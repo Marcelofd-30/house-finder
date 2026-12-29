@@ -95,7 +95,16 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   IDS.seen = IDS.seen || {}; IDS.cursor = IDS.cursor || 1;
   const saveIDS = () => fs.writeFileSync(IDS_F, JSON.stringify(IDS));
   const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
-  const idPaused = () => IDS.pauseUntil && TODAY < IDS.pauseUntil;
+  // 29 Dec: yaencontre's Cloudflare does the same (blocked again after clearing its data) → same pause, own state file
+  const YES_F = path.join(path.dirname(PROFILE), 'yaencontre_state.json');
+  const YES = (() => { try { return JSON.parse(fs.readFileSync(YES_F, 'utf8')); } catch (e) { return {}; } })();
+  const PZ = { idealista: [IDS, IDS_F], yaencontre: [YES, YES_F] };
+  const isPaused = p => PZ[p] && PZ[p][0].pauseUntil && TODAY < PZ[p][0].pauseUntil;
+  const pauseOf = p => PZ[p][0].pauseUntil;
+  const pausePortal = (p, why) => { const [S, F] = PZ[p]; S.blocks = [...(S.blocks || []).filter(d => d >= addDays(TODAY, -14)), TODAY];
+    S.pauseUntil = addDays(TODAY, S.blocks.length >= 3 ? 3 : 2); S.why = why; fs.writeFileSync(F, JSON.stringify(S));
+    problem(`${p}: bloqueó al Pi (${why}). Se deja descansar sin ninguna visita hasta el ${S.pauseUntil}, porque insistir alarga el bloqueo; sus anuncios siguen en el dashboard.`); };
+  const idPaused = () => isPaused('idealista');
   const idPause = why => { IDS.blocks = [...(IDS.blocks || []).filter(d => d >= addDays(TODAY, -14)), TODAY];
     IDS.pauseUntil = addDays(TODAY, IDS.blocks.length >= 3 ? 3 : 2); IDS.why = why; saveIDS();
     problem(`idealista: bloqueó al Pi (${why}). Se deja descansar sin ninguna visita hasta el ${IDS.pauseUntil}, porque insistir alarga el bloqueo; sus anuncios siguen en el dashboard.`); };
@@ -119,7 +128,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   // 2. New listings on Idealista, yaencontre, Todopisos
   for (const [portal, url, min, wait] of [['idealista', 'https://www.idealista.com/', 40, 8000], ['yaencontre', 'https://www.yaencontre.com/', 25, 4000], ['todopisos', 'https://www.todopisos.es/', 40, 4000]]) {
     await step(portal, min, async () => {
-      if (portal === 'idealista' && idPaused()) return { paused: IDS.pauseUntil, skipped: 'en pausa hasta ' + IDS.pauseUntil };
+      if (isPaused(portal)) return { paused: pauseOf(portal), skipped: 'en pausa hasta ' + pauseOf(portal) };
       if (portal === 'todopisos') {   // 27 Dec: Cloudflare stops the browser on todopisos.es («Un momento…») but lets curl through:
         // run the same reader on the Pi's own page and fetch every Todopisos page with curl from node
         await page.goto('http://127.0.0.1:8090/health', { timeout: 30000 });
@@ -129,7 +138,7 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
           if (r && (r.status === 404 || r.status === 410)) return { gone: 1, status: r.status }; if (r && r.status === 200) return { t: r.t, url: r.url };
           await new Promise(z => setTimeout(z, 3000 + t * 3000)); } return null; }; });
       } else {
-        try { await open(url, wait); } catch (e) { if (portal !== 'idealista') throw e; idPause('no se pudo abrir la web'); return { paused: IDS.pauseUntil, listed: 0 }; }
+        try { await open(url, wait); } catch (e) { if (!PZ[portal]) throw e; pausePortal(portal, 'no se pudo abrir la web'); return { paused: pauseOf(portal), listed: 0 }; }
         log(await page.evaluate(LIB('portals_lib.js')));
       }
       const seed = await seedState(portal); log(portal, 'state', seed);
@@ -137,8 +146,8 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       const nw = await page.evaluate(() => __PT.NEW || []);
       NEWP.push(...nw); fs.writeFileSync(`state/pi_new_${portal}.json`, JSON.stringify(nw));
       savePh(nw.map(n => [keyOf(n.url), (n.media || []).filter(u => /^https?:/.test(u))]));
-      if (portal === 'idealista' && !out.listed) idPause('la búsqueda de anuncios nuevos no pudo abrirse');
-      return { seed, listed: out.listed, new: out.new, why: out.why, paused: portal === 'idealista' && idPaused() ? IDS.pauseUntil : undefined };
+      if (PZ[portal] && !out.listed) pausePortal(portal, 'la búsqueda de anuncios nuevos no pudo abrirse');
+      return { seed, listed: out.listed, new: out.new, why: out.why, paused: isPaused(portal) ? pauseOf(portal) : undefined };
     });
   }
 
@@ -314,7 +323,11 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       if (portal === 'todopisos') o.until = Date.now() + 50 * 6e4;
       let L = null, m0 = name === 'id_check' ? NM.i : name === 'ye_check' ? NM.y : null;
       if (portal === 'idealista') return idDaily(items, m0 || 0);
-      const r = portal === 'todopisos' ? await tpCheck(items, { ...o, name }) : await checkList(portal, items, { ...o, name });
+      if (isPaused(portal)) { fs.writeFileSync(restFile(portal), ''); return { paused: pauseOf(portal), skipped: 'en pausa hasta ' + pauseOf(portal), rest: 0, of: items.length }; }
+      let r;
+      try { r = portal === 'todopisos' ? await tpCheck(items, { ...o, name }) : await checkList(portal, items, { ...o, name }); }
+      catch (e) { if (!PZ[portal] || !/could not open/.test(e.message)) throw e; pausePortal(portal, 'no se pudo abrir la web'); fs.writeFileSync(restFile(portal), ''); return { paused: pauseOf(portal), checked: 0, of: items.length, rest: 0 }; }
+      if (PZ[portal] && !r.checked && r.rest.length) { pausePortal(portal, 'no dejó comprobar ningún anuncio'); fs.writeFileSync(restFile(portal), ''); return { paused: pauseOf(portal), checked: 0, of: items.length, rest: 0, stop: r.stop }; }
       fs.writeFileSync(restFile(portal), [...r.failed, ...r.rest].join(','));
       const m = m0; const madridDone = m == null || r.checked >= m;
       if (!madridDone) problem(`${portal}: esta mañana no dio tiempo a comprobar todo Madrid (${r.checked}/${m}${L ? ` anuncios que no salían en los resultados; ${L.inList} sí salían y quedan comprobados` : ''}); se sigue durante el día.`);
@@ -326,8 +339,11 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     const name = CK[portal].kind.slice(0, 2) + '_rest';
     await step(name, 900, async () => {
       let items = read(restFile(portal)).split(',').filter(Boolean); if (!items.length) return { skipped: 'nothing left' };
+      if (isPaused(portal)) return { skipped: 'en pausa hasta ' + pauseOf(portal), left: 0 };
       const L = null;
-      const r = portal === 'todopisos' ? await tpCheck(items, { slow: true, name }) : await checkList(portal, items, { size: 10, conc: 1, batchMin: 6, slow: true, name });
+      let r;
+      try { r = portal === 'todopisos' ? await tpCheck(items, { slow: true, name }) : await checkList(portal, items, { size: 10, conc: 1, batchMin: 6, slow: true, name }); }
+      catch (e) { if (!PZ[portal] || !/could not open/.test(e.message)) throw e; pausePortal(portal, 'no se pudo abrir la web en todo el día'); fs.writeFileSync(restFile(portal), ''); return { checked: 0, left: 0, paused: pauseOf(portal) }; }
       fs.writeFileSync(restFile(portal), r.rest.join(','));
       if (r.rest.length) problem(`${portal}: quedaron ${r.rest.length} de ${r.of} anuncios sin comprobar hoy (${r.stop}).`);
       if (L) log(name, 'en los resultados', L.inList, '· precio', L.changed);
