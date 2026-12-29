@@ -4701,3 +4701,5 @@ M|61p5v|a||4mo|4x|3|2|7u5x|znw|0|1|TJP||0|0|Aldi|13|CEIP Valdelecrín|1u|65|7|h|
 M|61pg6|p||3do|33|3|2|7tp9|1090|0|1|TJP||0|0|Supermercado Miraflores|38|CEIP Jardín Botánico|3p|54|1|g|Mijas Costa|,,3y,3p,0,l3,28o,0|10|||https://www.todopisos.es/inmueble/10157334|2026-12-29|jocc,0,0,,,,|t
 M|61qsi|c||3pb|4l|3|2|7vjx|va4|0|1|TJ||0|0|Lidl|6|CEIP Enrique Ramos Ramos|1s|r|1|3|Málaga|,,2y,1h,7,2kv,7z,5|1b|||https://www.todopisos.es/inmueble/10159074|2026-12-29|8fpc,0,0,,,,|t
 a|61qdg|p||2s3|3a|3|2|88p9|3ck|0|1|TJP||0|0|Leo's Shop|31|CEIP San Lorenzo Mártir|9h|f0|0|1d|Mutxamel|,,b1,88,0,t4,c3,0|s|||https://www.todopisos.es/inmueble/10158532|2026-12-29|8h8e,0,0,,,,|t
+m|35dev7|c||3fm|aj|4|2|8maj|pv0|0|1|JP||0|0||bi|CEIP Nuestra Señora del Castillo|5l|dn|0||Perales de Tajuña|,,5i,,0,,,0|12|10||perales-de-tajuna|2026-12-29|15g20,0,0,,163,67,15|f
+m|3588hj|c||2qm|5a|4|2|8q0b|v25|0|1|TJP||0|0|Dia|2z|Centro Público de Educación de Per|q|m|4||Collado Mediano|,,1i,7w,1,g6,,4|1e|1b||collado-mediano|2026-12-29|8haw,0,0,,113,33,23|f
