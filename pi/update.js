@@ -171,8 +171,8 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
       if (!done[id] && (e.date || TODAY) < addDays(TODAY, -3)) done[id] = { st: 'no se pudo leer en 3 días', d: TODAY, e }; }
     const todo = Object.keys(q).filter(id => !done[id] || (done[id].st === 'reintentar' && (done[id].n || 0) < 3)).slice(0, 25);
     if (!todo.length) { saveDone(); return { queue: 0, emails: Object.keys(q).length }; }
-    if (isPaused('idealista')) { saveDone(); return { queue: todo.length, paused: pauseOf('idealista') }; }
-    try { await open('https://www.idealista.com/', 8000); } catch (e) { pausePortal('idealista', 'no se pudo abrir la web para leer los anuncios de los emails'); saveDone(); return { queue: todo.length, paused: pauseOf('idealista') }; }
+    // Marcelo (29 Dec): the email ads are never paused; if Idealista does not open, they simply wait for the next run (30 min)
+    try { await open('https://www.idealista.com/', 8000); } catch (e) { log('idmail', 'Idealista no abrió; los anuncios esperan a la siguiente pasada'); saveDone(); return { queue: todo.length, failed: todo.length, stop: 'Idealista no abrió' }; }
     log(await page.evaluate(LIB('portals_lib.js'))); await page.evaluate(() => { window.__PACE = [30000, 60000]; });
     let added = 0, no = 0, fail = 0;
     for (const id of todo) {
