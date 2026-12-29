@@ -21,7 +21,7 @@ N=$(node -e "
 const fs=require('fs');const q='$R/inbox/idealista.jsonl',d='$R/inbox/done.json';
 const done=(()=>{try{return JSON.parse(fs.readFileSync(d,'utf8'))}catch(e){return {}}})();
 const ids=new Set();for(const l of (fs.existsSync(q)?fs.readFileSync(q,'utf8'):'').split('\n')){try{const e=JSON.parse(l);if(e&&e.id)ids.add(String(e.id))}catch(x){}}
-console.log([...ids].filter(i=>!done[i]||(done[i].st==='reintentar'&&(done[i].n||0)<3)).length)")
+console.log([...ids].filter(i=>!done[i]||(done[i].st==='reintentar'&&(done[i].n||0)<12)).length)")
 echo "queue: $N"
 [ "$N" -gt 0 ] || { echo "===== $(date '+%F %T') end (nothing to import)"; exit 0; }
 exec 9>"$R/.lock-update"; flock -n 9 || { echo "update or sweep running; the ads wait for the next run"; exit 0; }
