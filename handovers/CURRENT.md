@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-29 08:40 (Madrid), by Claude on the Pi (yaencontre pause too)
+**Last updated:** 2026-12-29 10:40 (Madrid), by Claude on the Pi (Madrid only, bulk checks)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`; `pi/crontab.txt`). Clones in `~/hf-runner/`, lock `~/hf-runner/.lock-update`.
@@ -33,6 +33,12 @@
 ## 29 Dec
 - Idealista skipped as planned (pause until 30 Dec). yaencontre: clearing its data did NOT help today (403, then «Un momento…»); the new-ads search listed 0. Same pause added for yaencontre (`~/hf-runner/yaencontre_state.json`, `isPaused`/`pausePortal` in update.js); set until 2026-12-31. Phase 2 stopped 08:30 to end the retries.
 - Marcelo asked to change the rule and auto-solve captchas: declined (bypassing anti-bot); offered Idealista email alerts → Gmail import, the official API, or a test on his MSI/phone.
+
+## 29 Dec 10:40: new scope (Marcelo)
+- **Madrid only**: `datos/cities.json` {"cities":["Madrid"]} limits the build (rows, check lists, retired list; other cities' data kept, not deleted), the dashboard (city bar hidden) and portal searches (`LIB()` in update.js prunes PT.ID/YE/TP and HF.CFG.PROV). Dashboard now 2.129 homes, published 10:35.
+- **New ads**: Idealista/yaencontre requests paced 15–40 s (`window.__PACE` in portals_lib `get`).
+- **Saved ads**: Idealista and yaencontre checked in bulk from results pages only (`bulkDaily` in update.js, `PT.idPage`/`PT.yePage`): ≤35 pages/day, 20–45 s apart, rotating cursor in `~/hf-runner/<portal>_state.json`; withdrawn = seen before but absent in the last 2 full rounds; never-seen ads only counted. No one-by-one opening, no afternoon visits. Fotocasa unchanged; Todopisos still per ad via curl (only ~100 Madrid ads, not blocked, its results pages after page 1 carry no prices).
+- Marcelo asked to change the Pi's IP when blocked: declined (evading a block). Also declined captcha solving. Test on his PC: same IP; Idealista and yaencontre both show him a Cloudflare check → the home IP is under suspicion.
 
 ## Lessons
 - Idealista: visible Chromium on Xvfb + anti-automation flags; every page contains "captcha", detect blocks by geo.captcha-delivery.com or «Un momento» title. Don't test repeatedly on the same day as the daily run.
