@@ -1,6 +1,6 @@
 # House finder: current state
 
-**Last updated:** 2026-12-29 10:40 (Madrid), by Claude on the Pi (Madrid only, bulk checks)
+**Last updated:** 2026-12-29 10:50 (Madrid), by Claude on the Pi (Idealista alert emails)
 
 ## Status
 - Everything runs on the kitchen Pi (cron, user `claude`; `pi/crontab.txt`). Clones in `~/hf-runner/`, lock `~/hf-runner/.lock-update`.
@@ -39,6 +39,11 @@
 - **New ads**: Idealista/yaencontre requests paced 15–40 s (`window.__PACE` in portals_lib `get`).
 - **Saved ads**: Idealista and yaencontre checked in bulk from results pages only (`bulkDaily` in update.js, `PT.idPage`/`PT.yePage`): ≤35 pages/day, 20–45 s apart, rotating cursor in `~/hf-runner/<portal>_state.json`; withdrawn = seen before but absent in the last 2 full rounds; never-seen ads only counted. No one-by-one opening, no afternoon visits. Fotocasa unchanged; Todopisos still per ad via curl (only ~100 Madrid ads, not blocked, its results pages after page 1 carry no prices).
 - Marcelo asked to change the Pi's IP when blocked: declined (evading a block). Also declined captcha solving. Test on his PC: same IP; Idealista and yaencontre both show him a Cloudflare check → the home IP is under suspicion.
+
+## 29 Dec 10:50: Idealista alert emails (Marcelo set alerts to marcelofd9@gmail.com)
+- Cron `17,47 * * * *` `pi/cron.sh idmail` → latest `pi/run-idmail.sh` from origin/main: (1) `claude -p --model haiku` with `pi/tasks/idmail.md` reads Gmail `from:idealista.com`, appends each ad to `~/hf-runner/inbox/idealista.jsonl` and trashes the alert email (welcome/account emails untouched); (2) if the queue has unhandled ads and lock-update is free: `update.js --only=idmail,fc_new` opens each ad once (30–60 s apart, `PT.idealistaOne`), filters with `PT.keep`, imports via fc_new (no Fotocasa search), build, photos, push "Idealista por email …". `~/hf-runner/inbox/done.json` = handled ids; failed reads retried (3 tries, 3 days). Summary in `state/pi_run_mail.json`.
+- Not tested end to end: no alert email yet, and Idealista paused until 30 Dec (the email ads wait in the queue meanwhile). If Idealista keeps blocking ad pages, next step = import from the email data alone (needs geocoding of the zone).
+- **Claude sign-in on the Pi expires 3–6 Jan 2027**: Marcelo must run `claude setup-token` on the Pi, or the mail and idmail jobs stop.
 
 ## Lessons
 - Idealista: visible Chromium on Xvfb + anti-automation flags; every page contains "captcha", detect blocks by geo.captcha-delivery.com or «Un momento» title. Don't test repeatedly on the same day as the daily run.
