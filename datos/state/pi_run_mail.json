@@ -3,11 +3,11 @@
  "steps": {
   "idmail": {
    "ok": true,
-   "queue": 13,
-   "added": 4,
-   "discarded": 5,
+   "queue": 5,
+   "added": 3,
+   "discarded": 0,
    "failed": 1,
-   "min": 17.6
+   "min": 11.7
   },
   "fc_new": {
    "ok": false,
@@ -18,5 +18,5 @@
  "problems": [
   "Pi: el paso fc_new falló (page.evaluate: TypeError: Cannot read properties of undefined (reading 'join')\n    at eval (eval at evaluate (:370:30), ); se sigue con el resto."
  ],
- "minutes": 17.8
+ "minutes": 11.9
 }
