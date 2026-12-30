@@ -1649,3 +1649,5 @@ m|60bor|p||30c|4g|3|2|8nk9|rbw|0|1|TJP||0|0|Ahorramás|1d|Ciudad Educativa Munic
 m|363fum|c|Sector 3|4mo|71|3|3|8mui|sxo|0|1|TJP||0|0|Cash diplo|1d|CEIP Enrique Tierno Galván|g|c|6||Getafe|,,38,l,2g,34,1t,7|t|l||getafe|2026-12-27|1he8c,0,0,,,,|f
 m|35dev7|c||3fm|aj|4|2|8maj|pv0|0|1|JP||0|0||bi|CEIP Nuestra Señora del Castillo|5l|dn|0||Perales de Tajuña|,,5i,,0,,,0|12|10||perales-de-tajuna|2026-12-29|15g20,0,0,,163,67,15|f
 m|3588hj|c||2qm|5a|4|2|8q0b|v25|0|1|TJP||0|0|Dia|2z|Centro Público de Educación de Per|q|m|4||Collado Mediano|,,1i,7w,1,g6,,4|1e|1b||collado-mediano|2026-12-29|8haw,0,0,,113,33,23|f
+m|1v3o7q|c|Álamo (El)|2yx|56|4|3|8me8|uq5|0|1|TJ||0|0|Ahorramás|1a|CEIP El Álamo|18|2u|2|||,,fo,3i,2,,,4|19|12||https://www.yaencontre.com/venta/casa/inmueble-78286-112705622|2026-12-30|8g00,0,0,,,,|y
+m|1vd57z|c|Torres de la Alameda|3bf|5a|3|2|8nq5|pww|0|1|J||0|0|Supermercado Gavilán|12|CP Nuestra Señora del Rosario|f|d|13|||,,2h,g,5,,,2|u|12||https://www.yaencontre.com/venta/casa/inmueble-66808-113147567|2026-12-30|6buo,0,0,,,,|y
