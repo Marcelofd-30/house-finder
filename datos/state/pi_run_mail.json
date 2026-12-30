@@ -3,13 +3,13 @@
  "steps": {
   "idmail": {
    "ok": true,
-   "queue": 17,
+   "queue": 18,
    "added": 0,
    "discarded": 0,
    "failed": 2,
-   "min": 8.8
+   "min": 6.9
   }
  },
  "problems": [],
- "minutes": 8.8
+ "minutes": 7
 }
