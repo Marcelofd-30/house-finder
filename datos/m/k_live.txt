@@ -4703,3 +4703,6 @@ M|61qsi|c||3pb|4l|3|2|7vjx|va4|0|1|TJ||0|0|Lidl|6|CEIP Enrique Ramos Ramos|1s|r|
 a|61qdg|p||2s3|3a|3|2|88p9|3ck|0|1|TJP||0|0|Leo's Shop|31|CEIP San Lorenzo Mártir|9h|f0|0|1d|Mutxamel|,,b1,88,0,t4,c3,0|s|||https://www.todopisos.es/inmueble/10158532|2026-12-29|8h8e,0,0,,,,|t
 m|35dev7|c||3fm|aj|4|2|8maj|pv0|0|1|JP||0|0||bi|CEIP Nuestra Señora del Castillo|5l|dn|0||Perales de Tajuña|,,5i,,0,,,0|12|10||perales-de-tajuna|2026-12-29|15g20,0,0,,163,67,15|f
 m|3588hj|c||2qm|5a|4|2|8q0b|v25|0|1|TJP||0|0|Dia|2z|Centro Público de Educación de Per|q|m|4||Collado Mediano|,,1i,7w,1,g6,,4|1e|1b||collado-mediano|2026-12-29|8haw,0,0,,113,33,23|f
+m|1viah3|a|Calle de Luis de Astrana Marín|3s4|7b|4|3|8odv|q08|0|1|TJ||0|0|Carrefour Market|m|CEIP Daoiz y Velarde|z|1l|27||Alcalá de Henares|,,1i,6,13,1l,155,c|l|t||https://www.idealista.com/inmueble/113387655/|2026-12-30|8hq8,0,0,4,105,30,17|i
+m|1viasb|p|Distrito La Cristina|2oe|44|4|2|8mi9|slg|0|1|T||0|0|Mercadona|12|Centro Público de Educación de Per|z|2n|6||Pinto|,,21,q,j,o,ah,5|t|l||https://www.idealista.com/inmueble/113388059/|2026-12-30|2tfk,0,0,2,186,40,64|i
+m|1viax7|c|Calle Jacinto Benavente|3js|5u|3|2|8ns3|q04|0|1|TJ||0|0|Ahorramás|1h|Centro Público de Educación de Per|2s|2c|0||Torres de la Alameda|,,1f,q,e,ne,10y,5|u|12||https://www.idealista.com/inmueble/113388235/|2026-12-30|v08w,0,1,,160,50,47|i
