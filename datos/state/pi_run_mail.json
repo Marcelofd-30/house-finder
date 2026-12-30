@@ -3,20 +3,13 @@
  "steps": {
   "idmail": {
    "ok": true,
-   "queue": 2,
-   "added": 2,
+   "queue": 1,
+   "added": 0,
    "discarded": 0,
-   "failed": 0,
-   "min": 5.8
-  },
-  "fc_new": {
-   "ok": false,
-   "err": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'join')\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at Util",
-   "min": 0.1
+   "failed": 1,
+   "min": 2.3
   }
  },
- "problems": [
-  "Pi: el paso fc_new falló (page.evaluate: TypeError: Cannot read properties of undefined (reading 'join')\n    at eval (eval at evaluate (:370:30), ); se sigue con el resto."
- ],
- "minutes": 5.9
+ "problems": [],
+ "minutes": 2.3
 }
