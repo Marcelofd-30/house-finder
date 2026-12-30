@@ -97,3 +97,4 @@
 2026-12-29 | Pi: la comprobación lenta del día terminó con error (137).
 2026-12-29 | Pi: el paso fc_new falló (page.evaluate: TypeError: Cannot read properties of undefined (reading 'join')
     at eval (eval at evaluate (:370:30), ); se sigue con el resto.
+2026-12-30 | idealista: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse). Se deja descansar sin ninguna visita hasta el 2027-01-02, porque insistir alarga el bloqueo; sus anuncios siguen en el dashboard.
