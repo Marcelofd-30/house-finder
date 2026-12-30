@@ -103,7 +103,8 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
   const PZ = { idealista: [IDS, IDS_F], yaencontre: [YES, YES_F] };
   const isPaused = p => PZ[p] && PZ[p][0].pauseUntil && TODAY < PZ[p][0].pauseUntil;
   const pauseOf = p => PZ[p][0].pauseUntil;
-  const pausePortal = (p, why) => { const [S, F] = PZ[p]; S.blocks = [...(S.blocks || []).filter(d => d >= addDays(TODAY, -14)), TODAY];
+  const pausePortal = (p, why) => { const [S, F] = PZ[p];
+    if (p === 'idealista') { problem(`idealista: bloqueó al Pi (${why}); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).`); return; } S.blocks = [...(S.blocks || []).filter(d => d >= addDays(TODAY, -14)), TODAY];
     S.pauseUntil = addDays(TODAY, S.blocks.length >= 3 ? 3 : 2); S.why = why; fs.writeFileSync(F, JSON.stringify(S));
     problem(`${p}: bloqueó al Pi (${why}). Se deja descansar sin ninguna visita hasta el ${S.pauseUntil}, porque insistir alarga el bloqueo; sus anuncios siguen en el dashboard.`); };
   const idPaused = () => isPaused('idealista');
@@ -174,10 +175,12 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     // Marcelo (29 Dec): the email ads are never paused; if Idealista does not open, they simply wait for the next run (30 min)
     try { await open('https://www.idealista.com/', 8000); } catch (e) { log('idmail', 'Idealista no abrió; los anuncios esperan a la siguiente pasada'); saveDone(); return { queue: todo.length, failed: todo.length, stop: 'Idealista no abrió' }; }
     log(await page.evaluate(LIB('portals_lib.js'))); await page.evaluate(() => { window.__PACE = [30000, 60000]; });
-    let added = 0, no = 0, fail = 0;
+    let added = 0, no = 0, fail = 0, inRow = 0;
     for (const id of todo) {
       const n = await page.evaluate(id => __PT.idealistaOne(+id, 'madrid').catch(() => null), id).catch(() => null);
-      if (!n) { fail++; done[id] = { st: 'reintentar', n: ((done[id] && done[id].n) || 0) + 1, d: TODAY }; log('idmail', id, 'no se pudo leer; se reintenta más tarde'); break; }
+      if (!n) { fail++; done[id] = { st: 'reintentar', n: ((done[id] && done[id].n) || 0) + 1, d: TODAY }; log('idmail', id, 'no se pudo leer; se reintenta más tarde');
+        if (++inRow >= 2) break; continue; }   // one bad ad must not hold up the others; two in a row = Idealista is slowing us down
+      inRow = 0;
       const ok = await page.evaluate(n => { __PT.why = {}; return __PT.keep(n) ? '' : Object.keys(__PT.why).join(', ') || 'no cumple'; }, n);
       if (ok) { no++; done[id] = { st: 'descartada: ' + ok, d: TODAY }; log('idmail', id, 'descartada:', ok); continue; }
       n.im = await page.evaluate(n => __PT.imf((n.media || []).slice(0, 10)).catch(() => []), n);
@@ -205,8 +208,8 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     const met = await page.evaluate(() => __HF.metrics());
     await page.evaluate(() => __HF.taste());
     const enc = await page.evaluate(d => __HF.encode(d), TODAY);
-    const rows = await page.evaluate(() => __HF.rows.join('\n'));
-    const checked = await page.evaluate(() => __HF.checked.join(','));
+    const rows = await page.evaluate(() => (__HF.rows || []).join('\n'));
+    const checked = await page.evaluate(() => (__HF.checked || []).join(','));   // empty in email runs (no Fotocasa search)
     let saved = '';
     if (rows) { fs.writeFileSync('state/new_rows.txt', rows); saved = apply('new_rows', 'state/new_rows.txt'); }
     if (checked) { fs.writeFileSync('state/seen_today.txt', checked); apply('seen', 'state/seen_today.txt'); }
