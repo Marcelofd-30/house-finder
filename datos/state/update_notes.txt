@@ -102,3 +102,5 @@
     at eval (eval at evaluate (:370:30), ); se sigue con el resto.
 2026-12-30 | Pi: el paso fc_new falló (page.evaluate: TypeError: Cannot read properties of undefined (reading 'join')
     at eval (eval at evaluate (:370:30), ); se sigue con el resto.
+2026-12-30 | Pi: el paso fc_new falló (page.evaluate: TypeError: Cannot read properties of undefined (reading 'join')
+    at eval (eval at evaluate (:370:30), ); se sigue con el resto.
