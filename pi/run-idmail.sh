@@ -32,7 +32,8 @@ export DISPLAY=:99 NODE_PATH=$R/node/node_modules HF_CHROME=/usr/bin/chromium HF
 cd datos
 node build_uni.js | tail -1          # fresh lists (to know which ads are already in the dashboard)
 nice -n 10 timeout 60m node ../pi/update.js --only=idmail,fc_new 2>&1 | grep -aE "idmail|== |PROBLEM"
-if git -C "$C" status --porcelain datos/state/new_rows.txt datos/m | grep -q .; then
+ADDED=$(node -e "try{console.log((require('./state/pi_run_mail.json').steps.idmail||{}).added||0)}catch(e){console.log(0)}")
+if [ "${ADDED:-0}" -gt 0 ] && git -C "$C" status --porcelain datos/state/new_rows.txt datos/m | grep -q .; then   # commit only when homes were added
   node build_uni.js | tail -1
   timeout 8m node update/photos.js --minutes 5 | tail -1
   node build_uni.js | tail -1

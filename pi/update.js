@@ -170,7 +170,8 @@ const savePh = pairs => { const f = 'm/photos_iy.json'; let P = {}; try { P = JS
     const q = {}; for (const l of (fs.existsSync(qf) ? fs.readFileSync(qf, 'utf8') : '').split('\n')) { try { const e = JSON.parse(l); if (e && /^\d{6,10}$/.test(String(e.id))) q[e.id] = q[e.id] || e; } catch (x) {} }
     for (const [id, e] of Object.entries(q)) { if (known.has(id) && !done[id]) done[id] = { st: 'ya en el dashboard', d: TODAY };
       if (!done[id] && (e.date || TODAY) < addDays(TODAY, -3)) done[id] = { st: 'no se pudo leer en 3 días', d: TODAY, e }; }
-    const todo = Object.keys(q).filter(id => !done[id] || (done[id].st === 'reintentar' && (done[id].n || 0) < 12)).slice(0, 25);
+    const todo = Object.keys(q).filter(id => !done[id] || (done[id].st === 'reintentar' && (done[id].n || 0) < 12))
+      .sort((a, b) => ((done[a] && done[a].n) || 0) - ((done[b] && done[b].n) || 0)).slice(0, 25);   // fresh ads first, retries last
     if (!todo.length) { saveDone(); return { queue: 0, emails: Object.keys(q).length }; }
     // Marcelo (29 Dec): the email ads are never paused; if Idealista does not open, they simply wait for the next run (30 min)
     try { await open('https://www.idealista.com/', 8000); } catch (e) { log('idmail', 'Idealista no abrió; los anuncios esperan a la siguiente pasada'); saveDone(); return { queue: todo.length, failed: todo.length, stop: 'Idealista no abrió' }; }
