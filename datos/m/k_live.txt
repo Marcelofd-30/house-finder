@@ -4738,3 +4738,5 @@ m|365v2x|p|Vista Alegre|38o|44|4|2|8nkw|sx6|0|1|T||2c|c8|Dia Market|e|CEIP Parqu
 m|365uuu|c||3bf|5l|4|2|8nsl|pxw|0|1|JP||0|0|Ahorramás|n|Centro Público de Educación de Per|2d|1e|2||Torres de la Alameda|,,t,1l,g,nd,12r,5|s|10||torres-de-la-alameda|2026-12-31|2ee4o,0,0,,180,40,78|f
 m|365u4r|p|El Cañaveral|3xn|3b|3|2|8nqt|rgg|0|1|TJP||0|0|Ahorramás|2|CP Rudyard Kiping|14|z|2||Madrid|,,5q,n,1f,6q,6s,b|f|g||madrid-capital|2026-12-31|8k3g,13,0,8,161,20,46|f
 m|365tgk|c|Centro - Manguilla|39h|4k|3|2|8ove|vrd|0|1|J||0|0|Dia|b7|Instituto de Educación Secundaria |9o|22|0||El Escorial|,,cd,1z,7,aa,1u2,0|1h|1e||el-escorial|2026-12-31|18ydg,0,0,,125,40,68|f
+m|1viiz9|p|Distrito Noreste|2zi|37|3|2|8o73|qq0|0|1|TJ||0|0|Ahorramás|j|CEIP Ramón Carande|j|1c|18||Torrejón de Ardoz|,,1g,11,v,4b,im,6|g|o||https://www.idealista.com/inmueble/113398677/|2026-12-31|8lxs,0,0,4,121,100,59|i
+m|1vifuz|c|Distrito Laguna Park|3mj|50|3|3|8mki|t3u|0|1|TJP||0|0|Mercadona|1u|CEIP Los Lagos|w|1e|14||Parla|,,2q,f,10,2u,2v,2|u|n||https://www.idealista.com/inmueble/113394635/|2026-12-31|1tifc,0,0,,146,50,79|i
