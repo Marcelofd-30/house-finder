@@ -3,32 +3,32 @@
  "steps": {
   "idmail": {
    "ok": true,
-   "queue": 20,
-   "added": 5,
-   "discarded": 1,
-   "failed": 5,
-   "min": 24.3
+   "queue": 14,
+   "added": 2,
+   "discarded": 4,
+   "failed": 4,
+   "min": 20.9
   },
   "fc_new": {
    "ok": true,
    "fotocasa": 0,
    "checked": 0,
    "imported": {
-    "imported": 5,
+    "imported": 2,
     "dup": 0,
-    "total": 5,
+    "total": 2,
     "by": {
-     "i": 5
+     "i": 2
     }
    },
    "metrics": {
-    "madrid": "true/259/2785/1454/2183"
+    "madrid": "true/9/147/43/87"
    },
-   "rows": 5,
-   "saved": "new rows 5 (skipped 0 already saved)",
+   "rows": 2,
+   "saved": "new rows 2 (skipped 0 already saved)",
    "min": 0.1
   }
  },
  "problems": [],
- "minutes": 24.5
+ "minutes": 21.1
 }
