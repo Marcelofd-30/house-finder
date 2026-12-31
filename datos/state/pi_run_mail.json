@@ -4,31 +4,31 @@
   "idmail": {
    "ok": true,
    "queue": 6,
-   "added": 2,
+   "added": 1,
    "discarded": 0,
    "failed": 3,
-   "min": 13.4
+   "min": 15.2
   },
   "fc_new": {
    "ok": true,
    "fotocasa": 0,
    "checked": 0,
    "imported": {
-    "imported": 2,
+    "imported": 1,
     "dup": 0,
-    "total": 2,
+    "total": 1,
     "by": {
-     "i": 2
+     "i": 1
     }
    },
    "metrics": {
-    "madrid": "true/225/2268/1314/1899"
+    "madrid": "true/7/92/27/58"
    },
-   "rows": 2,
-   "saved": "new rows 2 (skipped 0 already saved)",
-   "min": 0.2
+   "rows": 1,
+   "saved": "new rows 1 (skipped 0 already saved)",
+   "min": 0.1
   }
  },
  "problems": [],
- "minutes": 13.6
+ "minutes": 15.3
 }
