@@ -1,2 +1,22 @@
-m|1vieoy|p||208|3w|3|2|8m6l|tds|0|1|T||0|0||1s|CEIP San José|12|21|5|||,,2r,k,15,fo,db,0|11|t||https://www.idealista.com/inmueble/113393122/|2026-12-31|2tgg,0,0,1,158,50,72|i
-m|1vif99|c||3s3|74|5|2|8m71|tce|0|1|TJP||0|0||l|CEIP San José|s|x|6|||,,1h,6,1d,el,c4,2|z|r||https://www.idealista.com/inmueble/113393853/|2026-12-31|2gog8,35,0,,130,60,36|i
+m|3663ly|p|Los Rosales|2xk|32|3|2|8nel|sfp|1|1|J||0|0||a|Instituto de Educación Secundaria |f|6|18||Madrid|,,w,r,ls,1q,21,i|i|8||madrid-capital|2026-12-31|5vk0,0,0,8,112,10,47|f
+m|3662tm|c||4mo|3h|3|2|8pbj|udp|0|0|TJ||0|0|Dia|8f|CEIP Los Ángeles|8i|v|0||Hoyo de Manzanares|,,81,2s,d,hr,1ob,5|17|14||hoyo-de-manzanares|2026-12-31|v81s,0,0,,141,20,36|f
+m|3662rb|p|Pueblo Nuevo|4fq|3k|4|2|8nvm|s0d|0|1|TJP||0|0|Dia|1n|Centro Público de Educación de Per|1m|d|9||Madrid|,,1b,n,16,9t,1j,7|b|a||madrid-capital|2026-12-31|1bry5,0,0,6,126,40,34|f
+m|36624t|c||2oe|4a|3|2|8pkc|qn1|0|0|TJ|R|0|0|Mercadona|dh|CEIP Ramón Linacero|c|9|1||Valdeolmos-Alalpardo|,,dm,6f,0,1c7,18g,3|v|13||valdeolmos-alalpardo|2026-12-31|9b0h,0,0,,113,20,24|f
+m|3661sy|c|Parla Este|2qm|7r|3|4|8mcr|t1u|0|1|TJ||0|0|Carrefour|1h|CEIP José Hierro|18|v|10||Parla|,,3w,n,1u,5z,14,6|z|s||parla|2026-12-31|1he68,0,0,,156,10,49|f
+m|3661ej|c|Centro - Manguilla|39h|4k|3|2|8ove|vrd|0|1|J||0|0|Dia|b8|Instituto de Educación Secundaria |9p|21|0||El Escorial|,,ce,1z,7,aa,1u2,0|1h|1e||el-escorial|2026-12-31|1ekn8,0,0,,124,30,69|f
+m|36609s|c|Pino Alto - Navarredonda|4mo|dc|4|3|8of8|v1z|0|1|TJP||0|0|BM|aq|Instituto de Educación Secundaria |90|8l|0||Valdemorillo|,,aa,7m,0,yr,123,0|1e|19||valdemorillo|2026-12-31|2gloc,0,0,,231,100,0|f
+m|36606w|c|Laguna Park|3mj|50|3|3|8mkq|t3e|0|1|TJP||0|0|Mercadona|2a|CEIP Los Lagos|13|19|13||Parla|,,2n,v,y,31,31,3|u|n||parla|2026-12-31|1tifc,0,0,,147,50,78|f
+m|365zdo|p|Centro|3ru|32|3|2|8neq|u5p|0|1|T||0|0|Supercor|e|CEIP Laura García Noblejas y Brune|18|1b|10||Villaviciosa de Odón|,,4,r,g,v0,ba,5|x|q||villaviciosa-de-odon|2026-12-31|2tc0,0,0,6,149,30,39|f
+m|365z3e|a|Zona el Caño|2xk|4w|3|3|8mr1|u90|1|1|T||0|0|Carrefour Market|1a|CEIP Las Castañeras|o|g|3||Arroyomolinos (Madrid)|,,a8,o,6g,me,h6,9|10|t||arroyomolinos-(madrid)|2026-12-31|2tts,0,0,6,179,0,2|f
+m|365yyn|p|Parque Coimbra|2p7|3v|4|2|8n1d|u9n|0|1|TJ||0|0|Mercadona|1n|CEIP Leonardo Da Vinci|s|a|5||Móstoles|,,1u,1w,4,ry,bj,6|z|r||mostoles|2026-12-31|8mfo,0,0,6,170,10,57|f
+m|365yky|c||3h0|6y|5|3|8m6g|tq9|1|1|JP||0|0|Mercadona|15|CEIP Fuentes Claras|4w|o|1||Cubas de la Sagra|,,53,1h,8,id,ly,3|15|y||cubas-de-la-sagra|2026-12-31|vwo,0,0,,118,10,78|f
+m|365yia|p|Los Berrocales|48r|38|3|2|8nib|rmn|0|1|TJP|N|0|0|Mercadona|36|CP Ángel Nieto|3j|2e|1||Madrid|,,65,s,f,89,4g,0|g|d||madrid-capital|2026-12-31|1byd8,0,0,,154,90,48|f
+m|365y94|p||208|3w|3|2|8m69|tdh|0|1|T||0|0||1n|CEIP San José|s|25|5||Torrejón de la Calzada|,,2n,j,1f,fu,dd,0|10|t||torrejon-de-la-calzada|2026-12-31|2tgg,0,0,6,159,50,72|f
+m|365x6w|p|Caballería Española|30c|3c|3|2|8oep|pyr|0|1|T||0|0|Dia|n|CEIP Daoiz y Velarde|o|13|28||Alcalá de Henares|,,1r,u,11,e,16o,l|m|v||alcala-de-henares|2026-12-31|2maps,0,0,,126,40,23|f
+m|365x34|p|Valdebernardo - Valderribas|460|39|4|2|8np6|rui|1|1|JP||0|0|Dia|f|Centro de Educación Infantil y Pri|k|1z|6||Madrid|,,2y,t,45,2t,2h,9|d|c||madrid-capital|2026-12-31|77i4,0,0,6,143,60,19|f
+m|365wkz|c|San Isidro|438|3m|3|2|8np9|sro|0|0|J||0|0|Dia Market|1j|CEIP Lope de Vega|18|26|19||Madrid|,,1t,k,37,3y,1f,1|m|b||madrid-capital|2026-12-31|5nk0,0,0,,156,60,69|f
+m|365v6v|c|Centro - Manguilla|39h|50|4|2|8ovd|vrc|1|1|TJP|R|0|0|Dia|b8|Instituto de Educación Secundaria |9q|20|0||El Escorial|,,cf,1y,6,aa,1u1,0|1h|1e||el-escorial|2026-12-31|9hjc,0,0,,121,10,21|f
+m|365v2x|p|Vista Alegre|38o|44|4|2|8nkw|sx6|0|1|T||2c|c8|Dia Market|e|CEIP Parque Eugenia de Montijo|19|p|32||Madrid|,,h,y,5f,3h,1b,c|m|d||madrid-capital|2026-12-31|2u4g,0,0,9,185,0,3|f
+m|365uuu|c||3bf|5l|4|2|8nsl|pxw|0|1|JP||0|0|Ahorramás|n|Centro Público de Educación de Per|2d|1e|2||Torres de la Alameda|,,t,1l,g,nd,12r,5|s|10||torres-de-la-alameda|2026-12-31|2ee4o,0,0,,180,40,78|f
+m|365u4r|p|El Cañaveral|3xn|3b|3|2|8nqt|rgg|0|1|TJP||0|0|Ahorramás|2|CP Rudyard Kiping|14|z|2||Madrid|,,5q,n,1f,6q,6s,b|f|g||madrid-capital|2026-12-31|8k3g,13,0,8,161,20,46|f
+m|365tgk|c|Centro - Manguilla|39h|4k|3|2|8ove|vrd|0|1|J||0|0|Dia|b7|Instituto de Educación Secundaria |9o|22|0||El Escorial|,,cd,1z,7,aa,1u2,0|1h|1e||el-escorial|2026-12-31|18ydg,0,0,,125,40,68|f
