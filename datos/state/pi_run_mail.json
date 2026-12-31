@@ -5,11 +5,11 @@
    "ok": true,
    "queue": 8,
    "added": 0,
-   "discarded": 0,
-   "failed": 2,
-   "min": 9.1
+   "discarded": 1,
+   "failed": 3,
+   "min": 10.6
   }
  },
  "problems": [],
- "minutes": 9.1
+ "minutes": 10.6
 }
