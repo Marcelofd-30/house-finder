@@ -4748,3 +4748,4 @@ m|36650l|c|El Mirador|4pg|6q|5|4|8psm|t4n|0|1|TJP||0|0|Dia Market|i|CEIP Antonio
 m|3664gl|c|Fontenebro - Altavista|459|58|4|3|8pmo|uqh|0|0|P||0|0|Dia|1z|CP El Enebral|19|2n|4||Collado Villalba|,,2q,1k,9,8h,240,4|19|16||collado-villalba|2027-01-01|2hwgo,0,0,,113,40,25|f
 m|61ryi|p||208|3w|3|2|8m69|tec|0|1|TJ||0|0|Mercadona|26|CEIP San José|1i|2m|5||Torrejón de la Calzada|,,3b,8,12,g8,dw,0|11|u||https://www.todopisos.es/inmueble/10160586|2027-01-01|8fpc,0,0,,,,|t
 m|61sne|c||39h|50|4|2|8oux|vqs|0|1|TJP|R|0|0|Dia|bl|Instituto de Educación Secundaria |ac|1c|0||El Escorial|,,d1,1f,2,am,1tc,4|1h|1d||https://www.todopisos.es/inmueble/10161482|2027-01-01|9hjc,0,0,,,,|t
+m|1vfqqr|p|Pasaje de Colón|24e|2z|4|2|8m4h|sd0|0|1|T||0|0|Mercadona|p|CP de Educación Especial "Duque de|1a|p|12||Valdemoro|,,28,1h,u,2v,mk,d|u|n||https://www.idealista.com/inmueble/113268771/|2027-01-01|2tc5,40,1,1,102,40,37|i
