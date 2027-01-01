@@ -1,18 +1,18 @@
 {
- "today": "2026-12-31",
- "started": "2026-12-31T21:07:06.717Z",
+ "today": "2027-01-01",
+ "started": "2027-01-01T21:07:06.058Z",
  "sites": {},
  "problems": [],
  "mem": {
   "low": 800,
   "pauses": 0,
-  "min": 1812
+  "min": 1766
  },
  "import": {
   "found": 7562,
-  "sameHomeSkipped": 1561,
+  "sameHomeSkipped": 1560,
   "dupAmongNew": 1653,
-  "before": 478,
+  "before": 479,
   "toDo": 0,
   "later": 3870,
   "now": 0,
@@ -23,5 +23,5 @@
   "sites": [],
   "toImport": 0
  },
- "finished": "2026-12-31T21:07:12.123Z"
+ "finished": "2027-01-01T21:07:11.145Z"
 }
