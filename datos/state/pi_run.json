@@ -1,11 +1,11 @@
 {
- "today": "2026-12-31",
+ "today": "2027-01-01",
  "steps": {
   "fc_check": {
    "ok": true,
-   "dead": 12,
+   "dead": 4,
    "changed": 5,
-   "min": 0.9
+   "min": 0.8
   },
   "idealista": {
    "ok": true,
@@ -13,48 +13,48 @@
    "listed": 0,
    "new": 0,
    "why": {},
-   "min": 1.4
+   "min": 4.3
   },
   "yaencontre": {
    "ok": true,
-   "seed": "kept",
-   "listed": 0,
-   "new": 0,
-   "why": {},
    "paused": "2027-01-03",
-   "min": 5.6
+   "skipped": "en pausa hasta 2027-01-03",
+   "min": 0
   },
   "todopisos": {
    "ok": true,
    "seed": "kept",
-   "listed": 268,
-   "new": 0,
-   "why": {},
-   "min": 0.3
+   "listed": 3030,
+   "new": 2,
+   "why": {
+    "fuera de las zonas": 2
+   },
+   "min": 3.8
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 22,
-   "checked": 46,
+   "fotocasa": 2,
+   "checked": 7,
    "imported": {
-    "imported": 0,
+    "imported": 2,
     "dup": 0,
-    "total": 22,
+    "total": 4,
     "by": {
-     "f": 22
+     "f": 2,
+     "t": 2
     }
    },
    "metrics": {
-    "madrid": "true/314/3512/1750/2688"
+    "madrid": "true/169/1967/963/1482"
    },
-   "rows": 22,
-   "saved": "new rows 22 (skipped 0 already saved)",
-   "min": 1
+   "rows": 4,
+   "saved": "new rows 4 (skipped 0 already saved)",
+   "min": 0.3
   },
   "id_check": {
    "ok": true,
    "checked": 0,
-   "of": 540,
+   "of": 546,
    "dead": 0,
    "changed": 0,
    "rest": 0,
@@ -64,7 +64,7 @@
    "pages": 1,
    "from": "madrid 1",
    "stop": "bloqueó la primera página de resultados",
-   "min": 3.6
+   "min": 3.9
   },
   "ye_check": {
    "ok": true,
@@ -76,20 +76,19 @@
   },
   "tp_check": {
    "ok": true,
-   "dead": 0,
+   "dead": 1,
    "changed": 0,
    "checked": 102,
    "of": 102,
    "failed": 0,
    "rest": 0,
    "madridDone": true,
-   "min": 4.6
+   "min": 4.4
   }
  },
  "problems": [
   "idealista: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).",
-  "yaencontre: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse). Se deja descansar sin ninguna visita hasta el 2027-01-03, porque insistir alarga el bloqueo; sus anuncios siguen en el dashboard.",
   "idealista: bloqueó al Pi (bloqueó la primera página de resultados); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo)."
  ],
- "minutes": 17.4
+ "minutes": 17.5
 }

@@ -107,3 +107,5 @@
 2026-12-31 | idealista: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).
 2026-12-31 | yaencontre: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse). Se deja descansar sin ninguna visita hasta el 2027-01-03, porque insistir alarga el bloqueo; sus anuncios siguen en el dashboard.
 2026-12-31 | idealista: bloqueó al Pi (bloqueó la primera página de resultados); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).
+2027-01-01 | idealista: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).
+2027-01-01 | idealista: bloqueó al Pi (bloqueó la primera página de resultados); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).
