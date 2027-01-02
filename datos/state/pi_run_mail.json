@@ -3,11 +3,11 @@
  "steps": {
   "idmail": {
    "ok": true,
-   "queue": 2,
+   "queue": 1,
    "added": 1,
    "discarded": 0,
-   "failed": 1,
-   "min": 5.4
+   "failed": 0,
+   "min": 4.2
   },
   "fc_new": {
    "ok": true,
@@ -22,7 +22,7 @@
     }
    },
    "metrics": {
-    "madrid": "true/3/9/6/5"
+    "madrid": "true/62/566/329/478"
    },
    "rows": 1,
    "saved": "new rows 1 (skipped 0 already saved)",
@@ -30,5 +30,5 @@
   }
  },
  "problems": [],
- "minutes": 5.6
+ "minutes": 4.4
 }
