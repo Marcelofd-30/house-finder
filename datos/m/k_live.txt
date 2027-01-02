@@ -4749,3 +4749,4 @@ m|3664gl|c|Fontenebro - Altavista|459|58|4|3|8pmo|uqh|0|0|P||0|0|Dia|1z|CP El En
 m|61ryi|p||208|3w|3|2|8m69|tec|0|1|TJ||0|0|Mercadona|26|CEIP San José|1i|2m|5||Torrejón de la Calzada|,,3b,8,12,g8,dw,0|11|u||https://www.todopisos.es/inmueble/10160586|2027-01-01|8fpc,0,0,,,,|t
 m|61sne|c||39h|50|4|2|8oux|vqs|0|1|TJP|R|0|0|Dia|bl|Instituto de Educación Secundaria |ac|1c|0||El Escorial|,,d1,1f,2,am,1tc,4|1h|1d||https://www.todopisos.es/inmueble/10161482|2027-01-01|9hjc,0,0,,,,|t
 m|1vfqqr|p|Pasaje de Colón|24e|2z|4|2|8m4h|sd0|0|1|T||0|0|Mercadona|p|CP de Educación Especial "Duque de|1a|p|12||Valdemoro|,,28,1h,u,2v,mk,d|u|n||https://www.idealista.com/inmueble/113268771/|2027-01-01|2tc5,40,1,1,102,40,37|i
+m|1vilw4|c|Calle del Caminante|2bc|4v|3|2|8n51|s8c|0|0|TJ||0|0|BM|q|CEIP Julián Besteiro|6|a|4||Getafe|,,9,d,3m,87,9v,f|k|d||https://www.idealista.com/inmueble/113402452/|2027-01-02|1i3dc,0,0,,123,60,45|i

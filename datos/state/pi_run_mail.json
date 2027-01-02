@@ -1,5 +1,5 @@
 {
- "today": "2027-01-01",
+ "today": "2027-01-02",
  "steps": {
   "idmail": {
    "ok": true,
@@ -7,7 +7,7 @@
    "added": 1,
    "discarded": 1,
    "failed": 0,
-   "min": 4.6
+   "min": 4.8
   },
   "fc_new": {
    "ok": true,
@@ -22,7 +22,7 @@
     }
    },
    "metrics": {
-    "madrid": "true/5/91/40/54"
+    "madrid": "true/28/389/128/238"
    },
    "rows": 1,
    "saved": "new rows 1 (skipped 0 already saved)",
@@ -30,5 +30,5 @@
   }
  },
  "problems": [],
- "minutes": 4.7
+ "minutes": 4.9
 }
