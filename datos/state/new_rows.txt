@@ -1,2 +1,1 @@
-m|1vio4d|c|Calle Chinchon, 4|2p8|3v|3|2|8m5c|tcb|0|1|TJ||0|0|Mercadona|t|CEIP San José|16|2s|6||Torrejón de la Calzada|,,2k,d,1i,g6,d8,5|10|s||https://www.idealista.com/inmueble/113405341/|2027-01-02|weyo,0,1,,108,0,1|i
-m|1vio5i|a|Calle Medio Celemín, 3|2yx|38|4|3|8mnn|tsm|0|1|T||0|0|Ahorramás|u|CEIP Santa Teresa|1n|23|3||Moraleja de Enmedio|,,f,1a,7,7y,cg,9|z|s||https://www.idealista.com/inmueble/113405382/|2027-01-02|302c,0,0,1,124,20,33|i
+m|1vio9s|c|Calle Río Duero, 8|31q|5k|4|3|8mxp|vr9|0|0|TP||0|0|Dia|1c|CEIP San Dámaso|1o|v|1||Villamanta|,,1p,bt,0,,,2|1b|14||https://www.idealista.com/inmueble/113405536/|2027-01-02|q5xk,0,0,,109,80,53|i
