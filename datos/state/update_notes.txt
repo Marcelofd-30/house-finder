@@ -109,3 +109,5 @@
 2026-12-31 | idealista: bloqueó al Pi (bloqueó la primera página de resultados); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).
 2027-01-01 | idealista: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).
 2027-01-01 | idealista: bloqueó al Pi (bloqueó la primera página de resultados); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).
+2027-01-02 | idealista: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).
+2027-01-02 | idealista: bloqueó al Pi (bloqueó la primera página de resultados); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).

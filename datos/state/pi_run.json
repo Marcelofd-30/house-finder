@@ -1,11 +1,11 @@
 {
- "today": "2027-01-01",
+ "today": "2027-01-02",
  "steps": {
   "fc_check": {
    "ok": true,
    "dead": 4,
-   "changed": 5,
-   "min": 0.8
+   "changed": 6,
+   "min": 1
   },
   "idealista": {
    "ok": true,
@@ -13,7 +13,7 @@
    "listed": 0,
    "new": 0,
    "why": {},
-   "min": 4.3
+   "min": 2.1
   },
   "yaencontre": {
    "ok": true,
@@ -25,36 +25,29 @@
    "ok": true,
    "seed": "kept",
    "listed": 3030,
-   "new": 2,
-   "why": {
-    "fuera de las zonas": 2
-   },
-   "min": 3.8
+   "new": 0,
+   "why": {},
+   "min": 3.7
   },
   "fc_new": {
    "ok": true,
-   "fotocasa": 2,
-   "checked": 7,
+   "fotocasa": 0,
+   "checked": 4,
    "imported": {
-    "imported": 2,
+    "imported": 0,
     "dup": 0,
-    "total": 4,
-    "by": {
-     "f": 2,
-     "t": 2
-    }
+    "total": 0,
+    "by": {}
    },
-   "metrics": {
-    "madrid": "true/169/1967/963/1482"
-   },
-   "rows": 4,
-   "saved": "new rows 4 (skipped 0 already saved)",
-   "min": 0.3
+   "metrics": {},
+   "rows": 0,
+   "saved": "",
+   "min": 0.1
   },
   "id_check": {
    "ok": true,
    "checked": 0,
-   "of": 546,
+   "of": 547,
    "dead": 0,
    "changed": 0,
    "rest": 0,
@@ -64,7 +57,7 @@
    "pages": 1,
    "from": "madrid 1",
    "stop": "bloqueó la primera página de resultados",
-   "min": 3.9
+   "min": 3.6
   },
   "ye_check": {
    "ok": true,
@@ -76,10 +69,10 @@
   },
   "tp_check": {
    "ok": true,
-   "dead": 1,
+   "dead": 0,
    "changed": 0,
-   "checked": 102,
-   "of": 102,
+   "checked": 101,
+   "of": 101,
    "failed": 0,
    "rest": 0,
    "madridDone": true,
@@ -90,5 +83,5 @@
   "idealista: bloqueó al Pi (la búsqueda de anuncios nuevos no pudo abrirse); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo).",
   "idealista: bloqueó al Pi (bloqueó la primera página de resultados); se vuelve a intentar en la siguiente pasada (sin pausa, decisión de Marcelo)."
  ],
- "minutes": 17.5
+ "minutes": 14.9
 }
